@@ -1,0 +1,158 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 1997,
+    "make": "Buick",
+    "model": "Riviera",
+    "market": "US",
+    "trim": "Supercharged",
+    "engine": "L67",
+    "transmission": "4T65-E HD"
+  },
+  "part": {
+    "name": "Open wheel nut",
+    "number": "611-964.1",
+    "manufacturer": "Dorman",
+    "side": "both",
+    "revision": "Catalog replacement for GM 9598799"
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Origin on the thread axis at the small end. +Z points toward the hex. Installed location unresolved.",
+  "scope": "Check the replacement hex against a model. Do not infer the installed cone depth or wheel retention.",
+  "evidence": [
+    {
+      "id": "catalog",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/1997-buick-riviera/brakes_rear_axle_propeller_shaft_wheels_tires/wheels_wheel_covers.html",
+      "locator": "1997 listing, 9598799, front and rear. Verify the wheel option."
+    },
+    {
+      "id": "product",
+      "type": "manufacturer",
+      "url": "https://www.dormanproducts.com/p-103129-611-9641.aspx",
+      "locator": "611-964.1 specifications and GM 9598799 cross-reference."
+    },
+    {
+      "id": "photo",
+      "type": "photo",
+      "url": "https://static.dormanproducts.com/images/product/medium/611-964-B-007.jpg",
+      "locator": "Manufacturer linked 3/4 view. Shows a bulge and open end, no absolute length inferred from pixels."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "threadDiameter",
+      "feature": "Nominal thread diameter",
+      "value": 12,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "catalog",
+        "product"
+      ],
+      "note": "Measured at the nominal major diameter by definition.",
+      "critical": true
+    },
+    {
+      "id": "pitch",
+      "feature": "Axial pitch",
+      "value": 1.5,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "catalog",
+        "product"
+      ],
+      "note": "Right hand.",
+      "critical": true
+    },
+    {
+      "id": "flats",
+      "feature": "Between parallel wrench faces",
+      "value": 19,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "product"
+      ],
+      "note": "Not across corners.",
+      "critical": true
+    },
+    {
+      "id": "seat",
+      "feature": "Included seat angle",
+      "value": 60,
+      "unit": "deg",
+      "status": "documented",
+      "sources": [
+        "product"
+      ],
+      "note": "Half angle 30 degrees.",
+      "critical": true
+    },
+    {
+      "id": "length",
+      "feature": "Overall axial length",
+      "value": 0.905,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "product"
+      ],
+      "note": "Heading rounds to 23 mm. Use the listed inch value.",
+      "critical": true
+    },
+    {
+      "id": "width",
+      "feature": "Listed width",
+      "value": 0.972,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "product"
+      ],
+      "note": "Mapping width to the bulge diameter is an interpretation.",
+      "critical": true
+    },
+    {
+      "id": "endDiameter",
+      "feature": "Small end OD",
+      "value": 14,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "photo"
+      ],
+      "note": "Provisional CAD simplification only.",
+      "critical": true
+    },
+    {
+      "id": "seatLocation",
+      "feature": "Installed seating height",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Need the actual wheel cone, seat ID and contact band.",
+      "critical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "STEP round trip",
+      "outcome": "pass",
+      "note": "One valid solid. Six flats at 19 mm, nominal 12 mm open bore and a 60 degree cone."
+    },
+    {
+      "name": "Stock wheel seating",
+      "outcome": "unresolved",
+      "note": "No mating wheel seat check. Application remains provisional."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "The STEP model has smooth threads and an estimated seat position. No physical fit established."
+}

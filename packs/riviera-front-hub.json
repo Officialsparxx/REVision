@@ -1,0 +1,56 @@
+{
+  "application": {
+    "make": "Buick",
+    "model": "Riviera",
+    "year": 1997,
+    "market": "US",
+    "axle": "front"
+  },
+  "description": "1997 Riviera front hub · 513121",
+  "units": "mm",
+  "part": "wheel-nut-611-964-1",
+  "studCount": 5,
+  "pitchCircle": 115,
+  "wheelPilot": 70.1,
+  "brakePilot": 70.6,
+  "flange": 145.5,
+  "alternatives": [
+    {
+      "source": "MOOG",
+      "hubPilot": 91.4,
+      "offset": 42
+    },
+    {
+      "source": "Timken",
+      "hubPilot": 91.25,
+      "offset": 42.06
+    }
+  ],
+  "sources": [
+    [
+      "Rimex · wheel application chart",
+      "https://www.rimex.com/wp-content/uploads/2020/10/wcsg.pdf#page=61",
+      "Buick Riviera 1995–99 row. Five studs on 115 mm, M12 × 1.5 and 19 mm hex."
+    ],
+    [
+      "Timken · application catalog",
+      "https://www.ahrinternational.com/PDF_catalogues/Timken/BSAC1990andNewerOrder7564.pdf#page=47",
+      "Buick, front drive, Riviera / Reatta section. 1997–99 front assembly 513121."
+    ],
+    [
+      "RockAuto · MOOG 513121",
+      "https://www.rockauto.com/en/moreinfo.php?pk=219333",
+      "Specifications and photographs. Five wheel studs and three flange bolt holes refer to different connections."
+    ],
+    [
+      "RockAuto · Timken 513121",
+      "https://www.rockauto.com/en/moreinfo.php?pk=1117671",
+      "Catalog cross-check on pitch circle, flange and pilot diameters. Offset and hub pilot differ slightly."
+    ],
+    [
+      "Dorman · 611-964.1",
+      "https://www.dormanproducts.com/p-103129-611-9641.aspx",
+      "Replacement nut photographs and specifications. The wheel’s mating surface remains unknown."
+    ]
+  ]
+}

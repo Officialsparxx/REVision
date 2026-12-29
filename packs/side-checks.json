@@ -1,0 +1,5127 @@
+[
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2001,
+    "model": "Bonneville",
+    "trim": "SE",
+    "body": "Sedan",
+    "table": "bnOwn2001",
+    "profile": "bn00",
+    "source": "bn01v",
+    "photo": "101_6187-scaled-62785.jpg",
+    "role": "tuning",
+    "limits": "SE. Check the glass, left-side fuel door and body seams separately from the SSEi trim.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        189.411,
+        320.041
+      ],
+      [
+        626.333,
+        318.567
+      ]
+    ],
+    "yaw": 5.139,
+    "pitch": 13.303,
+    "hfov": 77.073,
+    "marks": {
+      "mirror": [
+        310,
+        215
+      ],
+      "frontDoor": [
+        266,
+        270
+      ],
+      "post": [
+        449,
+        221
+      ],
+      "frontPull": [
+        416,
+        255
+      ],
+      "rearPull": [
+        588,
+        243
+      ],
+      "rearDoor": [
+        614,
+        240
+      ],
+      "quarter": [
+        612,
+        194
+      ],
+      "fuel": [
+        642,
+        230
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2001,
+    "model": "Bonneville",
+    "trim": "SE",
+    "body": "Sedan",
+    "table": "bnOwn2001",
+    "profile": "bn00",
+    "source": "bn01v",
+    "photo": "101_6192-scaled-copy-2026-10-16-6j7-02dac20e1848a504a1b8dd93307fcf29.jpg",
+    "role": "cross-check",
+    "limits": "Same SE on the passenger side. The rear glazing is partly obscured by tint.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        659.972,
+        284.832
+      ],
+      [
+        209.478,
+        302.225
+      ]
+    ],
+    "yaw": -4.358,
+    "pitch": 12.924,
+    "hfov": 81.718,
+    "marks": {
+      "mirror": [
+        553,
+        185
+      ],
+      "frontDoor": [
+        593,
+        252
+      ],
+      "post": [
+        398,
+        189
+      ],
+      "frontPull": [
+        445,
+        226
+      ],
+      "rearPull": [
+        260,
+        217
+      ],
+      "rearDoor": [
+        228,
+        212
+      ],
+      "quarter": [
+        223,
+        166
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2003,
+    "model": "Bonneville",
+    "trim": "SSEi",
+    "body": "Sedan",
+    "table": "bnAD2003SSEi",
+    "profile": "bn00",
+    "source": "bn03pic",
+    "photo": "Q73-35229.jpg",
+    "role": "cross-check",
+    "limits": "SSEi on 17-inch wheels. Perspective and the hood and deck height are weakly constrained.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        639.069,
+        357.704
+      ],
+      [
+        232.313,
+        384.756
+      ]
+    ],
+    "yaw": -7.022,
+    "pitch": 9.805,
+    "hfov": 43.173,
+    "marks": {
+      "mirror": [
+        525,
+        272
+      ],
+      "frontDoor": [
+        571,
+        333
+      ],
+      "post": [
+        396,
+        279
+      ],
+      "frontPull": [
+        439,
+        310
+      ],
+      "rearPull": [
+        279,
+        307
+      ],
+      "rearDoor": [
+        251,
+        295
+      ],
+      "quarter": [
+        245,
+        263
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1990,
+    "model": "Bonneville",
+    "trim": "LE",
+    "body": "Sedan",
+    "table": "bn90v",
+    "profile": "bn88",
+    "source": "bn90le",
+    "photo": "IMG_3752-89478.jpg",
+    "role": "tuning",
+    "limits": "LE on 15-inch aluminum wheels. Keep wheel choice separate from the 14-inch example.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        624.136,
+        452.122
+      ],
+      [
+        192.374,
+        451.009
+      ]
+    ],
+    "yaw": -3.657,
+    "pitch": 0.938,
+    "hfov": 56.926,
+    "marks": {
+      "mirror": [
+        514,
+        353
+      ],
+      "frontDoor": [
+        552,
+        406
+      ],
+      "post": [
+        377,
+        361
+      ],
+      "frontPull": [
+        406,
+        372
+      ],
+      "rearPull": [
+        260,
+        370
+      ],
+      "rearDoor": [
+        214,
+        378
+      ],
+      "quarter": [
+        218,
+        357
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1990,
+    "model": "Bonneville",
+    "trim": "LE",
+    "body": "Sedan",
+    "table": "bn90v",
+    "profile": "bn88",
+    "source": "bn90le",
+    "photo": "IMG_3746-89457.jpg",
+    "role": "cross-check",
+    "limits": "Same LE with the driver-side fuel door visible. Alternate 15-inch wheels.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        187.844,
+        459.241
+      ],
+      [
+        614.372,
+        455.374
+      ]
+    ],
+    "yaw": 0.657,
+    "pitch": 1.876,
+    "hfov": 51.697,
+    "marks": {
+      "mirror": [
+        299,
+        360
+      ],
+      "frontDoor": [
+        263,
+        412
+      ],
+      "post": [
+        440,
+        367
+      ],
+      "frontPull": [
+        408,
+        379
+      ],
+      "rearPull": [
+        551,
+        377
+      ],
+      "rearDoor": [
+        595,
+        387
+      ],
+      "quarter": [
+        591,
+        363
+      ],
+      "fuel": [
+        666,
+        382
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1990,
+    "model": "Bonneville",
+    "trim": "SSE",
+    "body": "Sedan",
+    "table": "bn90v",
+    "profile": "bn88",
+    "source": "bn90sse",
+    "photo": "1990-pontiac-bonneville-sse-35k-miles-original-owner-non-smoker-mint-1.jpg",
+    "role": "cross-check",
+    "limits": "SSE. Source image is soft. Cladding differs from the LE and obscures the lower seams.",
+    "width": 800,
+    "height": 597.5,
+    "points": [
+      [
+        198.339,
+        346.195
+      ],
+      [
+        657.82,
+        336.523
+      ]
+    ],
+    "yaw": 2.663,
+    "pitch": 7.622,
+    "hfov": 76.298,
+    "marks": {
+      "mirror": [
+        324,
+        238
+      ],
+      "frontDoor": [
+        289,
+        292
+      ],
+      "post": [
+        478,
+        248
+      ],
+      "frontPull": [
+        448,
+        261
+      ],
+      "rearPull": [
+        597,
+        258
+      ],
+      "rearDoor": [
+        642,
+        266
+      ],
+      "quarter": [
+        646,
+        243
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1992,
+    "model": "Bonneville",
+    "trim": "SSE",
+    "body": "Sedan",
+    "table": "bnEd1992SSE",
+    "profile": "bn92",
+    "source": "bn92pics",
+    "photo": "1992_pontiac_bonneville_1000001633-52009-scaled.jpg",
+    "role": "tuning",
+    "limits": "SSE. Mirror housing center is approximate. Both sides have Aero-Lite wheels.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        196.277,
+        294.234
+      ],
+      [
+        552.962,
+        304.712
+      ]
+    ],
+    "yaw": 1.677,
+    "pitch": 14.843,
+    "hfov": 54.682,
+    "marks": {
+      "mirror": [
+        324,
+        216
+      ],
+      "frontDoor": [
+        259,
+        259
+      ],
+      "post": [
+        408,
+        224
+      ],
+      "frontPull": [
+        380,
+        241
+      ],
+      "rearPull": [
+        513,
+        241
+      ],
+      "rearDoor": [
+        543,
+        248
+      ],
+      "quarter": [
+        548,
+        207
+      ],
+      "fuel": [
+        603,
+        246
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1992,
+    "model": "Bonneville",
+    "trim": "SSE",
+    "body": "Sedan",
+    "table": "bnEd1992SSE",
+    "profile": "bn92",
+    "source": "bn92pics",
+    "photo": "1992_pontiac_bonneville_1000001637-51972-scaled.jpg",
+    "role": "cross-check",
+    "limits": "Same SSE viewed from the other side. The glass curves into the C-pillar.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        610.233,
+        317.852
+      ],
+      [
+        204.105,
+        303.934
+      ]
+    ],
+    "yaw": -7.495,
+    "pitch": 16.746,
+    "hfov": 57.799,
+    "marks": {
+      "mirror": [
+        487,
+        223
+      ],
+      "frontDoor": [
+        552,
+        276
+      ],
+      "post": [
+        388,
+        222
+      ],
+      "frontPull": [
+        419,
+        246
+      ],
+      "rearPull": [
+        260,
+        233
+      ],
+      "rearDoor": [
+        223,
+        238
+      ],
+      "quarter": [
+        213,
+        189
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1995,
+    "model": "Bonneville",
+    "trim": "SSEi",
+    "body": "Sedan",
+    "table": "bnAD1995SSE",
+    "profile": "bn92",
+    "source": "bn95v",
+    "photo": "1995_pontiac_bonneville_20220428_185719-88058-scaled.jpg",
+    "role": "holdout",
+    "limits": "SSEi. The listing reports 18-inch wheels. Rim edges are used for camera orientation only.",
+    "width": 800,
+    "height": 450.391,
+    "points": [
+      [
+        197.507,
+        296.76
+      ],
+      [
+        530.201,
+        287.861
+      ]
+    ],
+    "yaw": 10.601,
+    "pitch": 5.173,
+    "hfov": 74.421,
+    "marks": {
+      "mirror": [
+        329,
+        218
+      ],
+      "frontDoor": [
+        263,
+        260
+      ],
+      "post": [
+        401,
+        220
+      ],
+      "frontPull": [
+        377,
+        236
+      ],
+      "rearPull": [
+        494,
+        232
+      ],
+      "rearDoor": [
+        518,
+        236
+      ],
+      "quarter": [
+        523,
+        205
+      ],
+      "fuel": [
+        568,
+        234
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1997,
+    "model": "Bonneville",
+    "trim": "SSEi",
+    "body": "Sedan",
+    "table": "bn97guide",
+    "profile": "bn96",
+    "source": "bn97doors",
+    "photo": "1997-pontiac-bonneville-ssei-only-85000-miles-supercharged-super-clean-3.jpg",
+    "role": "tuning",
+    "limits": "White SSEi. Use doors and glazing. Rotating parts and suspension are not calibrated.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        164.13,
+        353.126
+      ],
+      [
+        602.248,
+        352.378
+      ]
+    ],
+    "yaw": 1.554,
+    "pitch": 6.283,
+    "hfov": 51.336,
+    "marks": {
+      "mirror": [
+        317,
+        253
+      ],
+      "frontDoor": [
+        240,
+        304
+      ],
+      "post": [
+        421,
+        260
+      ],
+      "frontPull": [
+        386,
+        282
+      ],
+      "rearPull": [
+        551,
+        276
+      ],
+      "rearDoor": [
+        586,
+        280
+      ],
+      "quarter": [
+        595,
+        239
+      ],
+      "fuel": [
+        656,
+        281
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 1997,
+    "model": "Bonneville",
+    "trim": "SSEi",
+    "body": "Sedan",
+    "table": "bn97guide",
+    "profile": "bn96",
+    "source": "bn97doors",
+    "photo": "1997-pontiac-bonneville-ssei-only-85000-miles-supercharged-super-clean-6.jpg",
+    "role": "cross-check",
+    "limits": "Same SSEi on the passenger side.",
+    "width": 800,
+    "height": 402.5,
+    "points": [
+      [
+        596.966,
+        270.239
+      ],
+      [
+        173.637,
+        262.984
+      ]
+    ],
+    "yaw": 1.42,
+    "pitch": 5.779,
+    "hfov": 60.995,
+    "marks": {
+      "mirror": [
+        448,
+        170
+      ],
+      "frontDoor": [
+        525,
+        231
+      ],
+      "post": [
+        351,
+        175
+      ],
+      "frontPull": [
+        383,
+        197
+      ],
+      "rearPull": [
+        225,
+        190
+      ],
+      "rearDoor": [
+        193,
+        199
+      ],
+      "quarter": [
+        185,
+        151
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Electra",
+    "trim": "Park Avenue",
+    "body": "Sedan",
+    "table": "el88book",
+    "profile": "el88",
+    "source": "ele88",
+    "photo": "IMG_6017-1-41540.jpg",
+    "role": "tuning",
+    "limits": "The passenger window is open. Roof and door positions come from the visible frame. Tires were replaced.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        605.118,
+        529.655
+      ],
+      [
+        206.674,
+        529.234
+      ]
+    ],
+    "yaw": 0.813,
+    "pitch": -4.533,
+    "hfov": 67.311,
+    "marks": {
+      "mirror": [
+        497,
+        436
+      ],
+      "frontDoor": [
+        533,
+        487
+      ],
+      "post": [
+        373,
+        443
+      ],
+      "frontPull": [
+        399,
+        454
+      ],
+      "rearPull": [
+        267,
+        453
+      ],
+      "rearDoor": [
+        228,
+        462
+      ],
+      "quarter": [
+        233,
+        443
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Electra",
+    "trim": "Park Avenue",
+    "body": "Sedan",
+    "table": "el88book",
+    "profile": "el88",
+    "source": "ele88",
+    "photo": "IMG_6007-2-41511.jpg",
+    "role": "tuning",
+    "limits": "The driver window is open. The replacement tire and whitewall are excluded from the wheel fit.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        199.24,
+        533.422
+      ],
+      [
+        602.173,
+        529.66
+      ]
+    ],
+    "yaw": 2.121,
+    "pitch": -3.871,
+    "hfov": 67.303,
+    "marks": {
+      "mirror": [
+        307,
+        440
+      ],
+      "frontDoor": [
+        273,
+        492
+      ],
+      "post": [
+        436,
+        444
+      ],
+      "frontPull": [
+        411,
+        456
+      ],
+      "rearPull": [
+        542,
+        455
+      ],
+      "rearDoor": [
+        581,
+        462
+      ],
+      "quarter": [
+        577,
+        443
+      ],
+      "fuel": [
+        647,
+        460
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Electra",
+    "trim": "Park Avenue",
+    "body": "Sedan",
+    "table": "el88book",
+    "profile": "el88",
+    "source": "ele88b",
+    "photo": "1988_buick_electra_1615944109b9161418B4A27-2E31-45B1-8FD0-CF3542EEF72F.jpeg",
+    "role": "holdout",
+    "limits": "Separate car. Accessory deck rails and splash guards are outside the study.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        187.405,
+        398.397
+      ],
+      [
+        613.396,
+        400.773
+      ]
+    ],
+    "yaw": 4.981,
+    "pitch": 5.78,
+    "hfov": 49.786,
+    "marks": {
+      "mirror": [
+        303,
+        301
+      ],
+      "frontDoor": [
+        265,
+        354
+      ],
+      "post": [
+        440,
+        310
+      ],
+      "frontPull": [
+        413,
+        322
+      ],
+      "rearPull": [
+        555,
+        323
+      ],
+      "rearDoor": [
+        597,
+        331
+      ],
+      "quarter": [
+        595,
+        311
+      ],
+      "fuel": [
+        666,
+        330
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Electra",
+    "trim": "Park Avenue",
+    "body": "Sedan",
+    "table": "el88book",
+    "profile": "el88",
+    "source": "ele88b",
+    "photo": "1988_buick_electra_1615944116916117A3BA9287-B0EE-486F-B37E-E7417755F8C5.jpeg",
+    "role": "holdout",
+    "limits": "Passenger side of the same reserved car. Hood ornament and mud flaps excluded from the study.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        624.027,
+        317.652
+      ],
+      [
+        175.196,
+        313.332
+      ]
+    ],
+    "yaw": 2.997,
+    "pitch": 14.606,
+    "hfov": 40.626,
+    "marks": {
+      "mirror": [
+        504,
+        214
+      ],
+      "frontDoor": [
+        541,
+        271
+      ],
+      "post": [
+        361,
+        222
+      ],
+      "frontPull": [
+        389,
+        234
+      ],
+      "rearPull": [
+        240,
+        233
+      ],
+      "rearDoor": [
+        194,
+        240
+      ],
+      "quarter": [
+        196,
+        221
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1989,
+    "model": "Electra",
+    "trim": "Park Avenue Ultra",
+    "body": "Sedan",
+    "table": "el89book",
+    "profile": "el88",
+    "source": "elUltra",
+    "photo": "buick-electra-park-avenue-ultra-sedan-4-door-tanbrown-1.jpg",
+    "role": "tuning",
+    "limits": "Listing identifies an Ultra. Vinyl top, wire covers and luggage rails may be dealer or owner changes. Original wheel choice unresolved.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        628.661,
+        367.598
+      ],
+      [
+        182.154,
+        365.177
+      ]
+    ],
+    "yaw": 1.248,
+    "pitch": 3.636,
+    "hfov": 58.244,
+    "marks": {
+      "mirror": [
+        504,
+        269
+      ],
+      "frontDoor": [
+        543,
+        319
+      ],
+      "post": [
+        364,
+        279
+      ],
+      "frontPull": [
+        388,
+        290
+      ],
+      "rearPull": [
+        239,
+        289
+      ],
+      "rearDoor": [
+        198,
+        297
+      ],
+      "quarter": [
+        201,
+        279
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1989,
+    "model": "Electra",
+    "trim": "Park Avenue Ultra",
+    "body": "Sedan",
+    "table": "el89book",
+    "profile": "el88",
+    "source": "elUltra",
+    "photo": "buick-electra-park-avenue-ultra-sedan-4-door-tanbrown-2.jpg",
+    "role": "tuning",
+    "limits": "Small image. The nose and end of the deck are cropped. The luggage rack is excluded.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        150.34,
+        383.606
+      ],
+      [
+        637.894,
+        369.416
+      ]
+    ],
+    "yaw": 4.45,
+    "pitch": 6.949,
+    "hfov": 54.159,
+    "marks": {
+      "mirror": [
+        277,
+        263
+      ],
+      "frontDoor": [
+        234,
+        326
+      ],
+      "post": [
+        433,
+        276
+      ],
+      "frontPull": [
+        406,
+        288
+      ],
+      "rearPull": [
+        570,
+        285
+      ],
+      "rearDoor": [
+        616,
+        293
+      ],
+      "quarter": [
+        610,
+        271
+      ],
+      "fuel": [
+        698,
+        290
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2004,
+    "model": "Grand Prix",
+    "trim": "GTP · Comp G",
+    "body": "Sedan",
+    "table": "gtp4",
+    "profile": "gp04",
+    "source": "gp4White",
+    "photo": "20260619_121408-04868.jpg",
+    "role": "holdout",
+    "limits": "Different Comp G on ten-spoke wheels. The listing reports 255/55 tires.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        574.036,
+        391.796
+      ],
+      [
+        235.052,
+        395.004
+      ]
+    ],
+    "yaw": 0.36,
+    "pitch": 5.755,
+    "hfov": 34.292,
+    "marks": {
+      "mirror": [
+        485,
+        312
+      ],
+      "frontDoor": [
+        517,
+        350
+      ],
+      "post": [
+        378,
+        313
+      ],
+      "frontPull": [
+        405,
+        333
+      ],
+      "rearPull": [
+        287,
+        327
+      ],
+      "rearDoor": [
+        254,
+        339
+      ],
+      "quarter": [
+        270,
+        291
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2004,
+    "model": "Grand Prix",
+    "trim": "GTP · Comp G",
+    "body": "Sedan",
+    "table": "gtp4",
+    "profile": "gp04",
+    "source": "gp4White",
+    "photo": "20260619_121402-04868.jpg",
+    "role": "holdout",
+    "limits": "Same car in a front three-quarter view.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        532.237,
+        380.811
+      ],
+      [
+        197.346,
+        368.93
+      ]
+    ],
+    "yaw": 13.415,
+    "pitch": -0.676,
+    "hfov": 83.41,
+    "marks": {
+      "mirror": [
+        423,
+        287
+      ],
+      "frontDoor": [
+        465,
+        334
+      ],
+      "post": [
+        328,
+        293
+      ],
+      "frontPull": [
+        350,
+        311
+      ],
+      "rearPull": [
+        241,
+        303
+      ],
+      "rearDoor": [
+        214,
+        313
+      ],
+      "quarter": [
+        235,
+        273
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2004,
+    "model": "Grand Prix",
+    "trim": "GTP · Comp G",
+    "body": "Sedan",
+    "table": "gtp4",
+    "profile": "gp04",
+    "source": "gp4photos",
+    "photo": "IMG_2888-42341.jpg",
+    "role": "tuning",
+    "limits": "Photographed car has 18-inch Alcoa wheels. The standard tire example stays separate.",
+    "width": 800,
+    "height": 533.2,
+    "points": [
+      [
+        226.308,
+        390.028
+      ],
+      [
+        584.619,
+        394.953
+      ]
+    ],
+    "yaw": 1.185,
+    "pitch": -1.508,
+    "hfov": 39.551,
+    "marks": {
+      "mirror": [
+        324,
+        307
+      ],
+      "frontDoor": [
+        288,
+        351
+      ],
+      "post": [
+        434,
+        311
+      ],
+      "frontPull": [
+        405,
+        329
+      ],
+      "rearPull": [
+        531,
+        322
+      ],
+      "rearDoor": [
+        564,
+        335
+      ],
+      "quarter": [
+        550,
+        289
+      ],
+      "fuel": [
+        631,
+        332
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2004,
+    "model": "Grand Prix",
+    "trim": "GTP · Comp G",
+    "body": "Sedan",
+    "table": "gtp4",
+    "profile": "gp04",
+    "source": "gp4photos",
+    "photo": "IMG_2896-42365.jpg",
+    "role": "cross-check",
+    "limits": "Same car, opposite side on 18-inch wheels.",
+    "width": 800,
+    "height": 533.2,
+    "points": [
+      [
+        599.483,
+        380.774
+      ],
+      [
+        220.246,
+        384.198
+      ]
+    ],
+    "yaw": -2.021,
+    "pitch": 1.925,
+    "hfov": 38.498,
+    "marks": {
+      "mirror": [
+        496,
+        292
+      ],
+      "frontDoor": [
+        536,
+        340
+      ],
+      "post": [
+        382,
+        297
+      ],
+      "frontPull": [
+        412,
+        315
+      ],
+      "rearPull": [
+        278,
+        307
+      ],
+      "rearDoor": [
+        243,
+        321
+      ],
+      "quarter": [
+        258,
+        270
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "cm",
+    "year": 2000,
+    "model": "Grand Prix",
+    "trim": "GT",
+    "body": "Sedan",
+    "table": "manual2000",
+    "profile": "gp97",
+    "source": "gpGT00",
+    "photo": "IMG_2907-12873-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "GT sedan. The finish and wheels differ from the GTP.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        614.229,
+        361.081
+      ],
+      [
+        167.788,
+        337.447
+      ]
+    ],
+    "yaw": 6.525,
+    "pitch": 9.076,
+    "hfov": 56.39,
+    "marks": {
+      "mirror": [
+        480,
+        244
+      ],
+      "frontDoor": [
+        538,
+        310
+      ],
+      "post": [
+        358,
+        252
+      ],
+      "frontPull": [
+        385,
+        271
+      ],
+      "rearPull": [
+        210,
+        257
+      ],
+      "rearDoor": [
+        186,
+        270
+      ],
+      "quarter": [
+        200,
+        225
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "cm",
+    "year": 2000,
+    "model": "Grand Prix",
+    "trim": "GT",
+    "body": "Sedan",
+    "table": "manual2000",
+    "profile": "gp97",
+    "source": "gpGT00",
+    "photo": "IMG_2901-12778-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "Same GT sedan. More oblique view.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        200.773,
+        351.72
+      ],
+      [
+        644.047,
+        353.342
+      ]
+    ],
+    "yaw": 12.025,
+    "pitch": 8.78,
+    "hfov": 72.799,
+    "marks": {
+      "mirror": [
+        351,
+        238
+      ],
+      "frontDoor": [
+        290,
+        302
+      ],
+      "post": [
+        477,
+        255
+      ],
+      "frontPull": [
+        448,
+        273
+      ],
+      "rearPull": [
+        615,
+        273
+      ],
+      "rearDoor": [
+        637,
+        286
+      ],
+      "quarter": [
+        624,
+        246
+      ],
+      "fuel": [
+        702,
+        280
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "cm",
+    "year": 2001,
+    "model": "Grand Prix",
+    "trim": "GT",
+    "body": "Sedan",
+    "table": "manual2001",
+    "profile": "gp97",
+    "source": "gpGT01",
+    "photo": "IMG_2104-1-scaled.jpg",
+    "role": "holdout",
+    "limits": "Separate GT sedan. Window trim changes the apparent glass edge.",
+    "width": 800,
+    "height": 483.594,
+    "points": [
+      [
+        161.661,
+        364.002
+      ],
+      [
+        617.546,
+        361.648
+      ]
+    ],
+    "yaw": 0.474,
+    "pitch": -0.867,
+    "hfov": 53.557,
+    "marks": {
+      "mirror": [
+        290,
+        253
+      ],
+      "frontDoor": [
+        236,
+        309
+      ],
+      "post": [
+        422,
+        266
+      ],
+      "frontPull": [
+        390,
+        284
+      ],
+      "rearPull": [
+        570,
+        277
+      ],
+      "rearDoor": [
+        596,
+        286
+      ],
+      "quarter": [
+        583,
+        244
+      ],
+      "fuel": [
+        674,
+        281
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "cm",
+    "year": 2001,
+    "model": "Grand Prix",
+    "trim": "GT",
+    "body": "Sedan",
+    "table": "manual2001",
+    "profile": "gp97",
+    "source": "gpGT01",
+    "photo": "IMG_2113-1-scaled.jpg",
+    "role": "holdout",
+    "limits": "Same GT sedan from a rear angle. Use as a perspective stress test.",
+    "width": 800,
+    "height": 533.594,
+    "points": [
+      [
+        676.969,
+        332.144
+      ],
+      [
+        309.899,
+        360.895
+      ]
+    ],
+    "yaw": -30.288,
+    "pitch": -0.18,
+    "hfov": 52.142,
+    "marks": {
+      "mirror": [
+        594,
+        236
+      ],
+      "frontDoor": [
+        631,
+        296
+      ],
+      "post": [
+        490,
+        247
+      ],
+      "frontPull": [
+        520,
+        266
+      ],
+      "rearPull": [
+        357,
+        260
+      ],
+      "rearDoor": [
+        333,
+        270
+      ],
+      "quarter": [
+        328,
+        224
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2002,
+    "model": "Grand Prix",
+    "trim": "GTP",
+    "body": "Sedan",
+    "table": "s02gtp",
+    "profile": "gp97",
+    "source": "gpPicSedan",
+    "photo": "IMG_3761-copy-2026-07-17-trs-99314.jpg",
+    "role": "tuning",
+    "limits": "Special edition. The body outline can include trim changes.",
+    "width": 800,
+    "height": 533.174,
+    "points": [
+      [
+        166.57,
+        398.375
+      ],
+      [
+        639.402,
+        395.553
+      ]
+    ],
+    "yaw": 1.852,
+    "pitch": -1.349,
+    "hfov": 52.963,
+    "marks": {
+      "mirror": [
+        305,
+        285
+      ],
+      "frontDoor": [
+        245,
+        347
+      ],
+      "post": [
+        437,
+        295
+      ],
+      "frontPull": [
+        405,
+        316
+      ],
+      "rearPull": [
+        591,
+        307
+      ],
+      "rearDoor": [
+        616,
+        320
+      ],
+      "quarter": [
+        603,
+        277
+      ],
+      "fuel": [
+        696,
+        310
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2002,
+    "model": "Grand Prix",
+    "trim": "GTP",
+    "body": "Sedan",
+    "table": "s02gtp",
+    "profile": "gp97",
+    "source": "gpPicSedan",
+    "photo": "IMG_3771-59754.jpg",
+    "role": "tuning",
+    "limits": "Same sedan, opposite side.",
+    "width": 800,
+    "height": 533.2,
+    "points": [
+      [
+        599.623,
+        397.37
+      ],
+      [
+        231.494,
+        398.612
+      ]
+    ],
+    "yaw": 0.366,
+    "pitch": 0.532,
+    "hfov": 52.958,
+    "marks": {
+      "mirror": [
+        491,
+        309
+      ],
+      "frontDoor": [
+        539,
+        359
+      ],
+      "post": [
+        390,
+        319
+      ],
+      "frontPull": [
+        415,
+        335
+      ],
+      "rearPull": [
+        269,
+        330
+      ],
+      "rearDoor": [
+        249,
+        340
+      ],
+      "quarter": [
+        257,
+        306
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "cm",
+    "year": 1998,
+    "model": "Grand Prix",
+    "trim": "GTP",
+    "body": "Coupe",
+    "table": "manual1998",
+    "profile": "gp97c",
+    "source": "gpPace98",
+    "photo": "GTP_10-scaled-4908742b9ff196dbd87f79ea7eebab33.jpg",
+    "role": "cross-check",
+    "limits": "Pace car on 18-inch wheels with modified suspension. Use horizontal features only.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        637.47,
+        365.248
+      ],
+      [
+        211.894,
+        379.665
+      ]
+    ],
+    "yaw": 1.842,
+    "pitch": 10.896,
+    "hfov": 42.195,
+    "marks": {
+      "mirror": [
+        510,
+        268
+      ],
+      "frontDoor": [
+        564,
+        323
+      ],
+      "post": [
+        349,
+        285
+      ],
+      "frontPull": [
+        377,
+        300
+      ],
+      "rearDoor": [
+        349,
+        308
+      ],
+      "quarter": [
+        238,
+        271
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2002,
+    "model": "Grand Prix",
+    "trim": "GTP",
+    "body": "Coupe",
+    "table": "c02gtp",
+    "profile": "gp97c",
+    "source": "gpPicCoupe",
+    "photo": "2002_pontiac_grand-prix_IMG_4739-06056.jpg",
+    "role": "tuning",
+    "limits": "Three-spoke wheels. Ignore the open sunroof.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        151.823,
+        284.052
+      ],
+      [
+        622.279,
+        280.595
+      ]
+    ],
+    "yaw": -2.474,
+    "pitch": 8.682,
+    "hfov": 76.236,
+    "marks": {
+      "mirror": [
+        276,
+        164
+      ],
+      "frontDoor": [
+        223,
+        234
+      ],
+      "post": [
+        462,
+        178
+      ],
+      "frontPull": [
+        430,
+        194
+      ],
+      "rearDoor": [
+        464,
+        204
+      ],
+      "quarter": [
+        587,
+        158
+      ],
+      "fuel": [
+        691,
+        191
+      ]
+    }
+  },
+  {
+    "make": "Pontiac",
+    "unit": "in",
+    "year": 2002,
+    "model": "Grand Prix",
+    "trim": "GTP",
+    "body": "Coupe",
+    "table": "c02gtp",
+    "profile": "gp97c",
+    "source": "gpPicCoupe",
+    "photo": "2002_pontiac_grand-prix_IMG_4744-06022-scaled.jpg",
+    "role": "tuning",
+    "limits": "Same coupe, opposite side.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        656.58,
+        336.607
+      ],
+      [
+        180.698,
+        327.407
+      ]
+    ],
+    "yaw": -3.324,
+    "pitch": -1.768,
+    "hfov": 57.347,
+    "marks": {
+      "mirror": [
+        524,
+        221
+      ],
+      "frontDoor": [
+        581,
+        285
+      ],
+      "post": [
+        347,
+        230
+      ],
+      "frontPull": [
+        377,
+        246
+      ],
+      "rearDoor": [
+        345,
+        253
+      ],
+      "quarter": [
+        220,
+        205
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2005,
+    "model": "LaCrosse",
+    "trim": "CX",
+    "body": "Sedan",
+    "table": "lc05book",
+    "profile": "lc05",
+    "source": "lc05photo",
+    "photo": "MG_0412-19566-scaled.jpg",
+    "role": "tuning",
+    "limits": "CX on 16-inch wheel covers. The rim fit suggests a very low viewpoint. Exclude projected heights.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        191.378,
+        397.791
+      ],
+      [
+        624.084,
+        391.026
+      ]
+    ],
+    "yaw": 0.5,
+    "pitch": -6.092,
+    "hfov": 28.931,
+    "marks": {
+      "mirror": [
+        315,
+        283
+      ],
+      "frontDoor": [
+        265,
+        346
+      ],
+      "post": [
+        439,
+        291
+      ],
+      "frontPull": [
+        405,
+        316
+      ],
+      "rearPull": [
+        562,
+        310
+      ],
+      "rearDoor": [
+        590,
+        318
+      ],
+      "quarter": [
+        602,
+        268
+      ],
+      "fuel": [
+        678,
+        311
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2005,
+    "model": "LaCrosse",
+    "trim": "CX",
+    "body": "Sedan",
+    "table": "lc05book",
+    "profile": "lc05",
+    "source": "lc05photo",
+    "photo": "MG_0443-19830-scaled.jpg",
+    "role": "cross-check",
+    "limits": "Same CX from the right. Pitch is estimated from wheel faces in a low view.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        610.859,
+        378.884
+      ],
+      [
+        185.226,
+        379.185
+      ]
+    ],
+    "yaw": -0.123,
+    "pitch": -5.62,
+    "hfov": 29.541,
+    "marks": {
+      "mirror": [
+        482,
+        268
+      ],
+      "frontDoor": [
+        538,
+        341
+      ],
+      "post": [
+        366,
+        278
+      ],
+      "frontPull": [
+        400,
+        301
+      ],
+      "rearPull": [
+        245,
+        299
+      ],
+      "rearDoor": [
+        216,
+        303
+      ],
+      "quarter": [
+        205,
+        258
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2004,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsEd2004Custom",
+    "profile": "ls00",
+    "source": "ls04pics",
+    "photo": "2004_buick_lesabre_IMG_0117-74637-scaled.jpeg",
+    "role": "tuning",
+    "limits": "Custom on 16-inch wheels. Vehicle ends cropped. Use side features only.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        122.9,
+        320.141
+      ],
+      [
+        720.323,
+        283.691
+      ]
+    ],
+    "yaw": 5.536,
+    "pitch": 17.499,
+    "hfov": 71.149,
+    "marks": {
+      "mirror": [
+        288,
+        151
+      ],
+      "frontDoor": [
+        223,
+        242
+      ],
+      "post": [
+        478,
+        164
+      ],
+      "frontPull": [
+        440,
+        196
+      ],
+      "rearPull": [
+        676,
+        176
+      ],
+      "rearDoor": [
+        712,
+        178
+      ],
+      "quarter": [
+        700,
+        136
+      ],
+      "fuel": [
+        742,
+        163
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2004,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsEd2004Custom",
+    "profile": "ls00",
+    "source": "ls04pics",
+    "photo": "2004_buick_lesabre_IMG_0169-74166-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "Same Custom seen from the other side. Front and rear hubs are in view. The rear bumper is cropped.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        607.56,
+        326.671
+      ],
+      [
+        166.166,
+        338.327
+      ]
+    ],
+    "yaw": -9.874,
+    "pitch": 15.716,
+    "hfov": 50.731,
+    "marks": {
+      "mirror": [
+        497,
+        226
+      ],
+      "frontDoor": [
+        543,
+        280
+      ],
+      "post": [
+        366,
+        235
+      ],
+      "frontPull": [
+        397,
+        257
+      ],
+      "rearPull": [
+        214,
+        251
+      ],
+      "rearDoor": [
+        182,
+        255
+      ],
+      "quarter": [
+        190,
+        219
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2004,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsEd2004Custom",
+    "profile": "ls00",
+    "source": "ls04pics",
+    "photo": "2004_buick_lesabre_IMG_0167-74177-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "More oblique view of the same car.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        635.909,
+        280.925
+      ],
+      [
+        232.599,
+        303.867
+      ]
+    ],
+    "yaw": -13.127,
+    "pitch": 17.738,
+    "hfov": 61.808,
+    "marks": {
+      "mirror": [
+        542,
+        186
+      ],
+      "frontDoor": [
+        582,
+        240
+      ],
+      "post": [
+        417,
+        200
+      ],
+      "frontPull": [
+        448,
+        221
+      ],
+      "rearPull": [
+        278,
+        219
+      ],
+      "rearDoor": [
+        248,
+        218
+      ],
+      "quarter": [
+        253,
+        190
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "buick91",
+    "profile": "ls88",
+    "source": "ls91sed",
+    "photo": "1991-buick-lesabre-custom-4-door-sedan-clean-title-1-owner-car-runs-excellent-6.jpg",
+    "role": "tuning",
+    "limits": "Custom with wire-style wheel covers. Rim fit gave an implausibly low camera, so approximate angles follow the scene and shoulder line.",
+    "width": 800,
+    "height": 531.25,
+    "points": [
+      [
+        180.169,
+        337.279
+      ],
+      [
+        615.765,
+        364.6
+      ]
+    ],
+    "yaw": 4.0,
+    "pitch": 7.0,
+    "hfov": 52.0,
+    "marks": {
+      "mirror": [
+        305,
+        246
+      ],
+      "frontDoor": [
+        263,
+        297
+      ],
+      "post": [
+        442,
+        263
+      ],
+      "frontPull": [
+        415,
+        273
+      ],
+      "rearPull": [
+        558,
+        281
+      ],
+      "rearDoor": [
+        601,
+        287
+      ],
+      "quarter": [
+        594,
+        268
+      ],
+      "fuel": [
+        668,
+        294
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "buick91",
+    "profile": "ls88",
+    "source": "ls91sed",
+    "photo": "1991-buick-lesabre-custom-4-door-sedan-clean-title-1-owner-car-runs-excellent-7.jpg",
+    "role": "cross-check",
+    "limits": "Same sedan. Strong front perspective and a cropped tire. Expect larger shifts around the mirror.",
+    "width": 800,
+    "height": 531.25,
+    "points": [
+      [
+        500.008,
+        378.521
+      ],
+      [
+        143.277,
+        308.532
+      ]
+    ],
+    "yaw": 32.505,
+    "pitch": 4.912,
+    "hfov": 64.217,
+    "marks": {
+      "mirror": [
+        379,
+        245
+      ],
+      "frontDoor": [
+        416,
+        312
+      ],
+      "post": [
+        272,
+        243
+      ],
+      "frontPull": [
+        286,
+        257
+      ],
+      "rearPull": [
+        183,
+        243
+      ],
+      "rearDoor": [
+        158,
+        243
+      ],
+      "quarter": [
+        165,
+        227
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "LeSabre",
+    "trim": "T-Type",
+    "body": "Coupe",
+    "table": "ls88guide",
+    "profile": "ls88c",
+    "source": "ls88t",
+    "photo": "88-Lesabre-TType-57-30165-scaled.jpg",
+    "role": "tuning",
+    "limits": "T-Type. The right mirror is obscured or absent. Pitch adjusted using the garage verticals and cabin outline. Do not infer roof height.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        583.46,
+        367.412
+      ],
+      [
+        195.381,
+        368.814
+      ]
+    ],
+    "yaw": -2.687,
+    "pitch": 6.0,
+    "hfov": 50.0,
+    "marks": {
+      "frontDoor": [
+        516,
+        340
+      ],
+      "post": [
+        315,
+        288
+      ],
+      "frontPull": [
+        335,
+        298
+      ],
+      "rearDoor": [
+        313,
+        308
+      ],
+      "quarter": [
+        204,
+        284
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "LeSabre",
+    "trim": "Limited",
+    "body": "Sedan",
+    "table": "ls92USA",
+    "profile": "ls92",
+    "source": "ls92pics",
+    "photo": "DSC_6792-scaled-71431.jpg",
+    "role": "tuning",
+    "limits": "205/65 replacement tires on 15-inch wheels. The 205/70 model tire and unloaded radius are intentionally retained.",
+    "width": 800,
+    "height": 533.594,
+    "points": [
+      [
+        167.925,
+        348.323
+      ],
+      [
+        611.369,
+        347.106
+      ]
+    ],
+    "yaw": 0.371,
+    "pitch": 2.264,
+    "hfov": 27.099,
+    "marks": {
+      "mirror": [
+        321,
+        246
+      ],
+      "frontDoor": [
+        246,
+        299
+      ],
+      "post": [
+        425,
+        251
+      ],
+      "frontPull": [
+        390,
+        268
+      ],
+      "rearPull": [
+        552,
+        265
+      ],
+      "rearDoor": [
+        589,
+        273
+      ],
+      "quarter": [
+        589,
+        245
+      ],
+      "fuel": [
+        664,
+        272
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "LeSabre",
+    "trim": "Limited",
+    "body": "Sedan",
+    "table": "ls92USA",
+    "profile": "ls92",
+    "source": "ls92pics",
+    "photo": "DSC_6823-scaled-71434.jpg",
+    "role": "cross-check",
+    "limits": "Same Limited on the opposite side. Body molding and handle positions only.",
+    "width": 800,
+    "height": 533.594,
+    "points": [
+      [
+        607.356,
+        350.592
+      ],
+      [
+        187.158,
+        347.055
+      ]
+    ],
+    "yaw": -1.426,
+    "pitch": 3.06,
+    "hfov": 21.719,
+    "marks": {
+      "mirror": [
+        463,
+        254
+      ],
+      "frontDoor": [
+        536,
+        304
+      ],
+      "post": [
+        365,
+        257
+      ],
+      "frontPull": [
+        399,
+        274
+      ],
+      "rearPull": [
+        245,
+        270
+      ],
+      "rearDoor": [
+        209,
+        277
+      ],
+      "quarter": [
+        212,
+        250
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1995,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsManual1995",
+    "profile": "ls92",
+    "source": "ls95v",
+    "photo": "1995_buick_lesabre_IMG_6724-53650-scaled.jpeg",
+    "role": "holdout",
+    "limits": "Different car and trim. 1995 Custom with 15-inch wheels.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        181.423,
+        486.103
+      ],
+      [
+        615.516,
+        477.45
+      ]
+    ],
+    "yaw": 0.153,
+    "pitch": 2.501,
+    "hfov": 46.096,
+    "marks": {
+      "mirror": [
+        328,
+        387
+      ],
+      "frontDoor": [
+        256,
+        427
+      ],
+      "post": [
+        431,
+        385
+      ],
+      "frontPull": [
+        398,
+        404
+      ],
+      "rearPull": [
+        558,
+        398
+      ],
+      "rearDoor": [
+        595,
+        404
+      ],
+      "quarter": [
+        590,
+        378
+      ],
+      "fuel": [
+        668,
+        402
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1995,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsManual1995",
+    "profile": "ls92",
+    "source": "ls95v",
+    "photo": "1995_buick_lesabre_IMG_6651-53052-scaled.jpeg",
+    "role": "holdout",
+    "limits": "Same Custom from the right.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        624.863,
+        466.964
+      ],
+      [
+        192.392,
+        476.081
+      ]
+    ],
+    "yaw": -0.941,
+    "pitch": 3.791,
+    "hfov": 46.468,
+    "marks": {
+      "mirror": [
+        475,
+        374
+      ],
+      "frontDoor": [
+        551,
+        416
+      ],
+      "post": [
+        375,
+        376
+      ],
+      "frontPull": [
+        409,
+        394
+      ],
+      "rearPull": [
+        248,
+        394
+      ],
+      "rearDoor": [
+        210,
+        400
+      ],
+      "quarter": [
+        213,
+        375
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1997,
+    "model": "LeSabre",
+    "trim": "Limited",
+    "body": "Sedan",
+    "table": "lsManual1997",
+    "profile": "ls97",
+    "source": "ls97v",
+    "photo": "IMG_0589-1-scaled-bb48fccfb80c61fa6e91ece3a05c18e8.jpg",
+    "role": "tuning",
+    "limits": "Limited with wire-style covers. Side glass corners have bright trim.",
+    "width": 800,
+    "height": 450.0,
+    "points": [
+      [
+        163.413,
+        270.054
+      ],
+      [
+        601.457,
+        268.237
+      ]
+    ],
+    "yaw": 0.837,
+    "pitch": 18.757,
+    "hfov": 54.723,
+    "marks": {
+      "mirror": [
+        312,
+        173
+      ],
+      "frontDoor": [
+        237,
+        215
+      ],
+      "post": [
+        419,
+        175
+      ],
+      "frontPull": [
+        383,
+        194
+      ],
+      "rearPull": [
+        548,
+        190
+      ],
+      "rearDoor": [
+        586,
+        201
+      ],
+      "quarter": [
+        582,
+        168
+      ],
+      "fuel": [
+        660,
+        195
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1997,
+    "model": "LeSabre",
+    "trim": "Limited",
+    "body": "Sedan",
+    "table": "lsManual1997",
+    "profile": "ls97",
+    "source": "ls97v",
+    "photo": "IMG_0583-1-scaled-af120e763053cd48a68b7e9f6b732f14-e1794408552303.jpg",
+    "role": "cross-check",
+    "limits": "Same Limited. Opposite view.",
+    "width": 800,
+    "height": 451.457,
+    "points": [
+      [
+        642.839,
+        278.843
+      ],
+      [
+        181.695,
+        283.415
+      ]
+    ],
+    "yaw": 0.707,
+    "pitch": 13.961,
+    "hfov": 62.375,
+    "marks": {
+      "mirror": [
+        483,
+        177
+      ],
+      "frontDoor": [
+        565,
+        224
+      ],
+      "post": [
+        374,
+        181
+      ],
+      "frontPull": [
+        412,
+        199
+      ],
+      "rearPull": [
+        237,
+        196
+      ],
+      "rearDoor": [
+        198,
+        202
+      ],
+      "quarter": [
+        201,
+        176
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1998,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsManual1998",
+    "profile": "ls97",
+    "source": "ls98v",
+    "photo": "1998_buick_lesabre_IMG_8183-56320.jpeg",
+    "role": "holdout",
+    "limits": "1998 Custom with an alternative wheel. Compare exterior landmarks only.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        174.442,
+        288.317
+      ],
+      [
+        584.762,
+        294.415
+      ]
+    ],
+    "yaw": -4.839,
+    "pitch": 18.288,
+    "hfov": 63.797,
+    "marks": {
+      "mirror": [
+        304,
+        195
+      ],
+      "frontDoor": [
+        237,
+        243
+      ],
+      "post": [
+        405,
+        201
+      ],
+      "frontPull": [
+        372,
+        216
+      ],
+      "rearPull": [
+        530,
+        213
+      ],
+      "rearDoor": [
+        570,
+        220
+      ],
+      "quarter": [
+        570,
+        194
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1998,
+    "model": "LeSabre",
+    "trim": "Custom",
+    "body": "Sedan",
+    "table": "lsManual1998",
+    "profile": "ls97",
+    "source": "ls98v",
+    "photo": "1998_buick_lesabre_IMG_8160-56212.jpeg",
+    "role": "holdout",
+    "limits": "Same car seen from high on the other side. A steep angle makes this a weaker check.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        648.228,
+        356.185
+      ],
+      [
+        228.004,
+        353.094
+      ]
+    ],
+    "yaw": -2.164,
+    "pitch": 21.201,
+    "hfov": 51.572,
+    "marks": {
+      "mirror": [
+        510,
+        269
+      ],
+      "frontDoor": [
+        579,
+        305
+      ],
+      "post": [
+        410,
+        267
+      ],
+      "frontPull": [
+        443,
+        284
+      ],
+      "rearPull": [
+        283,
+        279
+      ],
+      "rearDoor": [
+        244,
+        281
+      ],
+      "quarter": [
+        247,
+        258
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2007,
+    "model": "Lucerne",
+    "trim": "CXL",
+    "body": "Sedan",
+    "table": "lu07book",
+    "profile": "lu06",
+    "source": "lu07side",
+    "photo": "639239429622863650.jpg",
+    "role": "tuning",
+    "limits": "CXL V6 on 17-inch wheels. Building reflections and window trim obscure the glass edge.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        653.485,
+        367.918
+      ],
+      [
+        166.672,
+        349.518
+      ]
+    ],
+    "yaw": 0.338,
+    "pitch": 8.025,
+    "hfov": 62.308,
+    "marks": {
+      "mirror": [
+        529,
+        243
+      ],
+      "frontDoor": [
+        572,
+        312
+      ],
+      "post": [
+        382,
+        246
+      ],
+      "frontPull": [
+        417,
+        279
+      ],
+      "rearPull": [
+        245,
+        268
+      ],
+      "rearDoor": [
+        207,
+        269
+      ],
+      "quarter": [
+        211,
+        231
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2007,
+    "model": "Lucerne",
+    "trim": "CXL",
+    "body": "Sedan",
+    "table": "lu07book",
+    "profile": "lu06",
+    "source": "lu07side",
+    "photo": "639239429667720824.jpg",
+    "role": "cross-check",
+    "limits": "Opposite side of the same car. The wheel faces are at different angles.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        142.045,
+        375.55
+      ],
+      [
+        628.631,
+        367.132
+      ]
+    ],
+    "yaw": 4.094,
+    "pitch": 7.065,
+    "hfov": 62.833,
+    "marks": {
+      "mirror": [
+        273,
+        251
+      ],
+      "frontDoor": [
+        228,
+        316
+      ],
+      "post": [
+        422,
+        260
+      ],
+      "frontPull": [
+        386,
+        293
+      ],
+      "rearPull": [
+        554,
+        286
+      ],
+      "rearDoor": [
+        590,
+        290
+      ],
+      "quarter": [
+        587,
+        252
+      ],
+      "fuel": [
+        629,
+        270
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "Park Avenue",
+    "trim": "Base",
+    "body": "Sedan",
+    "table": "pa91guide",
+    "profile": "pa91",
+    "source": "pa91pics",
+    "photo": "AaronOtto_BuickParkAvenue_70-35312-scaled.jpeg",
+    "role": "tuning",
+    "limits": "Base sedan with original-style wheel covers. Angle of view and ride height are estimates.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        634.767,
+        375.897
+      ],
+      [
+        199.527,
+        374.032
+      ]
+    ],
+    "yaw": 1.868,
+    "pitch": 3.13,
+    "hfov": 30.818,
+    "marks": {
+      "mirror": [
+        486,
+        279
+      ],
+      "frontDoor": [
+        559,
+        322
+      ],
+      "post": [
+        382,
+        279
+      ],
+      "frontPull": [
+        416,
+        296
+      ],
+      "rearPull": [
+        256,
+        292
+      ],
+      "rearDoor": [
+        219,
+        293
+      ],
+      "quarter": [
+        230,
+        273
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "Park Avenue",
+    "trim": "Ultra",
+    "body": "Sedan",
+    "table": "pa91guide",
+    "profile": "pa91",
+    "source": "pa91uCheck",
+    "photo": "buick-park-avenue-ultra-with-36k-original-miles-sedan-4-door-38l-4.jpg",
+    "role": "holdout",
+    "limits": "Different 1991 Ultra on dense radial alloy wheels. Single lower-resolution side photo. Rim face and lip give different camera estimates.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        158.269,
+        357.706
+      ],
+      [
+        597.43,
+        355.565
+      ]
+    ],
+    "yaw": -1.932,
+    "pitch": 8.581,
+    "hfov": 31.306,
+    "marks": {
+      "mirror": [
+        303,
+        261
+      ],
+      "frontDoor": [
+        232,
+        302
+      ],
+      "post": [
+        408,
+        263
+      ],
+      "frontPull": [
+        375,
+        280
+      ],
+      "rearPull": [
+        539,
+        276
+      ],
+      "rearDoor": [
+        577,
+        281
+      ],
+      "quarter": [
+        564,
+        255
+      ],
+      "fuel": [
+        654,
+        282
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1994,
+    "model": "Park Avenue",
+    "trim": "Base",
+    "body": "Sedan",
+    "table": "paBook1994",
+    "profile": "pa91",
+    "source": "pa94pics",
+    "photo": "DSC09287-85885.jpg",
+    "role": "tuning",
+    "limits": "Base sedan with 15-inch wheels. Small image scale limits edge picking.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        214.622,
+        304.958
+      ],
+      [
+        556.739,
+        304.731
+      ]
+    ],
+    "yaw": 3.551,
+    "pitch": 7.284,
+    "hfov": 72.327,
+    "marks": {
+      "mirror": [
+        335,
+        226
+      ],
+      "frontDoor": [
+        275,
+        264
+      ],
+      "post": [
+        417,
+        227
+      ],
+      "frontPull": [
+        391,
+        242
+      ],
+      "rearPull": [
+        518,
+        239
+      ],
+      "rearDoor": [
+        545,
+        240
+      ],
+      "quarter": [
+        539,
+        223
+      ],
+      "fuel": [
+        599,
+        246
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2000,
+    "model": "Park Avenue",
+    "trim": "Base",
+    "body": "Sedan",
+    "table": "paBook2000",
+    "profile": "pa97",
+    "source": "pa00Check",
+    "photo": "2000_buick_park-avenue_IMG_8855-01198-scaled.jpg",
+    "role": "holdout",
+    "limits": "Base sedan with lower body in partial shade. Both hub centers are visible.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        165.164,
+        465.275
+      ],
+      [
+        587.124,
+        460.925
+      ]
+    ],
+    "yaw": -2.67,
+    "pitch": -0.656,
+    "hfov": 35.076,
+    "marks": {
+      "mirror": [
+        277,
+        361
+      ],
+      "frontDoor": [
+        233,
+        413
+      ],
+      "post": [
+        400,
+        366
+      ],
+      "frontPull": [
+        374,
+        386
+      ],
+      "rearPull": [
+        541,
+        378
+      ],
+      "rearDoor": [
+        561,
+        376
+      ],
+      "quarter": [
+        555,
+        355
+      ],
+      "fuel": [
+        582,
+        372
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2000,
+    "model": "Park Avenue",
+    "trim": "Ultra",
+    "body": "Sedan",
+    "table": "paBook2000",
+    "profile": "pa97",
+    "source": "pa00UCheck",
+    "photo": "IMG_6809-1-17906.jpg",
+    "role": "holdout",
+    "limits": "2000 Ultra on 16-inch wheels. Earlier style with different moldings. Compare door hardware.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        175.883,
+        339.737
+      ],
+      [
+        591.583,
+        344.014
+      ]
+    ],
+    "yaw": 0.358,
+    "pitch": 4.479,
+    "hfov": 15.939,
+    "marks": {
+      "mirror": [
+        288,
+        241
+      ],
+      "frontDoor": [
+        246,
+        298
+      ],
+      "post": [
+        412,
+        250
+      ],
+      "frontPull": [
+        386,
+        268
+      ],
+      "rearPull": [
+        549,
+        264
+      ],
+      "rearDoor": [
+        570,
+        261
+      ],
+      "quarter": [
+        564,
+        242
+      ],
+      "fuel": [
+        589,
+        257
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2002,
+    "model": "Park Avenue",
+    "trim": "Ultra",
+    "body": "Sedan",
+    "table": "pa02guide",
+    "profile": "pa97",
+    "source": "pa02pics",
+    "photo": "IMG_9907-71210.jpg",
+    "role": "cross-check",
+    "limits": "2002 Ultra with sunroof and optional spoiler. Exclude the spoiler from body checks.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        168.605,
+        338.32
+      ],
+      [
+        578.395,
+        338.387
+      ]
+    ],
+    "yaw": 1.05,
+    "pitch": 9.89,
+    "hfov": 33.587,
+    "marks": {
+      "mirror": [
+        280,
+        242
+      ],
+      "frontDoor": [
+        236,
+        297
+      ],
+      "post": [
+        401,
+        248
+      ],
+      "frontPull": [
+        375,
+        267
+      ],
+      "rearPull": [
+        537,
+        261
+      ],
+      "rearDoor": [
+        557,
+        258
+      ],
+      "quarter": [
+        550,
+        239
+      ],
+      "fuel": [
+        577,
+        255
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2003,
+    "model": "Park Avenue",
+    "trim": "Ultra",
+    "body": "Sedan",
+    "table": "pa03ultra",
+    "profile": "pa97",
+    "source": "pa03pics",
+    "photo": "2003_buick_park-avenue_2003_buick_park-avenue_a5456ea4-2db9-4fa3-b3ad-8bb68ac42369-qezxni-51752-12552.jpg",
+    "role": "tuning",
+    "limits": "Ultra with 17-inch chrome wheels. Reflections obscure the exact rear glazing edge.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        158.476,
+        345.33
+      ],
+      [
+        617.675,
+        344.806
+      ]
+    ],
+    "yaw": 3.542,
+    "pitch": 1.889,
+    "hfov": 48.759,
+    "marks": {
+      "mirror": [
+        286,
+        233
+      ],
+      "frontDoor": [
+        236,
+        285
+      ],
+      "post": [
+        424,
+        243
+      ],
+      "frontPull": [
+        393,
+        263
+      ],
+      "rearPull": [
+        572,
+        257
+      ],
+      "rearDoor": [
+        594,
+        257
+      ],
+      "quarter": [
+        584,
+        232
+      ],
+      "fuel": [
+        615,
+        250
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2005,
+    "model": "Park Avenue",
+    "trim": "Ultra",
+    "body": "Sedan",
+    "table": "pa05guide",
+    "profile": "pa97",
+    "source": "pa05pics",
+    "photo": "PARKAVENUE-01-22367.jpg",
+    "role": "cross-check",
+    "limits": "Ultra Special Edition viewed from behind. Foreshortening makes the apparent width and door alignment more sensitive to camera pose.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        626.633,
+        383.89
+      ],
+      [
+        314.652,
+        390.9
+      ]
+    ],
+    "yaw": -32.161,
+    "pitch": 0.027,
+    "hfov": 26.556,
+    "marks": {
+      "mirror": [
+        548,
+        298
+      ],
+      "frontDoor": [
+        584,
+        338
+      ],
+      "post": [
+        456,
+        303
+      ],
+      "frontPull": [
+        483,
+        320
+      ],
+      "rearPull": [
+        355,
+        314
+      ],
+      "rearDoor": [
+        334,
+        308
+      ],
+      "quarter": [
+        334,
+        292
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "re88Test",
+    "profile": "re88",
+    "source": "re88",
+    "photo": "1988_buick_reatta_1988_buick_reatta_8539970e-5672-4ff0-8be8-3603cd8fd239-DPjhAE-61613-61614-scaled.jpg",
+    "role": "holdout",
+    "limits": "Second 1988 coupe, driver side. The wheel-center line slopes slightly.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        217.693,
+        328.697
+      ],
+      [
+        624.471,
+        323.413
+      ]
+    ],
+    "yaw": 1.187,
+    "pitch": -1.048,
+    "hfov": 34.663,
+    "marks": {
+      "mirror": [
+        378,
+        231
+      ],
+      "frontDoor": [
+        294,
+        290
+      ],
+      "frontPull": [
+        506,
+        252
+      ],
+      "rearDoor": [
+        527,
+        262
+      ],
+      "quarter": [
+        521,
+        233
+      ],
+      "fuel": [
+        677,
+        251
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "re88Test",
+    "profile": "re88",
+    "source": "re88",
+    "photo": "1988_buick_reatta_1988_buick_reatta_cfb4d7e0-f0a0-4311-90c4-d036585942b1-VWaesf-61584-61585-scaled.jpg",
+    "role": "holdout",
+    "limits": "Opposite side. The free lens fit reached the angle bound, so a similar field of view to the other side of this listing was assumed.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        599.933,
+        323.004
+      ],
+      [
+        185.019,
+        325.945
+      ]
+    ],
+    "yaw": -2.362,
+    "pitch": -0.604,
+    "hfov": 34.676,
+    "marks": {
+      "mirror": [
+        430,
+        226
+      ],
+      "frontDoor": [
+        519,
+        285
+      ],
+      "frontPull": [
+        304,
+        250
+      ],
+      "rearDoor": [
+        283,
+        261
+      ],
+      "quarter": [
+        290,
+        232
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "re88Test",
+    "profile": "re88",
+    "source": "re88b",
+    "photo": "DSC07271-Large-68116.jpeg",
+    "role": "tuning",
+    "limits": "Left profile and flush handle of a 1988 coupe. Lens and tire compression unknown.",
+    "width": 800,
+    "height": 533.125,
+    "points": [
+      [
+        197.185,
+        311.647
+      ],
+      [
+        601.89,
+        306.074
+      ]
+    ],
+    "yaw": 1.094,
+    "pitch": -1.782,
+    "hfov": 41.998,
+    "marks": {
+      "mirror": [
+        358,
+        209
+      ],
+      "frontDoor": [
+        273,
+        270
+      ],
+      "frontPull": [
+        485,
+        234
+      ],
+      "rearDoor": [
+        506.5,
+        243
+      ],
+      "quarter": [
+        498,
+        215
+      ],
+      "fuel": [
+        653,
+        234
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "re88Test",
+    "profile": "re88",
+    "source": "re88b",
+    "photo": "DSC07355-Large-68473.jpeg",
+    "role": "tuning",
+    "limits": "Passenger side. The camera looks down across the top of the car.",
+    "width": 800,
+    "height": 533.125,
+    "points": [
+      [
+        568.544,
+        352.178
+      ],
+      [
+        188.773,
+        349.255
+      ]
+    ],
+    "yaw": 1.374,
+    "pitch": 7.933,
+    "hfov": 44.489,
+    "marks": {
+      "mirror": [
+        417,
+        257
+      ],
+      "frontDoor": [
+        496.5,
+        322
+      ],
+      "frontPull": [
+        296,
+        283
+      ],
+      "rearDoor": [
+        282,
+        292
+      ],
+      "quarter": [
+        285,
+        263
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "e91guide",
+    "profile": "re88",
+    "source": "re91b",
+    "photo": "IMG_6894-LowRes-39603-scaled.jpg",
+    "role": "tuning",
+    "limits": "1991 coupe with factory 16-inch wheel design. The front license bracket projects forward.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        211.047,
+        453.197
+      ],
+      [
+        604.285,
+        450.379
+      ]
+    ],
+    "yaw": 0.736,
+    "pitch": -0.366,
+    "hfov": 32.931,
+    "marks": {
+      "mirror": [
+        369,
+        354
+      ],
+      "frontDoor": [
+        285,
+        415
+      ],
+      "frontPull": [
+        490,
+        378
+      ],
+      "rearDoor": [
+        510,
+        388
+      ],
+      "quarter": [
+        502,
+        360
+      ],
+      "fuel": [
+        656,
+        379
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Convertible",
+    "table": "e90guide",
+    "profile": "re90d",
+    "source": "red90",
+    "photo": "1990_buick_riviera_250-82308-scaled.jpg",
+    "role": "tuning",
+    "limits": "Raised tan roof. The open side window makes the trailing frame clear.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        221.058,
+        367.93
+      ],
+      [
+        589.778,
+        369.216
+      ]
+    ],
+    "yaw": 0.075,
+    "pitch": 0.756,
+    "hfov": 48.516,
+    "marks": {
+      "mirror": [
+        369,
+        277
+      ],
+      "frontDoor": [
+        290.5,
+        336
+      ],
+      "frontPull": [
+        483.4,
+        301
+      ],
+      "rearDoor": [
+        502,
+        311
+      ],
+      "quarter": [
+        495,
+        282
+      ],
+      "fuel": [
+        640,
+        303
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Convertible",
+    "table": "e90guide",
+    "profile": "re90d",
+    "source": "red90",
+    "photo": "1990_buick_riviera_71-11-79970-scaled.jpg",
+    "role": "tuning",
+    "limits": "Top lowered. Only marks on fixed door and mirror parts.",
+    "width": 800,
+    "height": 508.984,
+    "points": [
+      [
+        587.842,
+        360.905
+      ],
+      [
+        189.917,
+        362.787
+      ]
+    ],
+    "yaw": -6.479,
+    "pitch": 3.483,
+    "hfov": 19.438,
+    "marks": {
+      "mirror": [
+        430,
+        261
+      ],
+      "frontDoor": [
+        518,
+        328
+      ],
+      "frontPull": [
+        305,
+        288
+      ],
+      "rearDoor": [
+        283,
+        299
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Convertible",
+    "table": "e90guide",
+    "profile": "re90d",
+    "source": "red90b",
+    "photo": "1990_buick_reatta_DSC_3106-1-61895-scaled.jpg",
+    "role": "holdout",
+    "limits": "A separate black-top convertible with the roof up. The soft rear pillar can vary in tension.",
+    "width": 800,
+    "height": 532.031,
+    "points": [
+      [
+        204.868,
+        381.644
+      ],
+      [
+        617.452,
+        377.849
+      ]
+    ],
+    "yaw": 1.244,
+    "pitch": -3.112,
+    "hfov": 32.289,
+    "marks": {
+      "mirror": [
+        370,
+        283
+      ],
+      "frontDoor": [
+        283,
+        344
+      ],
+      "frontPull": [
+        499,
+        308.5
+      ],
+      "rearDoor": [
+        520,
+        320
+      ],
+      "quarter": [
+        511,
+        286
+      ],
+      "fuel": [
+        672,
+        313
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Reatta",
+    "trim": "Base",
+    "body": "Convertible",
+    "table": "e90guide",
+    "profile": "re90d",
+    "source": "red90b",
+    "photo": "1990_buick_reatta_DSC_3156-62395-scaled.jpg",
+    "role": "holdout",
+    "limits": "Top down with headlamps raised. No hood, window or roof marks used.",
+    "width": 800,
+    "height": 532.031,
+    "points": [
+      [
+        560.928,
+        390.52
+      ],
+      [
+        223.47,
+        383.007
+      ]
+    ],
+    "yaw": -1.357,
+    "pitch": -2.232,
+    "hfov": 28.519,
+    "marks": {
+      "mirror": [
+        423,
+        306
+      ],
+      "frontDoor": [
+        499,
+        362
+      ],
+      "frontPull": [
+        322.8,
+        326
+      ],
+      "rearDoor": [
+        305,
+        336
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1994,
+    "model": "Regal",
+    "trim": "Gran Sport",
+    "body": "Sedan",
+    "table": "regManual1994",
+    "profile": "reg91",
+    "source": "r94photos",
+    "photo": "DSC_0002-96530-scaled.jpg",
+    "role": "tuning",
+    "limits": "Oblique photo. The hood and roof are less constrained than the side panels.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        271.693,
+        327.627
+      ],
+      [
+        647.513,
+        267.261
+      ]
+    ],
+    "yaw": 26.802,
+    "pitch": 14.158,
+    "hfov": 60.888,
+    "marks": {
+      "mirror": [
+        410,
+        194
+      ],
+      "frontDoor": [
+        354,
+        268
+      ],
+      "post": [
+        517,
+        196
+      ],
+      "frontPull": [
+        501,
+        213
+      ],
+      "rearPull": [
+        608,
+        201
+      ],
+      "rearDoor": [
+        626,
+        210
+      ],
+      "quarter": [
+        661,
+        173
+      ],
+      "fuel": [
+        692,
+        196
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1996,
+    "model": "Regal",
+    "trim": "Custom · 3800 option",
+    "body": "Sedan",
+    "table": "regManual1996",
+    "profile": "reg91",
+    "source": "r96Custom",
+    "photo": "IMG_5240-scaled.jpg",
+    "role": "tuning",
+    "limits": "Vinyl roof treatment and nonstandard glass surrounds. Use the door positions only.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        168.791,
+        357.542
+      ],
+      [
+        598.78,
+        360.182
+      ]
+    ],
+    "yaw": -2.627,
+    "pitch": 6.276,
+    "hfov": 21.037,
+    "marks": {
+      "mirror": [
+        293,
+        258
+      ],
+      "frontDoor": [
+        240,
+        306
+      ],
+      "post": [
+        414,
+        265
+      ],
+      "frontPull": [
+        392,
+        283
+      ],
+      "rearPull": [
+        528,
+        281
+      ],
+      "rearDoor": [
+        553,
+        293
+      ],
+      "fuel": [
+        661,
+        285
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1996,
+    "model": "Regal",
+    "trim": "Custom · 3800 option",
+    "body": "Sedan",
+    "table": "regManual1996",
+    "profile": "reg91",
+    "source": "r96Custom",
+    "photo": "IMG_5231-scaled.jpg",
+    "role": "cross-check",
+    "limits": "Same Custom. Vinyl roof obscures the rear glass outline.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        619.196,
+        382.23
+      ],
+      [
+        202.922,
+        379.743
+      ]
+    ],
+    "yaw": 0.221,
+    "pitch": -5.583,
+    "hfov": 36.882,
+    "marks": {
+      "mirror": [
+        497,
+        280
+      ],
+      "frontDoor": [
+        549,
+        333
+      ],
+      "post": [
+        382,
+        290
+      ],
+      "frontPull": [
+        402,
+        306
+      ],
+      "rearPull": [
+        273,
+        304
+      ],
+      "rearDoor": [
+        248,
+        313
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "Regal",
+    "trim": "Gran Sport",
+    "body": "Coupe",
+    "table": "reg1992US",
+    "profile": "reg91c",
+    "source": "r92GSside",
+    "photo": "1992-buick-regal-gs-low-78k-mile-fl-rust-free-non-smoke-clean-carfax-no-reserve-2.jpg",
+    "role": "cross-check",
+    "limits": "Gran Sport coupe. Lower trim differs from the Limited.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        622.03,
+        442.491
+      ],
+      [
+        175.563,
+        443.013
+      ]
+    ],
+    "yaw": -1.389,
+    "pitch": 6.655,
+    "hfov": 63.953,
+    "marks": {
+      "mirror": [
+        494,
+        339
+      ],
+      "frontDoor": [
+        552,
+        401
+      ],
+      "post": [
+        316,
+        349
+      ],
+      "rearDoor": [
+        316,
+        377
+      ],
+      "quarter": [
+        216,
+        341
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "Regal",
+    "trim": "Limited · 3800 option",
+    "body": "Coupe",
+    "table": "reg1992US",
+    "profile": "reg91c",
+    "source": "r92Lside",
+    "photo": "1992-buick-regal-limited-coupe-2-door-38l-no-reserve-5.JPG",
+    "role": "tuning",
+    "limits": "Limited coupe. Wheel covers and image softness limit the alignment.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        637.858,
+        360.294
+      ],
+      [
+        195.76,
+        373.241
+      ]
+    ],
+    "yaw": -7.799,
+    "pitch": 12.404,
+    "hfov": 63.948,
+    "marks": {
+      "mirror": [
+        520,
+        260
+      ],
+      "frontDoor": [
+        578,
+        321
+      ],
+      "post": [
+        345,
+        270
+      ],
+      "rearDoor": [
+        344,
+        301
+      ],
+      "quarter": [
+        236,
+        265
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1997,
+    "model": "Regal",
+    "trim": "GS",
+    "body": "Sedan",
+    "table": "regManual1997",
+    "profile": "reg97",
+    "source": "r97photos",
+    "photo": "1997_buick_regal-gs_IMG_4191-49261-scaled.jpeg",
+    "role": "tuning",
+    "limits": "Wide crop. Field of view and vertical camera offset remain uncertain.",
+    "width": 800,
+    "height": 337.5,
+    "points": [
+      [
+        174.171,
+        220.174
+      ],
+      [
+        616.939,
+        219.569
+      ]
+    ],
+    "yaw": 2.508,
+    "pitch": 10.831,
+    "hfov": 60.785,
+    "marks": {
+      "mirror": [
+        297,
+        109
+      ],
+      "frontDoor": [
+        249,
+        170
+      ],
+      "post": [
+        434,
+        116
+      ],
+      "frontPull": [
+        402,
+        144
+      ],
+      "rearPull": [
+        565,
+        136
+      ],
+      "rearDoor": [
+        605,
+        146
+      ],
+      "quarter": [
+        598,
+        106
+      ],
+      "fuel": [
+        683,
+        135
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1998,
+    "model": "Regal",
+    "trim": "GS",
+    "body": "Sedan",
+    "table": "regManual1998",
+    "profile": "reg97",
+    "source": "r98Check",
+    "photo": "IMG_2578-scaled-9f64cc6d3de867396e141e88a6a12c2c.jpg",
+    "role": "holdout",
+    "limits": "Separate 1998 GS viewed from the right. Use the door edge and fixed rear pane for comparison.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        627.697,
+        455.288
+      ],
+      [
+        191.626,
+        455.002
+      ]
+    ],
+    "yaw": -0.206,
+    "pitch": -0.608,
+    "hfov": 37.418,
+    "marks": {
+      "mirror": [
+        504,
+        351
+      ],
+      "frontDoor": [
+        553,
+        412
+      ],
+      "post": [
+        376,
+        357
+      ],
+      "frontPull": [
+        408,
+        384
+      ],
+      "rearPull": [
+        250,
+        377
+      ],
+      "rearDoor": [
+        213,
+        382
+      ],
+      "quarter": [
+        216,
+        348
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1998,
+    "model": "Regal",
+    "trim": "GS",
+    "body": "Sedan",
+    "table": "regManual1998",
+    "profile": "reg97",
+    "source": "r98Check",
+    "photo": "IMG_2597-scaled-2db64f29d7d49d34067cd3f278242b31.jpg",
+    "role": "holdout",
+    "limits": "Same GS seen from the other side.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        172.049,
+        468.873
+      ],
+      [
+        638.645,
+        455.329
+      ]
+    ],
+    "yaw": 5.036,
+    "pitch": 3.691,
+    "hfov": 56.863,
+    "marks": {
+      "mirror": [
+        309,
+        350
+      ],
+      "frontDoor": [
+        254,
+        407
+      ],
+      "post": [
+        446,
+        353
+      ],
+      "frontPull": [
+        413,
+        384
+      ],
+      "rearPull": [
+        580,
+        374
+      ],
+      "rearDoor": [
+        621,
+        385
+      ],
+      "quarter": [
+        612,
+        343
+      ],
+      "fuel": [
+        698,
+        374
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2000,
+    "model": "Regal",
+    "trim": "GS",
+    "body": "Sedan",
+    "table": "regManual2000",
+    "profile": "reg97",
+    "source": "r00photos",
+    "photo": "E39D915E-E9B4-4CBC-82DC-69ED33E83FA3-54704-scaled.jpeg",
+    "role": "tuning",
+    "limits": "GSE package on GS. Bright trim and side mouldings vary by package.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        221.526,
+        313.251
+      ],
+      [
+        666.01,
+        312.674
+      ]
+    ],
+    "yaw": 8.715,
+    "pitch": 7.125,
+    "hfov": 73.257,
+    "marks": {
+      "mirror": [
+        360,
+        201
+      ],
+      "frontDoor": [
+        306,
+        258
+      ],
+      "post": [
+        493,
+        210
+      ],
+      "frontPull": [
+        462,
+        235
+      ],
+      "rearPull": [
+        619,
+        231
+      ],
+      "rearDoor": [
+        656,
+        237
+      ],
+      "quarter": [
+        647,
+        205
+      ],
+      "fuel": [
+        724,
+        235
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 2000,
+    "model": "Regal",
+    "trim": "GS",
+    "body": "Sedan",
+    "table": "regManual2000",
+    "profile": "reg97",
+    "source": "r00photos",
+    "photo": "DA0841D4-3B9F-4626-B12F-15E8ED5199AB-54688-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "Same GSE looking forward from behind. Use as a perspective check.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        669.839,
+        312.653
+      ],
+      [
+        236.571,
+        364.904
+      ]
+    ],
+    "yaw": -19.2,
+    "pitch": 17.487,
+    "hfov": 71.381,
+    "marks": {
+      "mirror": [
+        584,
+        216
+      ],
+      "frontDoor": [
+        621,
+        271
+      ],
+      "post": [
+        448,
+        230
+      ],
+      "frontPull": [
+        486,
+        260
+      ],
+      "rearPull": [
+        308,
+        264
+      ],
+      "rearDoor": [
+        255,
+        272
+      ],
+      "quarter": [
+        254,
+        225
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Riviera",
+    "trim": "T-Type",
+    "body": "Coupe",
+    "table": "rv88guide",
+    "profile": "rv88",
+    "source": "ri88",
+    "photo": "1988_buick_riviera_AABDC51A-A343-46C1-AA09-F990102F6B50-47426-scaled.jpeg",
+    "role": "tuning",
+    "limits": "T-Type with lower accent paint. Replacement tires were fitted. The trunk carries a rear spoiler.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        640.146,
+        418.472
+      ],
+      [
+        169.3,
+        410.037
+      ]
+    ],
+    "yaw": -5.461,
+    "pitch": 1.039,
+    "hfov": 45.731,
+    "marks": {
+      "mirror": [
+        502,
+        313
+      ],
+      "frontDoor": [
+        565,
+        377
+      ],
+      "post": [
+        330,
+        315
+      ],
+      "frontPull": [
+        351,
+        335
+      ],
+      "rearDoor": [
+        324,
+        348
+      ],
+      "quarter": [
+        229,
+        310
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1988,
+    "model": "Riviera",
+    "trim": "T-Type",
+    "body": "Coupe",
+    "table": "rv88guide",
+    "profile": "rv88",
+    "source": "ri88",
+    "photo": "1988_buick_riviera_24923D19-8027-45F0-998B-063AF5D3841C-47409-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "Same T-Type, viewed from the left. The forward bumper tip falls outside the image.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        156.31,
+        399.376
+      ],
+      [
+        616.074,
+        417.437
+      ]
+    ],
+    "yaw": 2.24,
+    "pitch": 2.16,
+    "hfov": 46.914,
+    "marks": {
+      "mirror": [
+        301,
+        302
+      ],
+      "frontDoor": [
+        237,
+        366
+      ],
+      "post": [
+        474,
+        315
+      ],
+      "frontPull": [
+        454,
+        335
+      ],
+      "rearDoor": [
+        476,
+        354
+      ],
+      "quarter": [
+        569,
+        317
+      ],
+      "fuel": [
+        676,
+        346
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv90guide",
+    "profile": "rv89",
+    "source": "ri90",
+    "photo": "1990_buick_riviera_1990_buick_riviera_1fe4783b-0636-4ddb-aafc-a73df3ef3445-xBNfmp-98924-98925-scaled.jpg",
+    "role": "tuning",
+    "limits": "1990 white coupe. More of the trunk is visible from this angle.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        656.055,
+        348.02
+      ],
+      [
+        214.182,
+        361.618
+      ]
+    ],
+    "yaw": -10.526,
+    "pitch": 4.687,
+    "hfov": 38.354,
+    "marks": {
+      "mirror": [
+        532,
+        253
+      ],
+      "frontDoor": [
+        587,
+        320
+      ],
+      "post": [
+        359,
+        261
+      ],
+      "frontPull": [
+        385,
+        281
+      ],
+      "rearDoor": [
+        360,
+        297
+      ],
+      "quarter": [
+        302,
+        260
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1990,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv90guide",
+    "profile": "rv89",
+    "source": "ri90",
+    "photo": "1990_buick_riviera_1990_buick_riviera_67ce931f-7391-438e-9434-d8e4c2d8ac39-929v0C-98956-98957-scaled.jpg",
+    "role": "cross-check",
+    "limits": "Opposite side. The curb hides the lower tire edges.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        184.433,
+        353.037
+      ],
+      [
+        628.581,
+        343.116
+      ]
+    ],
+    "yaw": 7.138,
+    "pitch": 10.278,
+    "hfov": 38.995,
+    "marks": {
+      "mirror": [
+        321,
+        252
+      ],
+      "frontDoor": [
+        262,
+        322
+      ],
+      "post": [
+        491,
+        258
+      ],
+      "frontPull": [
+        471,
+        276
+      ],
+      "rearDoor": [
+        497,
+        290
+      ],
+      "quarter": [
+        550,
+        253
+      ],
+      "fuel": [
+        683,
+        274
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1991,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv91guide",
+    "profile": "rv89",
+    "source": "ri91",
+    "photo": "IMG_5700-1-scaled-41515.jpeg",
+    "role": "holdout",
+    "limits": "Separate 1991 car. The listing identifies 215/65 tires on 15-inch steel wheels with wire covers.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        642.243,
+        369.531
+      ],
+      [
+        212.781,
+        380.719
+      ]
+    ],
+    "yaw": -5.306,
+    "pitch": 18.061,
+    "hfov": 57.103,
+    "marks": {
+      "mirror": [
+        521,
+        281
+      ],
+      "frontDoor": [
+        575,
+        345
+      ],
+      "post": [
+        351,
+        289
+      ],
+      "frontPull": [
+        375,
+        307
+      ],
+      "rearDoor": [
+        352,
+        328
+      ],
+      "quarter": [
+        296,
+        288
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv92guide",
+    "profile": "rv89",
+    "source": "ri92",
+    "photo": "IMG_5302-16614.jpg",
+    "role": "tuning",
+    "limits": "1992 car with wire-style covers. Use the wheel lip as an approximate guide to orientation.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        632.842,
+        399.606
+      ],
+      [
+        171.64,
+        392.298
+      ]
+    ],
+    "yaw": 0.367,
+    "pitch": 11.349,
+    "hfov": 50.997,
+    "marks": {
+      "mirror": [
+        495,
+        295
+      ],
+      "frontDoor": [
+        556,
+        364
+      ],
+      "post": [
+        321,
+        300
+      ],
+      "frontPull": [
+        341,
+        319
+      ],
+      "rearDoor": [
+        316,
+        334
+      ],
+      "quarter": [
+        259,
+        298
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv92guide",
+    "profile": "rv89",
+    "source": "ri92",
+    "photo": "1992_buick_riviera_IMG_5880-64076-scaled.jpeg",
+    "role": "cross-check",
+    "limits": "Additional right-side view, using the same wheel covers.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        639.792,
+        412.151
+      ],
+      [
+        202.358,
+        414.845
+      ]
+    ],
+    "yaw": -1.052,
+    "pitch": 10.317,
+    "hfov": 42.416,
+    "marks": {
+      "mirror": [
+        507,
+        316
+      ],
+      "frontDoor": [
+        566,
+        381
+      ],
+      "post": [
+        344,
+        324
+      ],
+      "frontPull": [
+        365,
+        343
+      ],
+      "rearDoor": [
+        339,
+        363
+      ],
+      "quarter": [
+        285,
+        323
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1992,
+    "model": "Riviera",
+    "trim": "Base",
+    "body": "Coupe",
+    "table": "rv92guide",
+    "profile": "rv89",
+    "source": "ri92",
+    "photo": "IMG_5298-16606.jpg",
+    "role": "tuning",
+    "limits": "Opposite side of the same white coupe. Left-side fuel door.",
+    "width": 800,
+    "height": 600.0,
+    "points": [
+      [
+        173.466,
+        454.775
+      ],
+      [
+        630.161,
+        457.055
+      ]
+    ],
+    "yaw": 2.776,
+    "pitch": -5.958,
+    "hfov": 45.438,
+    "marks": {
+      "mirror": [
+        315,
+        353
+      ],
+      "frontDoor": [
+        254,
+        423
+      ],
+      "post": [
+        485,
+        363
+      ],
+      "frontPull": [
+        464,
+        380
+      ],
+      "rearDoor": [
+        490,
+        395
+      ],
+      "quarter": [
+        543,
+        362
+      ],
+      "fuel": [
+        683,
+        384
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1999,
+    "model": "Riviera",
+    "trim": "Supercharged",
+    "body": "Coupe",
+    "table": "rvBook1999",
+    "profile": "rv95",
+    "source": "rv99check",
+    "photo": "IMG_7846-scaled-49171.jpg",
+    "role": "holdout",
+    "limits": "Second supercharged coupe from behind. The near door seam is visible in sunlight.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        665.87,
+        365.626
+      ],
+      [
+        220.576,
+        368.365
+      ]
+    ],
+    "yaw": -8.886,
+    "pitch": 5.39,
+    "hfov": 45.94,
+    "marks": {
+      "mirror": [
+        553,
+        261
+      ],
+      "frontDoor": [
+        606,
+        322
+      ],
+      "post": [
+        382,
+        262
+      ],
+      "frontPull": [
+        404,
+        289
+      ],
+      "rearDoor": [
+        377,
+        287
+      ],
+      "quarter": [
+        286,
+        247
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1999,
+    "model": "Riviera",
+    "trim": "Supercharged",
+    "body": "Coupe",
+    "table": "rvBook1999",
+    "profile": "rv95",
+    "source": "rv99check",
+    "photo": "IMG_7839-scaled-07193.jpg",
+    "role": "holdout",
+    "limits": "Same second coupe looking back from near the nose. Reflections on the pillar make its base uncertain.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        243.982,
+        365.828
+      ],
+      [
+        663.67,
+        348.054
+      ]
+    ],
+    "yaw": 21.864,
+    "pitch": 7.036,
+    "hfov": 34.489,
+    "marks": {
+      "mirror": [
+        382,
+        251
+      ],
+      "frontDoor": [
+        320,
+        310
+      ],
+      "post": [
+        533,
+        251
+      ],
+      "frontPull": [
+        521,
+        280
+      ],
+      "rearDoor": [
+        545,
+        280
+      ],
+      "quarter": [
+        608,
+        241
+      ],
+      "fuel": [
+        658,
+        264
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1999,
+    "model": "Riviera",
+    "trim": "Supercharged",
+    "body": "Coupe",
+    "table": "rvBook1999",
+    "profile": "rv95",
+    "source": "rv99reference",
+    "photo": "5-20-34270-scaled.jpg",
+    "role": "tuning",
+    "limits": "Supercharged coupe. Low camera and thin glass seals. Rear glass point is the edge of the side pane.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        614.511,
+        409.645
+      ],
+      [
+        196.1,
+        410.68
+      ]
+    ],
+    "yaw": 0.527,
+    "pitch": 1.103,
+    "hfov": 35.387,
+    "marks": {
+      "mirror": [
+        493,
+        310
+      ],
+      "frontDoor": [
+        549,
+        361
+      ],
+      "post": [
+        340,
+        315
+      ],
+      "frontPull": [
+        357,
+        339
+      ],
+      "rearDoor": [
+        333,
+        340
+      ],
+      "quarter": [
+        255,
+        301
+      ]
+    }
+  },
+  {
+    "make": "Buick",
+    "unit": "in",
+    "year": 1999,
+    "model": "Riviera",
+    "trim": "Supercharged",
+    "body": "Coupe",
+    "table": "rvBook1999",
+    "profile": "rv95",
+    "source": "rv99reference",
+    "photo": "5-61-34680-scaled.jpg",
+    "role": "cross-check",
+    "limits": "Same coupe. Left-side fuel filler and both door gaps visible.",
+    "width": 800,
+    "height": 533.203,
+    "points": [
+      [
+        189.184,
+        401.194
+      ],
+      [
+        600.934,
+        400.361
+      ]
+    ],
+    "yaw": 0.733,
+    "pitch": 1.038,
+    "hfov": 34.196,
+    "marks": {
+      "mirror": [
+        307,
+        304
+      ],
+      "frontDoor": [
+        254,
+        357
+      ],
+      "post": [
+        459,
+        307
+      ],
+      "frontPull": [
+        443,
+        331
+      ],
+      "rearDoor": [
+        467,
+        330
+      ],
+      "quarter": [
+        544,
+        292
+      ],
+      "fuel": [
+        590,
+        318
+      ]
+    }
+  }
+]

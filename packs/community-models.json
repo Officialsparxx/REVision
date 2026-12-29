@@ -1,0 +1,12 @@
+{
+  "stock": {
+    "model": "1997 Buick Riviera Supercharged · Stock",
+    "dataSha256": "7dfb851c6ca33a037625b2d76fa3acdc9ef5e838cc736b89ae3c7200027af8ba",
+    "metadataSha256": "f728bc61400356507afcfb57df6402369f7ce8fc596dce5b83f3f4aea2c25fe4"
+  },
+  "chassis": {
+    "model": "1997 Pontiac Grand Prix GTP · Provisional front cradle",
+    "dataSha256": "022d64bbe75b77cd950dd2a3568e02340162b5c4d14d6babb0cd124601b196b2",
+    "metadataSha256": "99fa725e6015e9421ad7f70e03a455a6e15ede4c9dead9b030ac3e2e633d0b2b"
+  }
+}

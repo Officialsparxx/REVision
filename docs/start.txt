@@ -1,0 +1,50 @@
+REVision    /    Local preview
+==============================
+
+1. Extract the whole ZIP to a local folder.
+2. Double-click the HTML app. If asked, choose a current Chrome, Edge or Firefox browser.
+3. No sign-in, installer or Python environment is needed. The 3D view requires WebGL 2.
+
+APPEARANCE
+
+Use Theme (the half-shaded circle) to choose Ignition, Midnight, Studio or Heritage. The app remembers the theme when the browser allows local storage. Open About and choose Save logo as SVG to keep a copy in the current colors. Save view uses the same colors for the PNG.
+
+Expand viewport hides the settings panel. Use the same button to bring it back. Choose mm or in to change display units. These controls leave the model and source dimensions unchanged.
+
+GARAGE
+
+Choose Find a car. Try 92 LeSabre, 99 GP GTP, Regal GS or an ID such as 7BMB. Pick a body, year and trim. You can also navigate with the individual selectors. Choose Compare cars to overlay two profiles at the same scale or compare axle tracks. The CSV gives millimetres and leaves gaps for missing specifications.
+
+In Community or the full local app, choose the 1997 Buick Riviera Supercharged. Drag Open hood and Open trunk independently. Choose Hood detail or Trunk detail to watch the motion at a fixed scale. Rear quarter shows the whole car. Reassemble closes both panels, removes separation and restores the ruler. The trunk follows its modeled linkage. Its flexible cable is shown only in the closed position.
+
+Car and Body study use the same detailed geometry. In Body study, isolate a group or choose Use in Blender to save the selected layers as an assembled GLB in metres. A photo check also uses the assembled body. Save view captures the current open or separated pose.
+
+For other cars, Garage opens the best supported study, a dimension guide or a catalog record. Choose Show emergency placeholder in Dimensions only if you want a rough exterior. The estimate is labeled in captures and exports. Its origin is between the front wheel centers. Changing vehicles clears the choice.
+
+Try Dimensions for published overall sizes. The axle diagram may be separate when the front overhang is unknown. Body measurements and Ride height references appear where evidence is available. Check the source and the exact model before making comparisons.
+
+Use Add or open to start another vehicle. Choose an input unit, fill only known dimensions and describe their evidence. Use Save project to keep a copy before leaving.
+
+PARTS LAYOUT
+
+In Garage, choose Parts layout and Create a part. Design a round or rectangular plate in millimetres. Save part JSON keeps just the dimensions. To use it again, choose Create a part and Open part JSON. Import STL accepts other local designs. Save layout preserves editable designs, references, notes and placements. Keep each original STL to reattach after closing. See docs/parts-layout.md for details.
+
+HARDWARE
+
+Choose a part and open its limits and assumptions. Stack and Exploded are examples of how generic hardware relates. Download STEP always gives one solid in millimetres. The Hardware folder includes the complete set.
+
+REFERENCES
+
+Search for 611-964.1, BR5576 or a transmission code such as 7BMB. Open a result for the scope and source. Use Create a research prompt to ask an assistant to check the selected application. A source may describe a different car.
+
+CONTRIBUTE
+
+Review the wheel nut example. For a new observation, select the car in Garage, describe one change, add your evidence if available and use Review & save. No account is needed. Review the file for private information before sharing. Nothing is sent by the app.
+
+3D CONTROLS
+
+Drag to orbit. Scroll or pinch to zoom. Right-drag to pan on a desktop. Use the view list or fit button to recover the model. Measure picks two surface points on a visible mesh. Esc turns it off. Exploded poses cannot be measured as installed parts. Save view makes a local PNG.
+
+The ruler is a visual aid. The physical car can differ. A catalog match or a checked solid does not establish compatibility. Review documentation, dimensions, grade, joint conditions, motion and installation independently.
+
+This preview is for local review. Reuse terms have not been agreed.

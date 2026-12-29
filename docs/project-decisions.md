@@ -1,0 +1,59 @@
+# Shared REVision decisions
+
+Read this before changing a shared model, the viewer, a build or the contribution workflow. Update the relevant entry when a decision changes. Identify the affected applications, the evidence or test and any unresolved question. Keep personal paths, account details, chat transcripts and unpublished design files outside these notes.
+
+## Model selection and controls
+
+- The owner sets the original-resolution Riviera as the quality standard across makes, years, cabins, engines and parts. Preserve the best supported authored surfaces and newer replacement assemblies. Reduce download size through reversible storage and selective installation. Any reduced representation must be separate, clearly labeled and explicitly chosen. Compare decoded coordinates and topology with the actual source, check the newer components independently and record any conversion for display or export. A lossless archive of an already simplified mesh does not recover its missing geometry.
+- Start with the highest-quality supported stock assembly. Use one master across Car, Body study, isolated parts, photo projection and exports. Keep comparison diagrams explicitly schematic. A missing asset or failed load must never trigger a rough substitute.
+- If no detailed exterior exists, default to the supported component study, dimensions or catalog entry. A rough body requires an explicit emergency choice. Clear that choice on vehicle, year, trim or body changes. Identify the placeholder in the picker, viewer, PNG and GLB.
+- The 1997 Riviera Supercharged is the detailed master. Matching 1995–99 applications may use the reference exterior under the profile rules. Exclude its powertrain on shared applications. The 1997 Grand Prix GTP has a provisional front cradle, not a complete body model. See [modeling](modeling.md) and [validation](validation.md).
+- Keep independent hood and trunk controls where the assembly has motion data. Use the authored pivots and linkage poses. Reassemble must restore the original coordinates. Check the closed, partially open, fully open and separated states. Block mesh measurements while moving parts are displaced. Keep assembled exports independent of the displayed pose.
+
+## Sharing and personal work
+
+- The project aims to make high-quality tools and models open source. Publication, licensing and review remain with the maintainer under [governance](../GOVERNANCE.md). A local preview or a passing test does not grant distribution rights.
+- Separate the stock models from optional kits, working research and personal designs. Keep Cut and GT Wide in the local study pending the owner's choice. Local creation, import, editing and saving must work without an account or upload. Never include a user's parts, photos or layout in a build by scanning a folder.
+- Support links are optional. Empty settings hide the menu. Preserve offline use and check the built destinations before sharing. Keep credentials and personal payment information out of the project.
+- For all editions, use either `support.paypalMe` or `support.paypalQrUrl` in `app/brand.json`. Preserve the exact public URL from a PayPal QR code and keep the source image out of builds. The support checks in `tests/packages.py` cover duplicate destinations, altered links and the combination with Cash App. Rebuild the HTML after any change. Recipient identity and payment completion need separate confirmation with the provider.
+
+## Local builds and editing
+
+- The separate original-resolution Riviera uses the [native surface layout](native-geometry.md). The 431 legacy stock batches account for 8,637,688 quads. The original hood lead (1,320) and optional display plate and carrier (13,168) complete the 8,652,176-quad source scene. The local integration keeps 5,977,997 body quads, 747,062 matched running-gear quads and the two restored assemblies. It replaces the earlier cabin and superseded hardware with the verified cabin review 5 transfer and engine-02 replay. All 2,606 rows round-tripped through the viewer decoder with identical coordinates, polygon order and visibility. Conversion to float32 metres changed any one axis by less than 0.00012 mm. The physical estimates, rail and mount limitations still apply.
+- Keep the 23 original hood-lead poses with the matching hood pivot. The display blends two neighbouring frames and hides the lead during artificial separation. The body GLB includes the closed lead. The optional 1997 front carrier uses the original generic Riviera script. Start with it off, keep it off modified noses and never add a personal registration. The export orders the body, options and powertrain consistently regardless of load order.
+- The complete local model ZIP measures 50,759,979 bytes including both powertrain selections and cabin alternatives. Leave Community inputs, earlier comparison hashes, optional kits and private files unchanged. For selective downloads, the engine can remain a separate versioned dependency. The size of this car alone gives no reason to create one repository per vehicle or engine. Future model sizes, hosting, licensing and distribution remain open.
+- The offline L67 browser download matched the command-line GLB byte for byte. Blender 4.5 imported the L67 with 20,107,527 triangles and the L36 with 19,944,354. Both retained 62 layers and the 2,890.52 mm modeled wheelbase. The stored polygons include 344 and 273 respective zero-area or repeated triangles excluded from those display counts. The local checks covered 101 hood and trunk positions, layer selection, the optional plate, cabin alternatives, camera projection and both powertrains. Physical fit and performance on actual phones remain untested.
+
+- Use Community for the detailed stock viewer. Core runs without the model files. The full local app also includes the separate body kits, Swap Bench and private reference index. Follow the [Community build guide](community-build.md) before replacing any package. Review model revisions in `packs/community-models.json` and source paths in `tools/community-files.txt` explicitly.
+- Keep the two close-up cameras fixed on the assembled panel bounds as the hood or trunk moves. Check the real packed mechanisms with `tests/panels.mjs` and exercise camera framing, recovery after a failed load, phone controls and assembled exports with `tests/garage.py`.
+- A local plate recipe uses `revision-plate/1` and carries dimensions only. A layout that embeds one uses `revision-parts/2` and may also contain private notes and placements. Preserve existing `revision-parts/1` layouts. See [Parts layout](parts-layout.md) and test native and reopened solids with `tests/plates.py`.
+
+## Handoffs
+
+Record changes to shared interfaces here when they affect other work. Before replacing a local preview, confirm that the expected model revisions, package boundaries and tests still match. Keep earlier revisions recoverable. Leave any proposed model or unresolved fit question clearly marked until reviewed.
+
+When another chat changes a dependency, read its handoff before combining revisions. Report back what you checked, which build you changed and which questions are still open. A reply or an entry here is enough. Keep the record useful to contributors without access to the original chat.
+
+### Distribution planning
+
+The owner requested **Download full sized version** for the selected model. [Model downloads](model-downloads.md) use an explicit per-body package ID. Both US 1997 Riviera trims share the same stock package with L67 and L36 alternatives. Other years can display a clearly named reference only when the shared exterior is actually in use. Cut, GT Wide, personal work, Swap Bench and the research index stay out of this ZIP. Hardware keeps the STEP solid and GLB remains a separate visible-layer export.
+
+The public download catalog starts empty. Versioned GitHub release assets can be grouped by brand with an individual file per independently available package. The UI opens a normal direct link only when requested. It does not upload, install, fetch in the background or grant approval. Keep the Community model pins intact. The local native ZIP option belongs to the private build and must match the selected original-resolution pair.
+
+The guarded source checks rejected mixed, reduced and extra ZIP inputs. A non-rendering check invoked the real download handler against a staged native app and compared the saved Blob byte for byte with the reviewed 50,759,979-byte ZIP. All 71 original embedded resources and the geometry metadata matched the previous app. The three extra ZIP segments use 575,091 bytes before base64. A live hosted download, browser save behavior and mobile layout remain to be checked. No public asset URL is configured.
+
+The owner wants to keep access affordable and let people choose vehicle downloads. A Windows desktop viewer with optional Chassis Atlas downloads is a proposal. Hosting, repository layout, the desktop framework and the package format remain undecided. Keep the current offline editions independently usable.
+
+The hosting study saw an ordinary release download succeed while a cross-origin JavaScript request failed in Chromium. Repeat both checks against any proposed host before relying on automatic browser installation. Test revision and dependency mismatches, interrupted downloads and memory use across repeated vehicle changes. Preserve the previous working assembly and keep personal designs separate from catalog updates.
+
+### Series II and the 1997 Riviera
+
+The paired stock pack in private staging declares `requires = ["series"]`. Use the [engine integration notes](series-ii.md) to check this matched pair before adoption. Only this combination exposes the Engine workspace. The self-contained stock revision remains available for existing builds. A new body with a missing or mismatched engine dependency must fail validation, and an old body must keep its embedded engine. Community still uses its two pinned model pairs. Do not add either staged asset through auto-discovery.
+
+The first preview passed packed panel motion on stock and both local styles, cockpit, radio and engine GLB checks, private edits, the two exact US 1997 installations, and a body without its stock resource. Keep the new cabin finishes, named parts and textures with their matching loader. A refresh of the cabin must update the engine’s stock payload and table hashes only after bytewise checks of the other surfaces and mechanisms. Testing a local preview has no effect on review or distribution status.
+
+The service views support different fuel, vacuum and ignition layouts for the L36 and L67. Check the selected parts, closed-panel exports and trace endpoints on both engines. Sensor placement, hose bends and bracket fit still need independent evidence.
+
+### Riviera cabin staging
+
+The 1997 US floor-shift interior is a visual reference for the same supported 1995–99 shell selections. Equipment differences remain open. The local candidate replaces the stock `all|body|inside` rows with named `all|cabin.<part>|inside` rows and sets `stock.cabin` to `riviera-1997-1`. The single solid-roof headliner previously packed under `all|body|shell` with material `lining` moves to the overhead group using the original loft. Check the source before applying that exception to another revision or roof. Keep all non-interior payloads, the original vehicle frame, motion and engine dependencies intact. Never layer both cabins or promote this candidate through a Community fingerprint change. Before combining revisions, verify the named groups, unchanged non-interior surfaces, restored poses and isolated GLB coordinates. The [cabin evidence and checks](riviera-cabin.md) are public-safe and explicitly listed for packaging. Model data stays in separate staging.

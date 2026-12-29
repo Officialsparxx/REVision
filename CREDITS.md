@@ -1,0 +1,15 @@
+# REVision credits
+
+Officialsparxx initiated the Riviera project, set the product direction and maintains the official project. The initial implementation and modeling studies were developed with AI assistance.
+
+Chassis Atlas is the vehicle library in REVision. The early 3800 work includes the 1997 Buick Riviera, a Pontiac Grand Prix cradle study and a comparison of the 4T65-E HD and 4T80-E.
+
+## Recording new work
+
+Keep the contributor’s chosen public handle, scope of contribution, test or evidence identifier and the first release containing the work. Omit personal identities for anonymous reports. Commit authors, source credits and acknowledgments are tracked separately.
+
+## Software and references
+
+The offline viewer embeds Three.js. Its license is included under Software credits and in the package notices. The build toolchain uses esbuild and the hardware generator uses Open CASCADE via the listed Python dependency. Tool dependencies are installed separately. The generated solids and applications do not contain the Python CAD kernel.
+
+Manufacturer names, part numbers and source links identify the researched application. No manufacturer, forum or builder endorsement is implied. Source pages, images, third-party drawings and linked manuals retain their own terms. No contributor license or public release terms have been adopted.

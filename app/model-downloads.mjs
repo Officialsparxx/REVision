@@ -1,0 +1,139 @@
+import { binary, button, div, download, el, explain, ico, info, number, small } from './ui.mjs';
+import { allNative } from './native-geometry.mjs';
+import { pairId } from './engines/assembly.mjs';
+import { modelLibrary } from './installed-model.mjs';
+
+export const downloadLabel = 'Download full sized version';
+export const localModels = modelLibrary(info);
+
+function installControl(item, reference) {
+  const { state } = localModels;
+  const caption = small(
+    (reference ? 'Shared reference only · ' : '') + item.label + ' · ' + number(item.bytes / 1e6, 2) + ' MB'
+  );
+  if (state.ready) {
+    return div('modelDownload', el('span', 'installedModel', ico('check'), 'Installed on this PC'), caption);
+  }
+  const action = button(
+    item.url ? downloadLabel : 'Install from stock ZIP',
+    async () => {
+      action.disabled = true;
+      action.setAttribute('aria-busy', 'true');
+      action.textContent = item.url ? 'Downloading and verifying…' : 'Checking stock ZIP…';
+      const installed = await localModels.install();
+      window.dispatchEvent(new CustomEvent('revision-model-change', { detail: installed }));
+    },
+    'primary',
+    'download'
+  );
+  if (state.busy) {
+    action.disabled = true;
+    action.textContent = 'Installing…';
+  }
+  caption.id = 'modelDownloadDescription';
+  action.setAttribute('aria-describedby', caption.id);
+  const hint = small(
+    state.error ||
+      (item.url
+        ? 'Installs once for offline use.'
+        : 'Place ' + item.filename + ' beside REVision.exe to install it offline.')
+  );
+  hint.setAttribute('role', state.error ? 'alert' : 'status');
+  return div('modelDownload', action, caption, hint);
+}
+
+// Read only the stock resources from the original HTML. Nothing from the
+// rendered scene, a personal layout or the currently visible layers is saved.
+export async function stockZip(item) {
+  const { stock, series } = info.geometry;
+  if (stock?.packId !== pairId || series?.packId !== pairId || !allNative(stock) || !allNative(series))
+    throw Error('This edition needs the matching original-resolution stock and engine data.');
+  const data = new Blob(['zip-stock', 'stock', 'zip-series', 'series', 'zip-end'].map(binary), {
+    type: 'application/zip',
+  });
+  if (data.size !== item.bytes) throw Error('The embedded stock package is incomplete.');
+  if (!globalThis.crypto?.subtle)
+    throw Error('Open the offline app in a recent browser to verify the stock package.');
+  const digest = await crypto.subtle.digest('SHA-256', await data.arrayBuffer());
+  const hash = [...new Uint8Array(digest)].map((n) => n.toString(16).padStart(2, '0')).join('');
+  if (hash !== item.sha256) throw Error('The stock package failed its file check. Reopen a clean copy.');
+  return data;
+}
+
+function control(item, reference = false) {
+  let action;
+  if (!item) {
+    action = el('button', 'minor', ico('download'), downloadLabel);
+    action.type = 'button';
+    action.disabled = true;
+    return div('modelDownload', action, small('No full-size package is available for this selection.'));
+  }
+  if (item === info.modelDownloads?.[info.desktopModel] && info.desktopModel === pairId)
+    return installControl(item, reference);
+  if (item.url) {
+    // A normal user-initiated navigation works with the offline connect-src
+    // policy and lets the browser stream even very large release assets.
+    action = el('a', 'minor', ico('download'), downloadLabel);
+    action.href = item.url;
+    action.target = '_blank';
+    action.rel = 'noopener noreferrer';
+  } else {
+    action = button(
+      downloadLabel,
+      async () => {
+        action.disabled = true;
+        action.setAttribute('aria-busy', 'true');
+        action.textContent = 'Checking file…';
+        try {
+          download(item.filename, await stockZip(item), 'application/zip');
+        } catch (err) {
+          explain(err);
+        } finally {
+          action.disabled = false;
+          action.removeAttribute('aria-busy');
+          action.replaceChildren(ico('download'), downloadLabel);
+        }
+      },
+      'minor',
+      'download'
+    );
+  }
+  const size = item.bytes < 1e6 ? number(item.bytes / 1e3, 2) + ' KB' : number(item.bytes / 1e6, 2) + ' MB';
+  const caption = small(
+    (reference ? 'Shared reference only · ' : '') +
+      item.label +
+      ' · ZIP · ' +
+      size +
+      (item.url ? ' · GitHub' : ' · Offline')
+  );
+  caption.id = 'modelDownloadDescription';
+  action.setAttribute('aria-describedby', caption.id);
+  const box = div('modelDownload', action, caption);
+  if (item.url) {
+    const hash = el(
+      'details',
+      '',
+      el('summary', '', 'File checksum'),
+      el('code', '', 'SHA-256 ' + item.sha256)
+    );
+    box.append(hash);
+  }
+  return box;
+}
+
+export function vehicleDownload(car, variant, body, detail, showingModel) {
+  if (car.record || !info.fleet.cars.includes(car) || !car.variants.includes(variant)) return null;
+  const catalog = info.modelDownloads || {};
+  const id = variant.modelDownloads?.[body];
+  if (id && Object.hasOwn(catalog, id)) return control(catalog[id]);
+  // Only the existing, validated shared-body rule can supply a reference.
+  if (showingModel && detail?.shared && !id) {
+    const shared = detail.variant.modelDownloads?.[detail.body];
+    if (shared && Object.hasOwn(catalog, shared)) return control(catalog[shared], true);
+  }
+  return showingModel ? control(null) : null;
+}
+
+export function engineDownload() {
+  return control(info.modelDownloads?.[info.geometry.series.packId]);
+}

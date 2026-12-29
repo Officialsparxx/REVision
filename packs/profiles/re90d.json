@@ -1,0 +1,47 @@
+{
+  "name": "Reatta · convertible",
+  "basis": "Two 1990 convertibles with the roof raised and lowered guide the soft top, windshield frame, door and rear deck. The raised top defines the height reference. Folded storage, frame kinematics and bracket clearances are unmeasured. The transverse muffler and dark driver-side tips follow the 1991 underside photos. Earlier cars use an approximate layout. The bright tips and cylinder on the red 1988 example appear to be replacements.",
+  "refs": ["red90", "red90b", "e90guide", "e91guide", "re88print", "re91b", "re88b"],
+  "reuse": {"from":"re88","fields":["style","height","overhang","wrap","arch","archPower","rakeIn","roofDrop","tuck","cPostCurve","glassRise","mirror","seat","twoSeat","blackMirrors","lower","corner","chin","hoodSides","deckSides","hoodShape","deckShape","doors","handles","squareHandles","handleFinish","doorLock","fuel","roundFuel","bumperLine","molding","moldingFace","sillTrim","section","flare","outlets","popups","pockets","mirrorRise","vent","edgePower"],"reason":"Both use the short E-body envelope and doors. The windshield, roof opening, rear glass and deck transitions are defined for the convertible."},
+  "glass": [345, 505, 655, 749],
+  "stations": [
+    [124, 687, 0.971, 235],
+    [172, 775, 0.99, 212],
+    [257, 832, 1, 215],
+    [345, 875, 0.996, 213],
+    [466, 865, 0.99, 214],
+    [581, 871, 0.993, 215],
+    [701, 905, 1, 217],
+    [749, 916, 0.999, 228],
+    [853, 905, 0.989, 269],
+    [917, 883, 0.967, 309]
+  ],
+  "crown": [
+    [0, 581],
+    [47, 680],
+    [146, 797],
+    [256, 864],
+    [345, 875],
+    [386, 992],
+    [449, 1182],
+    [505, 1276],
+    [571, 1300],
+    [643, 1289],
+    [681, 1254],
+    [726, 1015],
+    [749, 916],
+    [872, 902],
+    [1000, 850]
+  ],
+  "belt": [
+    [345, 875],
+    [405, 881],
+    [549, 891],
+    [664, 897],
+    [749, 916]
+  ],
+  "header": 41,
+  "windows": [[373, 654, 123, -37]],
+  "glassEdge": [0.939, 0.968],
+  "softTop": true
+}

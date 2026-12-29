@@ -1,0 +1,17 @@
+{
+  "name": "REVision",
+  "accent": "REV",
+  "library": "Chassis Atlas",
+  "projectSlug": "REVision",
+  "tagline": "Explore the car. Plan the build.",
+  "maintainer": "Officialsparxx",
+  "support": {
+    "stripePaymentLink": "",
+    "paypalMe": "",
+    "paypalQrUrl": "",
+    "cashApp": "",
+    "venmo": ""
+  },
+  "build": "0.2.0-preview",
+  "preview": true
+}

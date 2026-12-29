@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "units": "mm",
+  "version": "0.1",
+  "sources": {
+    "hex": {
+      "title": "ISO 4017 hex head screw diagram and dimensions",
+      "url": "https://www.fasteners.eu/standards/ISO/4017/",
+      "locator": "A class, rows k, s, r and dimensions figure"
+    },
+    "nut": {
+      "title": "Böllhoff steel regular hex nuts, ISO 4032",
+      "url": "https://eshop.boellhoff.de/out/media/pdf/ISO_4032_Stahl_8___en.pdf#page=1",
+      "locator": "Product data sheet, page 1, m and s columns"
+    },
+    "flat": {
+      "title": "ISO 7089 normal plain washers",
+      "url": "https://www.fasteners.eu/en/standards/ISO/7089/",
+      "locator": "Drawing and dimensions d1, d2 and h"
+    },
+    "cross": {
+      "title": "RoyMech fastener dimensions and limits",
+      "url": "https://www.roymech.co.uk/Useful_Tables/Screws/iso-hexagon-bolts-nuts-washers/",
+      "locator": "Hexagon regular nuts and normal series washers tables"
+    },
+    "thread": {
+      "title": "RoyMech basic metric thread dimensions",
+      "url": "https://www.roymech.co.uk/Useful_Tables/Screws/iso-metric-thread-dimensions/",
+      "locator": "Basic metric thread dimensions, internal minor diameter D1"
+    },
+    "nutRef": {
+      "title": "Dorman 611-964.1 wheel nut",
+      "url": "https://www.dormanproducts.com/p-103129-611-9641.aspx",
+      "locator": "Product specifications, OE cross and 3/4 top view"
+    },
+    "studRef": {
+      "title": "Dorman 610-254 serrated wheel stud",
+      "url": "https://www.dormanproducts.com/p-10154-610-254.aspx",
+      "locator": "Product heading, specifications and 3/4 top view"
+    },
+    "buickNut": {
+      "title": "GM parts listing, 1997 Buick Riviera wheels",
+      "url": "https://www.gmpartsgiant.com/parts-list/1997-buick-riviera/brakes_rear_axle_propeller_shaft_wheels_tires/wheels_wheel_covers.html",
+      "locator": "9598799, hub front and rear, exploded view"
+    },
+    "buickMount": {
+      "title": "GM parts listing, 1997 Buick Riviera rear bumper",
+      "url": "https://www.gmpartsgiant.com/parts-list/1997-buick-riviera/frames_springs_shocks_bumpers_fascias/bumper_rear.html",
+      "locator": "10137087, bumper/fascia mounting"
+    },
+    "gpMount": {
+      "title": "GM parts listing, 1997 Pontiac Grand Prix mounts",
+      "url": "https://www.gmpartsgiant.com/parts-list/1997-pontiac-grand_prix/engine/engine_transmission_mounting.html",
+      "locator": "10412062, transmission side bracket"
+    },
+    "gpBolt": {
+      "title": "GM 10412062 bracket screw",
+      "url": "https://www.gmpartsgiant.com/parts/gm-bolt-scre-10412062.html",
+      "locator": "Part ID and product photo only"
+    }
+  },
+  "metric": [
+    {
+      "diameter": 5,
+      "pitch": 0.8,
+      "hex": {
+        "max": 8,
+        "min": 7.78
+      },
+      "screw": {
+        "head": 3.5,
+        "limits": [
+          3.35,
+          3.65
+        ],
+        "rootMin": 0.2,
+        "lengths": [
+          10,
+          12,
+          16,
+          20,
+          25,
+          30
+        ]
+      },
+      "nut": {
+        "height": 4.7,
+        "limits": [
+          4.4,
+          4.7
+        ]
+      },
+      "washer": {
+        "id": 5.3,
+        "idMax": 5.48,
+        "od": 10,
+        "odMin": 9.64,
+        "thickness": 1,
+        "limits": [
+          0.9,
+          1.1
+        ]
+      }
+    },
+    {
+      "diameter": 6,
+      "pitch": 1,
+      "hex": {
+        "max": 10,
+        "min": 9.78
+      },
+      "screw": {
+        "head": 4,
+        "limits": [
+          3.85,
+          4.15
+        ],
+        "rootMin": 0.25,
+        "lengths": [
+          12,
+          16,
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      },
+      "nut": {
+        "height": 5.2,
+        "limits": [
+          4.9,
+          5.2
+        ]
+      },
+      "washer": {
+        "id": 6.4,
+        "idMax": 6.62,
+        "od": 12,
+        "odMin": 11.57,
+        "thickness": 1.6,
+        "limits": [
+          1.4,
+          1.8
+        ]
+      }
+    },
+    {
+      "diameter": 8,
+      "pitch": 1.25,
+      "hex": {
+        "max": 13,
+        "min": 12.73
+      },
+      "screw": {
+        "head": 5.3,
+        "limits": [
+          5.15,
+          5.45
+        ],
+        "rootMin": 0.4,
+        "lengths": [
+          16,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60
+        ]
+      },
+      "nut": {
+        "height": 6.8,
+        "limits": [
+          6.44,
+          6.8
+        ]
+      },
+      "washer": {
+        "id": 8.4,
+        "idMax": 8.62,
+        "od": 16,
+        "odMin": 15.57,
+        "thickness": 1.6,
+        "limits": [
+          1.4,
+          1.8
+        ]
+      }
+    },
+    {
+      "diameter": 10,
+      "pitch": 1.5,
+      "hex": {
+        "max": 16,
+        "min": 15.73
+      },
+      "screw": {
+        "head": 6.4,
+        "limits": [
+          6.22,
+          6.58
+        ],
+        "rootMin": 0.4,
+        "lengths": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70
+        ]
+      },
+      "nut": {
+        "height": 8.4,
+        "limits": [
+          8.04,
+          8.4
+        ]
+      },
+      "washer": {
+        "id": 10.5,
+        "idMax": 10.77,
+        "od": 20,
+        "odMin": 19.48,
+        "thickness": 2,
+        "limits": [
+          1.8,
+          2.2
+        ]
+      }
+    },
+    {
+      "diameter": 12,
+      "pitch": 1.75,
+      "hex": {
+        "max": 18,
+        "min": 17.73
+      },
+      "screw": {
+        "head": 7.5,
+        "limits": [
+          7.32,
+          7.68
+        ],
+        "rootMin": 0.6,
+        "lengths": [
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          80
+        ]
+      },
+      "nut": {
+        "height": 10.8,
+        "limits": [
+          10.37,
+          10.8
+        ]
+      },
+      "washer": {
+        "id": 13,
+        "idMax": 13.27,
+        "od": 24,
+        "odMin": 23.48,
+        "thickness": 2.5,
+        "limits": [
+          2.3,
+          2.7
+        ]
+      }
+    },
+    {
+      "diameter": 16,
+      "pitch": 2,
+      "hex": {
+        "max": 24,
+        "min": 23.67
+      },
+      "screw": {
+        "head": 10,
+        "limits": [
+          9.82,
+          10.18
+        ],
+        "rootMin": 0.6,
+        "lengths": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      },
+      "nut": {
+        "height": 14.8,
+        "limits": [
+          14.1,
+          14.8
+        ]
+      },
+      "washer": {
+        "id": 17,
+        "idMax": 17.27,
+        "od": 30,
+        "odMin": 29.48,
+        "thickness": 3,
+        "limits": [
+          2.7,
+          3.3
+        ]
+      }
+    }
+  ],
+  "special": [
+    {
+      "id": "wheel-nut-611-964-1",
+      "kind": "wheelNut",
+      "part": "611-964.1",
+      "authority": "Dorman",
+      "reference": "GM 9598799",
+      "diameter": 12,
+      "pitch": 1.5,
+      "hex": 19,
+      "open": true,
+      "outerIn": 0.972,
+      "lengthIn": 0.905,
+      "seatIncluded": 60,
+      "estimates": {
+        "seatEndDiameter": 14,
+        "landHeight": 2.7,
+        "shoulderHeight": 1.2,
+        "topChamferDeg": 30
+      },
+      "sources": [
+        "nutRef",
+        "buickNut",
+        "thread"
+      ],
+      "limitations": "Open replacement. Width interpreted as bulge diameter. End diameter, land and height of the seat relative to the hex are estimates. Confirm wheel code, cone contact and thread engagement."
+    },
+    {
+      "id": "wheel-stud-610-254",
+      "kind": "wheelStud",
+      "part": "610-254",
+      "authority": "Dorman",
+      "reference": "Aftermarket example only",
+      "diameter": 12,
+      "pitch": 1.5,
+      "headDiameter": 16.129,
+      "knurl": 12.73,
+      "underHead": 41.5,
+      "listedThreadLengthIn": 1.33,
+      "listedShoulderIn": 0.31,
+      "listedKnurlIn": 0.5,
+      "listedUnderHeadIn": 1.634,
+      "estimates": {
+        "headThickness": 4.1,
+        "endBevel": 0.75
+      },
+      "sources": [
+        "studRef"
+      ],
+      "limitations": "Smooth maximum knurl envelope. Rounded inch values for the shoulder and thread sum to more than the under-head length. Shoulder derived from total minus thread. Press fit, tooth profile, head thickness and hub application are unresolved."
+    }
+  ],
+  "notes": [
+    {
+      "label": "GM 10137087",
+      "source": "buickMount",
+      "application": "1997 Buick Riviera rear bumper",
+      "diameter": 8,
+      "pitch": 1.25,
+      "length": 35,
+      "unknown": "Head, flange, grip, grade and exact bearing face. No ISO substitution."
+    },
+    {
+      "label": "GM 10412062",
+      "source": "gpMount",
+      "application": "1997 Pontiac Grand Prix transmission side bracket",
+      "diameter": 12,
+      "pitch": 1.75,
+      "length": 30,
+      "unknown": "Head profile, flange and joint requirements. No ISO substitution."
+    }
+  ]
+}
