@@ -13,6 +13,8 @@ The main reference is a **US 1997 Riviera Supercharged coupe** with the L67, 4T6
 
 The combined player appears in [1996, printed page 3-8](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1996/buick/riviera/1996_buick_riviera_owners.pdf#page=145), [1997, page 3-10](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1997/buick/riviera/1997_buick_riviera_owners.pdf#page=151), [1998, audio section](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1998/buick/riviera/1998_buick_riviera_owners.pdf#page=153) and [1999, audio section](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1999/buick/riviera/1999_buick_riviera_owners.pdf#page=152). These manuals support the control families. They cannot establish interchange, harnesses, mounts or a single factory unit across the years. A front bench, column shifter, sunroof or different receiver needs its own evidence.
 
+The [1996 manual, page 3-9](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1996/buick/riviera/1996_buick_riviera_owners.pdf#page=146) calls the automatic station bank **AUTO PRESET**. The [1997](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1997/buick/riviera/1997_buick_riviera_owners.pdf#page=152), [1998](https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1998/buick/riviera/1998_buick_riviera_owners.pdf#page=154) and [1999](https://www.carmanualsonline.info/buick-riviera-1999-owner-s-manual/16) instructions call it **AUTO SET**. Both descriptions use six AM memories and twelve FM memories. The label beside the volume knob in this study follows the 1997 car. The 1996 wording alone cannot identify a different printed face or establish a part revision.
+
 ## Inspect the study
 
 In an edition with the named cabin, choose **Garage → Explore interior**. The cockpit and driver views keep the cabin together. A detail view isolates the named components. Switch between perspective and orthographic views. **Complete car** restores the body. **Body study → Use in Blender** saves the selected geometry. Older packs can have a single Interior layer. Core has no detailed cabin.
@@ -92,7 +94,15 @@ The [belt catalog](https://www.gmpartsgiant.com/parts-list/1997-buick-riviera/in
 
 The [gray guide record](https://www.gmpartsgiant.com/parts/gm-gde-p-d-seat-shldr-belt-gray-16797765.html) covers 1996–99. Its item dimensions do not specify axes or the opening, so they were excluded from the model constraints. The [1995 catalog](https://www.gmpartsgiant.com/parts-list/1995-buick-riviera/interior_trim_front_seat_trim_seat_belts/seat_belts.html) shares teal guide 16736090 with 1997 but identifies mushroom 16736092 and red 16736094 separately. This is evidence of some shared trim. It does not establish a 1995 gray option or prove that the other colors have identical profiles.
 
-**Known intersections in the review model.** The nominal 47 mm webbing width is inherited and unmeasured. The front belt crosses the guide and lower boot in the mesh. The inboard front cushion skirts overlap the console sides locally. The buckles, guides, anchor positions and stalks are illustrative. Do not use these surfaces to assess restraint routing, safety, rail travel or installation.
+**Review 6 and earlier assemblies.** The front belt crosses the guide and lower boot in the mesh. The inboard front cushion skirts overlap the console sides locally. The buckles, guides, anchor positions and stalks are illustrative. Do not use these surfaces to assess restraint routing, safety, rail travel or installation.
+
+### Separate front seat correction
+
+The [1997 driver view](https://cdn.dealrimages.com/WA%2FIV%2FR2%2FTYKVDUBSJH7P93.jpg?h=2500) shows the loose tongue resting low on the outboard side. The [passenger view](https://cdn.dealrimages.com/UH%2FIO%2FMX%2FBIDKE7BHRU0BK8.jpg?h=2500) shows the ribbon passing over the shoulder of the seat. A [1999 comparison](https://bringatrailer.com/listing/1999-buick-riviera-8/) helps identify the guide profile. Its commemorative trim is outside the 1997 study.
+
+In the two separate bucket studies the shoulder guide sits on a saddle over the bolster. The ribbon passes through the guide, folds through two openings in the tongue and disappears into a recessed lower cover. The upper end terminates inside the pillar cover. The seat skirt turns inward locally with the stitching following it. The visible welt and the lower seat rim keep their original coordinates. The 47 mm nominal width is inherited and unmeasured. The guide section, tongue openings, fold and hidden ends remain visual estimates.
+
+The original guide, boot and console intersections reproduced on each side. The revisions passed 27 selected surface comparisons per side, including the upper cover against the roof trim, plus a separate check across nonadjacent ribbon sections. The saddle intentionally enters the bolster. The test checks the edges of each surface against triangles on the other. It skips coplanar contact and filters out hits within 0.028 mm of an edge endpoint. Manufacturing tolerances remain unknown. The results apply only to those pairs on the two isolated seats at this pose. The full car and review 6 keep their previous inputs.
 
 ## Floor console
 
@@ -134,7 +144,7 @@ Printed pages 2-27 to 2-28 show the PUSH TO RELEASE parking pad. The [parking br
 
 ## What the checks establish
 
-The latest separate cabin study keeps the original body datum and the native geometry convention described in the source tree's `docs/native-geometry.md`. The earlier 0.1 mm storage grid collapsed small faces in the lettering, surface texture and other fine details. The revised data retains the original float32 millimetre coordinates and local triangles or quads. The viewer converts to metres and splits each quad into two triangles for display and GLB. The example comparison below includes alternate states that are never all visible together.
+The latest separate cabin study keeps the original body datum and the [native geometry convention](native-geometry.md). The earlier 0.1 mm storage grid collapsed small faces in the lettering, surface texture and other fine details. The revised data retains the original float32 millimetre coordinates and local triangles or quads. The viewer converts to metres and splits each quad into two triangles for display and GLB. The example comparison below includes alternate states that are never all visible together.
 
 | Review 6 input | Source patches | Vertices | Triangles | Quads |
 | --- | ---: | ---: | ---: | ---: |

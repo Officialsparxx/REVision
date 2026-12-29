@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import base64
 import gzip
+import hashlib
 import json
 import os
 import re
 import subprocess
 import tempfile
+import zipfile
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -287,9 +289,63 @@ def public_downloads(fleet):
     return release_downloads(data(ROOT / "packs/model-downloads.json"), fleet)
 
 
+def model_pin():
+    descriptor = data(ROOT / "packs/desktop-model.json")
+    if (
+        set(descriptor) != {"id", "label", "filename", "bytes", "sha256"}
+        or descriptor.pop("id") != SERIES_PAIR
+        or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.zip", descriptor["filename"])
+        or not re.fullmatch(r"[0-9a-f]{64}", descriptor["sha256"])
+        or type(descriptor["bytes"]) is not int or not 0 < descriptor["bytes"] < 2**31
+        or not descriptor["label"].strip() or not descriptor["label"].isprintable()
+    ):
+        raise ValueError("Invalid desktop model pin")
+    hosted = public_downloads(edition_fleet(False)).get(SERIES_PAIR)
+    if hosted:
+        if any(hosted[k] != descriptor[k] for k in ("bytes", "sha256", "label")):
+            raise ValueError("Hosted and desktop model revisions differ")
+        if not hosted["url"].endswith("/" + descriptor["filename"]):
+            raise ValueError("Hosted and desktop model names differ")
+        descriptor["url"] = hosted["url"]
+    return descriptor
+
+
+def reviewed_stock(path):
+    """Only read the exact public stock ZIP. No other sibling model is consulted."""
+    pin = model_pin()
+    if path.name != pin["filename"] or path.stat().st_size != pin["bytes"]:
+        raise ValueError("Unexpected stock file")
+    tables, models, blobs = {}, {}, {}
+    with path.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != pin["sha256"]:
+            raise ValueError("The selected ZIP differs from the reviewed stock archive")
+        file.seek(0)
+        with zipfile.ZipFile(file) as archive:
+            for name in ("stock", "series"):
+                tables[name] = archive.read("geometry/" + name + ".json")
+                check_private(tables[name].decode("utf8"))
+                meta = models[name] = json.loads(tables[name])
+                blobs[name] = archive.read("geometry/" + name + ".gz")
+                if native_summary(meta["entries"]) != meta["nativeSurfaces"]:
+                    raise ValueError("Wrong native surface summary")
+                if sum(row_bytes(row) for row in meta["entries"]) != meta["bytes"]:
+                    raise ValueError("Wrong native geometry layout")
+    allowed = {"all", "frontbar", "rearbar", "originalLiner", "stock.clean", "stock.nose",
+               "stock.rolling", "stock.signals", "stock.tail", "trim.cut", "trim.original"}
+    if {e["group"].split("|")[0] for e in models["stock"]["entries"]} - allowed:
+        raise ValueError("Unexpected kit or unsupported stock group")
+    check_series_pair(models["stock"], models["series"], tables["stock"], blobs)
+    result = stock_download(path, models, tables, blobs, check_private)
+    if any(pin[k] != v for k, v in result.items()):
+        raise ValueError("UI, package and model pin differ")
+    return models, blobs, tables, result
+
+
 def generate(edition, bench, modules, archive=None, community_models=None, engine_study=None, stock_zip=None,
-             *, desktop=None):
+             *, desktop=None, offline_stock=None):
     community = community_models is not None
+    if offline_stock is not None and (desktop is not None or bench or archive or community or engine_study or stock_zip):
+        raise ValueError("The offline stock viewer requires only its two public inputs")
     if desktop is not None and (bench or archive or community or engine_study or stock_zip):
         raise ValueError("The desktop viewer starts from Core only")
     if stock_zip is not None and (community or not bench):
@@ -304,10 +360,17 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
     gear, cad, assets = package_hardware(edition / "hardware")
     brand = data(APP / "brand.json")
     support = support_options(brand.pop("support", {}))
-    fleet = edition_fleet(bool(bench), community)
+    fleet = edition_fleet(bool(bench), community or offline_stock is not None)
     downloads = public_downloads(fleet)
     profiles = {p.stem: data(p) for _, p in listed_sources(profiles_only=True)}
-    if community:
+    if offline_stock is not None:
+        path, cradle = offline_stock
+        bodies, more, _, downloads[SERIES_PAIR] = reviewed_stock(path)
+        bodies["chassis"] = data(cradle / "chassis.json")
+        more["chassis"] = (cradle / "chassis.gz").read_bytes()
+        check_community_model("chassis", bodies["chassis"], more["chassis"])
+        assets.update(more)
+    elif community:
         bodies, more = package_geometry(community_models, community=True)
         assets.update(more)
     elif bench:
@@ -357,6 +420,8 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         raise ValueError("Content did not round trip through JSON")
     script = compile_script(modules)
     name = "Desktop" if desktop is not None else "Community" if community else "Private" if bench else "Core"
+    if offline_stock is not None:
+        name = "Stock"
     page = (
         read(APP / "index.html")
         .replace("@@LOGO@@", read(APP / "revision.svg"))

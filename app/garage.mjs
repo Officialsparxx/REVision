@@ -104,12 +104,12 @@ export function context() {
 function rerender() {
   preservePanel($('inspector'), startGarage);
 }
-export function refreshModel(installed) {
+export function refreshModel(installed, visible) {
   if (installed && availability(fleet, car, variant, bodyOptions().option).detail) {
     mode = 'model';
     body.style = 'stock';
   }
-  rerender();
+  if (visible) rerender();
 }
 function pick(c,v=c.variants[0],choice) {
   const keepDetails=mode==='study';
@@ -752,7 +752,11 @@ export function startGarage(go,retainDetailedView=false) {
   if (placeholder && diagram && !useStudy) {
     const coreRiviera = !info.geometry.stock && option.spec.detailFrom;
     const message = coreRiviera
-      ? 'The detailed Riviera and its hood and trunk controls are available in the Community and full local builds.'
+      ? info.desktopModel
+        ? downloadControl
+          ? 'Install the stock package above to explore the car, cabin and powertrain.'
+          : 'Install the 1997 Riviera in Garage to use its exterior as a reference for supported years.'
+        : 'The detailed Riviera is available in REVision for Windows and the offline stock viewer.'
       : 'No detailed exterior is available for this selection. The emergency model estimates the body shape.';
     panel.push(section(
       useBody ? null : small(message),

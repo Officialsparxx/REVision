@@ -15,7 +15,7 @@ GARAGE
 
 Choose Find a car. Try 92 LeSabre, 99 GP GTP, Regal GS or an ID such as 7BMB. Pick a body, year and trim. You can also navigate with the individual selectors. Choose Compare cars to overlay two profiles at the same scale or compare axle tracks. The CSV gives millimetres and leaves gaps for missing specifications.
 
-In Community or the full local app, choose the 1997 Buick Riviera Supercharged. Drag Open hood and Open trunk independently. Choose Hood detail or Trunk detail to watch the motion at a fixed scale. Rear quarter shows the whole car. Reassemble closes both panels, removes separation and restores the ruler. The trunk follows its modeled linkage. Its flexible cable is shown only in the closed position.
+With the stock package installed or included, choose the 1997 Buick Riviera Supercharged. Drag Open hood and Open trunk independently. Choose Hood detail or Trunk detail to watch the motion at a fixed scale. Rear quarter shows the whole car. Reassemble closes both panels, removes separation and restores the ruler. The trunk follows its modeled linkage. Its flexible cable is shown only in the closed position.
 
 Car and Body study use the same detailed geometry. In Body study, isolate a group or choose Use in Blender to save the selected layers as an assembled GLB in metres. A photo check also uses the assembled body. Save view captures the current open or separated pose.
 

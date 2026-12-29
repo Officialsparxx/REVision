@@ -1263,7 +1263,7 @@ dd {
   font-weight: 600;
 }
 .modelDownload [role='alert'] {
-  color: var(--text);
+  color: var(--warning);
 }
 .modelDownload code {
   font-size: 12px;

@@ -104,7 +104,7 @@ function control(item, reference = false) {
       item.label +
       ' · ZIP · ' +
       size +
-      (item.url ? ' · GitHub' : ' · Offline')
+      (item.url ? ' · GitHub' : ' · Included in this viewer')
   );
   caption.id = 'modelDownloadDescription';
   action.setAttribute('aria-describedby', caption.id);
@@ -116,7 +116,7 @@ function control(item, reference = false) {
       el('summary', '', 'File checksum'),
       el('code', '', 'SHA-256 ' + item.sha256)
     );
-    box.append(hash);
+    box.append(small('Saves a ZIP. Use REVision for Windows to install the model.'), hash);
   }
   return box;
 }

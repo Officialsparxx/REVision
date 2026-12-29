@@ -26,6 +26,8 @@ The reviewer may accept a useful note and decline a higher claim in the same sub
 
 For [model downloads](model-downloads.md), run `python tests/download_packages.py` and `node tests/model-downloads.mjs`. Pass the matching native HTML and stock ZIP as two additional arguments to the Node check for byte comparison. In a browser, check the selected trim, shared reference label, offline saving, file size, clear handling of unavailable models and a switch to an unrelated car. Confirm the STEP and GLB actions keep their original scope.
 
+For [Windows installations](desktop.md), run `python tests/desktop.py Riviera-1997-Full.zip` against the reviewed package. Verify one live download, a second startup with no download, both trims, a damaged file, a failed replacement and a successful offline repair. Exercise the packaged window in a temporary profile with `tests/desktop_window.py`. Check a separate graphics-capable system before making rendering claims.
+
 For restored or newly packaged surfaces, use the [original-resolution checks](native-geometry.md). Compare decoded millimetres and local polygons to pre-reduction data and check the visible assembly separately. Verify newer cabin, powertrain and running gear replacements before and after integration.
 
 Run the commands from the repository root. Use a supported recent Node runtime. The tested toolchain uses Node 25.3.0, Python 3.12 and the CAD package pinned in hardware/requirements.txt. The browser app itself needs none of these.

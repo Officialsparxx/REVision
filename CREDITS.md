@@ -12,4 +12,6 @@ Keep the contributor’s chosen public handle, scope of contribution, test or ev
 
 The offline viewer embeds Three.js. Its license is included under Software credits and in the package notices. The build toolchain uses esbuild and the hardware generator uses Open CASCADE via the listed Python dependency. Tool dependencies are installed separately. The generated solids and applications do not contain the Python CAD kernel.
 
+The portable Windows app embeds the viewer in Microsoft Edge WebView2. The Windows package includes Microsoft's WebView2 SDK license and notices beside the loader and managed libraries. The WebView2 Runtime is installed separately on Windows.
+
 Manufacturer names, part numbers and source links identify the researched application. No manufacturer, forum or builder endorsement is implied. Source pages, images, third-party drawings and linked manuals retain their own terms. No contributor license or public release terms have been adopted.

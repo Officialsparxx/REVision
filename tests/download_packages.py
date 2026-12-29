@@ -9,11 +9,28 @@ from hashlib import sha256
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from build_app import SERIES_PAIR, check_private, edition_fleet, generate, public_downloads, read_geometry
+from build_app import (SERIES_PAIR, check_private, edition_fleet, generate, model_pin, public_downloads,
+                       read_geometry, reviewed_stock)
 from model_downloads import release_downloads, stock_download
 
 
 class Downloads(unittest.TestCase):
+    def test_public_boundaries(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pin = model_pin()
+            broken = root / pin["filename"]
+            broken.write_bytes(b"short")
+            with self.assertRaisesRegex(ValueError, "Unexpected stock file"):
+                reviewed_stock(broken)
+            for option in ("archive", "engine_study", "stock_zip", "desktop", "community_models"):
+                with self.subTest(option=option), self.assertRaisesRegex(ValueError, "offline stock"):
+                    generate(root, None, root, offline_stock=(broken, root), **{option: root})
+            with self.assertRaisesRegex(ValueError, "offline stock"):
+                generate(root, root, root, offline_stock=(broken, root))
+            with self.assertRaisesRegex(ValueError, "Core only"):
+                generate(root, root, root, desktop=pin)
+
     def test_catalog(self):
         item = dict(label="Test vehicle", bytes=1024, sha256="a" * 64,
                     url="https://github.com/example/car-models/releases/download/v1.0/model.zip")

@@ -85,6 +85,7 @@ function addEngineTab() {
   const tab = el('button', '', ico('cube'), 'Engine');
   tab.type = 'button';
   tab.dataset.page = 'engine';
+  pressed(tab, current === 'engine');
   tab.onclick = () => switchTo('engine');
   $('nav').firstElementChild.after(tab);
   $('nav').classList.add('withEngine');
@@ -94,15 +95,21 @@ for (const b of $('nav').children) b.onclick = () => switchTo(b.dataset.page);
 $('about').onclick = () => {
   const count = info.fleet.cars.reduce((n, c) => n + c.variants.length, 0);
   const studies = info.fleet.cars.flatMap((c) => c.variants).filter((v) => v.asset).length;
+  let edition = studies ? 'Community preview' : 'Core preview';
+  if (info.desktopModel) edition = 'Windows preview';
+  else if (info.geometry.mod) edition = 'Full private study';
+  else if (info.geometry.series) edition = 'Stock preview';
   dialog(
     brand.name + '   /   ' + brand.build,
     brandLockup(),
     button('Save logo as SVG', saveLogo, 'minor', 'download'),
-    div('eyebrow', info.geometry.mod ? 'Full private study' : studies ? 'Community preview' : 'Core preview'),
+    div('eyebrow', edition),
     div('stack', small('Project path · ' + brand.maintainer + '/' + brand.projectSlug), supportMenu()),
     title(brand.tagline),
     txt(
-      'Explore the included vehicles or enter specifications for a personal build. This file works offline. Only external links need an internet connection.'
+      info.desktopModel
+        ? 'The catalog and installed models work offline. Use Download full sized version in Garage to install a model from GitHub or a matching ZIP beside REVision.exe.'
+        : 'Explore the included vehicles or enter specifications for a personal build. This file works offline. External links and hosted downloads need an internet connection.'
     ),
     txt(
       count +
@@ -114,9 +121,13 @@ $('about').onclick = () => {
     ),
     title('Reading the model', 3),
     txt(
-      studies
+      info.desktopModel
+        ? localModels.state.ready
+          ? 'The stock Riviera is installed. Garage uses the matching engine for each 1997 trim. Other supported years share the exterior only.'
+          : 'Choose the 1997 Buick Riviera to install the detailed body, cabin and both 3800 engine options.'
+        : studies
         ? 'Garage opens the detailed 1997 Riviera, a shared 1997 exterior for supported Rivieras, or the preliminary 1997 Grand Prix GTP cradle where applicable. Try Open hood and Open trunk on the Riviera. Reassemble returns both panels and separated parts to their original positions.'
-        : 'Core opens dimension diagrams. The Community and full local builds include the detailed Riviera, hood and trunk controls and Grand Prix GTP cradle.'
+        : 'Core opens dimension diagrams. Use REVision for Windows to install the detailed Riviera.'
     ),
     small(
       'For cars without a detailed exterior, choose Show emergency placeholder in Dimensions to see an estimated body. Changing vehicles clears that choice.'
@@ -126,6 +137,9 @@ $('about').onclick = () => {
       true
     ),
     title('Working locally', 3),
+    ...(info.desktopModel
+      ? [small('Installed packages stay in %LOCALAPPDATA%\\REVision\\Models for your Windows account.')]
+      : []),
     small(
       'Use Add or open for other vehicles. In Parts layout you can import STL files and arrange hardware. Save projects, layouts and evidence separately before closing. Nothing is uploaded, merged or published by this app.'
     ),
@@ -148,7 +162,7 @@ async function start() {
   if (info.desktopModel) {
     window.addEventListener('revision-model-change', ({ detail }) => {
       addEngineTab();
-      if (current === 'garage' && $('bench').hidden) refreshModel(detail);
+      refreshModel(detail, current === 'garage' && $('bench').hidden);
     });
     $('loading').textContent = 'Checking installed models…';
     await localModels.restore();

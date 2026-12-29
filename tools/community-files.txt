@@ -93,8 +93,12 @@ app/ui.mjs
 app/unit-dialog.mjs
 app/vehicles.mjs
 app/wheel.mjs
+desktop/ModelStore.cs
+desktop/Program.cs
+desktop/REVision.manifest
 docs/3800-combinations.md
 docs/community-build.md
+docs/desktop.md
 docs/evidence.md
 docs/fleet.md
 docs/modeling.md
@@ -161,6 +165,11 @@ tests/camera.mjs
 tests/coach.mjs
 tests/combination-view.py
 tests/combinations.mjs
+tests/desktop.py
+tests/desktop_library.mjs
+tests/desktop_store.cs
+tests/desktop_window.cs
+tests/desktop_window.py
 tests/detail-export.mjs
 tests/download_packages.py
 tests/engine-view.py
@@ -188,6 +197,8 @@ tests/sightlines.mjs
 tests/transmissions.mjs
 tests/vehicles.mjs
 tools/build_app.py
+tools/build_desktop.py
+tools/build_stock.py
 tools/bundle.cjs
 tools/check.mjs
 tools/community-files.txt

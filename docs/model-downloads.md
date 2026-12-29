@@ -2,15 +2,16 @@
 
 Choose a vehicle in **Garage** and select **Download full sized version**. Check the name, contents, size and source under the button. Changing make, year, trim or body updates the selection. A shared exterior can offer its explicitly named reference car while it is on screen. A disabled button means that this edition has no full-size package for that selection.
 
-- **Offline** saves a copy of the packaged stock model. The original-resolution 1997 Buick Riviera ZIP includes the body, cabin and both the L67 and L36 alternatives. Engine and Garage use the same ZIP. The ZIP contains REVision model data. Keep the four geometry files together.
-- **GitHub** opens the listed release asset in the browser on request. Only published, reviewed entries should appear here. Compare the downloaded file's SHA-256 with **File checksum**. Downloading does not install a model into the open page.
+- **REVision for Windows** installs the selected stock model, checks its contents and opens it in Garage. **Installed on this PC** means the same Windows account can reopen it offline. A matching ZIP beside the program allows an offline install. See [storage, recovery and system requirements](desktop.md).
+- **Included in this viewer** saves another copy of an embedded package. The original-resolution [1997 Buick Riviera ZIP](https://github.com/Officialsparxx/REVision/releases/download/riviera-1997-v1/Riviera-1997-Full.zip) is 50,759,979 bytes and includes the body, cabin and both L67 and L36 alternatives. Engine and Garage use the same ZIP. Leave it zipped for the Windows app.
+- **GitHub** in the standalone Core HTML saves the listed release asset through the browser. Compare the downloaded file's SHA-256 with **File checksum**. A browser download leaves the open HTML unchanged.
 - **Hardware** saves the selected STEP solid in millimetres. A displayed stack still has individual parts.
 
 Paint, open panels, hidden parts and isolation do not change the stock download. Optional kits, personal routes, layouts, photos and the private index stay separate. For a mesh of the selected layers use the existing GLB export in Body study or Engine.
 
 ## Maintainer setup
 
-The public list in `packs/model-downloads.json` starts empty. A catalog variant can assign a package ID to each applicable body in `modelDownloads`. An assignment alone never creates a link. Only reuse an ID for variants actually supplied by that package. A shared exterior reference uses the same eligibility checks as Garage. Personal vehicle files cannot set download destinations.
+The public list in `packs/model-downloads.json` currently contains the stock Riviera. A catalog variant can assign a package ID to each applicable body in `modelDownloads`. An assignment alone never creates a link. Only reuse an ID for variants actually supplied by that package. A shared exterior reference uses the same eligibility checks as Garage. Personal vehicle files cannot set download destinations.
 
 For each reviewed public ZIP, use its assigned ID as the key in the public list. Each value has four fields.
 
