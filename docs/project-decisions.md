@@ -48,9 +48,13 @@ The local and live Windows checks each used a clean profile, one install request
 
 The hosting study saw an ordinary release download succeed while a cross-origin JavaScript request failed in Chromium. The Windows host fetches the fixed release directly. The offline stock browser edition embeds the same stock ZIP data and the pinned provisional front cradle. Keep browser saves, Windows library installs and editable personal projects distinct.
 
+The [first public preview](https://github.com/Officialsparxx/REVision/releases/tag/v0.2.0-preview.1) was built from the separate source checkout. The Windows ZIP was 2,844,893 bytes and the stock browser ZIP was 53,932,712 bytes. Both packages and the 50,759,979-byte model returned HTTP 200 without GitHub credentials. Every byte, SHA-256 and ZIP integrity check matched. The browser save handler reconstructed that exact model ZIP. Both viewers contained the same 65 hardware assets and app script.
+
+Editable cabin and Grand Prix authoring code are independent source studies. They stay outside the Community file list and runtime downloads. The separate front seat changes and the Grand Prix exterior have no effect on the installed cabin or the provisional cradle. Keep local adapters, reference images, private body kits, working archives and personal support settings outside the public checkout.
+
 ### Series II and the 1997 Riviera
 
-The paired stock pack in private staging declares `requires = ["series"]`. Use the [engine integration notes](series-ii.md) to check this matched pair before adoption. Only this combination exposes the Engine workspace. The self-contained stock revision remains available for existing builds. A new body with a missing or mismatched engine dependency must fail validation, and an old body must keep its embedded engine. Community still uses its two pinned model pairs. Do not add either staged asset through auto-discovery.
+The paired stock pack in the Windows and browser previews declares `requires = ["series"]`. Use the [engine integration notes](series-ii.md) to check the matched pair before a change. Only this combination exposes the Engine workspace. The self-contained stock revision remains available for existing builds. A new body with a missing or mismatched engine dependency must fail validation, and an old body must keep its embedded engine. Community still uses its two pinned model pairs. Do not add assets through auto-discovery.
 
 The first preview passed packed panel motion on stock and both local styles, cockpit, radio and engine GLB checks, private edits, the two exact US 1997 installations, and a body without its stock resource. Keep the new cabin finishes, named parts and textures with their matching loader. A refresh of the cabin must update the engine’s stock payload and table hashes only after bytewise checks of the other surfaces and mechanisms. Testing a local preview has no effect on review or distribution status.
 

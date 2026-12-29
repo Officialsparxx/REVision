@@ -19,9 +19,9 @@ Component identity, nominal dimensions, installed position, connections and geom
 
 Engine and body packages are generated inputs. Do not include private paths, photographs, original scans, third-party drawings, binaries or personal data in a contribution. Keep the source-only build usable without local assets. Test a matched set in a separate output directory before replacing a shared build.
 
-## Private preview integration
+## Stock package integration
 
-A paired US 1997 Riviera body declares `packId = riviera-1997-series-ii-r1` and `requires = ["series"]`. Package only the named files. The private builder checks the engine metadata against SHA-256 of the exact stock table, stock blob and Series II blob before embedding. The asset store reads the extra geometry only when requested. A self-contained legacy body continues to use its own engine. Core omits the model files. Community keeps its independent revision list.
+A paired US 1997 Riviera body declares `packId = riviera-1997-series-ii-r1` and `requires = ["series"]`. Package only the named files. The stock builder checks the engine metadata against SHA-256 of the exact stock table, stock blob and Series II blob before embedding. [REVision for Windows](desktop.md) verifies the complete ZIP and installs it once for both trims. The offline stock viewer embeds the same model. A self-contained legacy body continues to use its own engine. Core omits the model files. Community keeps its independent revision list.
 
 The matched preview includes a **separate Engine workspace**. The Garage trim controls the installed stock engine. Opening Engine from a car starts that reference study. Changing the engine in the study leaves the Garage trim intact.
 

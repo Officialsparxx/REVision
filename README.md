@@ -12,7 +12,7 @@ REVision is a public source preview maintained by **Officialsparxx**. The goal i
 2. In **Garage**, choose the **1997 Buick Riviera** and click **Download full sized version**. REVision installs one verified 50.76 MB package for both trims.
 3. When **Installed on this PC** appears, the car is available offline. Switch between Supercharged and Base to see the L67 and L36. [Windows setup and storage](docs/desktop.md)
 
-**[Download the offline browser viewer](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip)** if you prefer one download with the stock models included. Extract the ZIP and open **REVision-Stock.html** in a current browser. Both viewers require WebGL 2 and enough graphics memory for the full car. No GitHub account or build tools are needed.
+**[Download the offline browser viewer](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip)** · 53.93 MB with the stock models included. Extract the ZIP and open **REVision-Stock.html** in a current browser. Both viewers require WebGL 2 and enough graphics memory for the full car. No GitHub account or build tools are needed.
 
 | Workspace | First thing to try |
 | --- | --- |
@@ -40,6 +40,8 @@ Save local drafts before leaving. Files are not uploaded or submitted automatica
 A dimensional diagram is not a complete body. A CAD solid can be numerically correct for its recipe and still be wrong for a vehicle. Research notes and model intersections do not establish mechanical compatibility, service requirements or fabrication approval. See [modeling and evidence](docs/modeling.md).
 
 ## Improve a part
+
+The source repository also includes [editable Riviera cabin components](https://github.com/Officialsparxx/REVision/blob/main/cabin/README.md) and a [Grand Prix exterior study](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix.md). These are independent Python studies. Some components are newer than the installed car. They do not supply the entire vehicle or change the default assemblies.
 
 1. Start with the exact vehicle, part and question. Use [the short observation template](templates/observation.md) or [the assistant prompt](templates/modeling-prompt.md).
 2. Preserve reference images as links, identify measurements and explicitly mark any estimates. Constrain anything that locates, fastens, mates or controls a clearance.
