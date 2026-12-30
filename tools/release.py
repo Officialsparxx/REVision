@@ -108,6 +108,7 @@ This edition starts with dimensions and includes optional emergency placeholders
         "GOVERNANCE.md",
         "CREDITS.md",
         "docs/modeling.md",
+        "docs/accuracy.md",
         "docs/desktop.md",
         "docs/model-downloads.md",
         "docs/native-geometry.md",

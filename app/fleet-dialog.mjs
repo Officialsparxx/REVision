@@ -97,7 +97,7 @@ function browse(rows,active,visit){
     }):null;
  function show(){
    dialog('Find a car',div('fleetWide stack',filter,search.controls,
-     small('Outlines are schematic. Each selection opens its best available study or dimensions.'),container));
+     small('Outline accuracy · Schematic · Low confidence. Open a vehicle to see the evidence for its model or dimensions.'),container));
    search.filter();
    search.field.focus({preventScroll:true});
  }
@@ -108,7 +108,7 @@ function browse(rows,active,visit){
       const item=block[Number(index.value)],d=snapshot(item),dim=d.ref.dims;
       const heading=item.variant.transmission;
       const view=thumbnail(d.model);
-      panel.replaceChildren(div('datum',view||small('Personal project'),view?small('Schematic outline'):null,title(vehicleTitle(item),3),small(quality(item)+' · '+variantLine(item)),
+      panel.replaceChildren(div('datum',view||small('Personal project'),view?small('Outline accuracy · Schematic · Low confidence'):null,title(vehicleTitle(item),3),small(quality(item)+' · '+variantLine(item)),
         small(heading+(dim.wheelbase?' · '+length(dim.wheelbase,1)+' wheelbase':''))),
         item.car.aliases?.length?small('Related market name · '+item.car.aliases.join(', ')):'',
         row(button('Open car',()=>visit(d),'primary'),
@@ -158,7 +158,9 @@ function compareDialog(rows,a,visit,initial){
    const pair=snapshot(b,bIndex);
    const plot=comparisonPlot([a.model,pair.model],view,datum,opacity/100);
    const hint=view==='side'?'Equal-scale placeholder outlines on a common ground line. The detailed meshes are not being measured here.':'Equal scale · body width boxes and track centers. Unpublished tracks are omitted.';
-   viewBox.replaceChildren(plot||note('These records lack a required measurement. Try aligning at the nose or select another table.'),small(hint));
+   const rating=view==='side'?'Outline accuracy · Schematic · Low confidence. ':
+     'Accuracy · Diagram · '+(a.car.record||pair.car.record?'Confidence unrated':'Moderate confidence in table values')+'. ';
+   viewBox.replaceChildren(plot||note('These records lack a required measurement. Try aligning at the nose or select another table.'),small((plot?rating:'')+hint));
  }
  function configure(){
    const pair=snapshot(b,bIndex);

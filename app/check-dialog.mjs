@@ -38,7 +38,7 @@ function panel(record,current,choose){
    mark.textContent=keys[key]+' · Model projection '+shift+' along the hub line';
  }
  inspect(rows.indexOf(worst));
- const view=div('checkView',svg,
+ const view=div('checkView',small('Accuracy · Rough placeholder · Low confidence'),svg,
    div('checkLegend',el('span','measuredKey','Photo mark'),el('span','modelKey','Model point'),el('span','axisKey','Hub anchor')),
    mark);
  const grid=table(['Select a landmark','Along car','Camera shift'],rows.map((r,i)=>[

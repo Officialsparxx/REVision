@@ -5,6 +5,7 @@ import {buildExterior,parts} from './build.mjs';
 import {braking} from './rolling.mjs';
 import {plateSource} from './plate.mjs';
 import {paintStudy} from './view.mjs';
+import {exportRating,placeholderAccuracy} from '../accuracy.mjs';
 
 // A collapsed row at the end of a tapered patch may leave a zero-area face
 // and unreferenced points. Keep separate vertices at intentional creases.
@@ -103,6 +104,7 @@ export async function exportStudy(car,variant,option,ref,cfg,sources={}) {
      if(data.note)gear[key+'Note']=data.note;
    }
    root.userData={
+      assessment:exportRating(placeholderAccuracy),
       ...gear,
       ...(present.includes('plate')?{plateSource:plateSource[1],plateReference:'TxDMV passenger template. Estimated placement and support. No bracket fit claim.'}:{}),
       ...(option.spec.popups?{headlamps:option.features.raised?'raised':'closed'}:{}),

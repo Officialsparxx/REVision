@@ -1,5 +1,6 @@
 import { $, el, textAsset, explain } from './ui.mjs';
 import { suspend } from './stage.mjs';
+import { benchAccuracy } from './accuracy-panel.mjs';
 
 let ticket = 0,
   back;
@@ -24,6 +25,7 @@ export async function openBench(host, transmission, study, returnToGarage) {
   const serial = ++ticket;
   back = returnToGarage;
   $('benchName').textContent = '3800   /   Powertrain studies';
+  benchAccuracy();
   $('bench').hidden = false;
   $('viewer').hidden = true;
   $('saveView').hidden = true;

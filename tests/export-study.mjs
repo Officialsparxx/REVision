@@ -37,6 +37,8 @@ async function convert(explode,hidden=[]){
  const nodes=doc.nodes;
  const root=nodes.find(n=>n.extras?.wheelbaseMM);
  assert.equal(root.extras.provisionalTrack,'rearTrack');
+ assert.equal(root.extras.assessment.confidence,'Low');
+ assert.equal(root.extras.assessment.accuracy,'Rough');
  assert.equal(root.extras.referenceUrl,fleet.sources[ref.source][1]);
  assert.equal(root.extras.unit,'metre');
  assert(!doc.images&&!doc.textures&&!doc.buffers[0].uri);

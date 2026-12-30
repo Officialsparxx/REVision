@@ -39,6 +39,8 @@ For an offline installation, place the [stock Riviera ZIP](https://github.com/Of
 
 ## What is included
 
+In builds from this source, select **Accuracy** under a model's name to see its confidence level, supporting checks and limitations. The Riviera can match the published wheelbase and both track widths while individual panel shapes remain estimates. [Read the ratings and see the measurements](docs/accuracy.md).
+
 The library currently focuses on cars with GM’s 3800 engine. The **1997 Buick Riviera** is the detailed 3D example. Switch between **Base** and **Supercharged** to compare the two engines. Choose **Garage → Find a car → 3D studies** to see other supported vehicles.
 
 Other entries may offer a shared exterior, a single assembly, a dimension diagram or just a catalog record. Where available, **Dimensions → Show emergency placeholder** displays a labeled estimate. Changing the vehicle, year, body or trim clears that choice.

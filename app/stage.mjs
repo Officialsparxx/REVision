@@ -4,6 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeLibrary } from './library.mjs';
 import { captureLogo, themeColor as color } from './appearance.mjs';
 import { createOrientation } from './orientation.mjs';
+import { summary, unrated, viewAccuracy } from './accuracy.mjs';
+import { displayAccuracy } from './accuracy-panel.mjs';
 import {
   $,
   div,
@@ -114,10 +116,12 @@ function initialize() {
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     lost = true;
+    displayAccuracy(null);
     say('3D graphics were interrupted. Reload the file if they do not return.');
   });
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
+    if (active) displayAccuracy(currentAccuracy());
     say('');
     draw();
   });
@@ -161,6 +165,7 @@ function release() {
   if (active?.root) scene.remove(active.root);
   active?.dispose?.();
   active = null;
+  displayAccuracy(null);
   $('saveView').disabled = true;
   if (library) {
     library.floor.visible = false;
@@ -242,10 +247,15 @@ export async function show(id, files, build, viewSet = carViews, preferred = vie
 export function showing(id) {
   return active?.id === id && !lost;
 }
+export function currentAccuracy(assembled = false) {
+  if (!active || lost) return unrated;
+  return active.assess?.(assembled) ?? viewAccuracy(active.id);
+}
 export function update(resetMeasure = false, refit = false) {
   if (!active) return;
   if (resetMeasure) measure(false);
   active.update?.();
+  displayAccuracy(lost ? null : currentAccuracy());
   const blocked = active.lock?.() || '';
   if (blocked && measuring) measure(false);
   ruler.disabled = !!blocked;
@@ -623,9 +633,18 @@ async function exportView() {
               ? 'Display position only · Do not measure or infer installed clearance.'
               : 'Reconstruction · Mesh readings are approximate. Physical fit remains unverified.';
   text(
+    summary(currentAccuracy()),
+    pad + w * 0.18,
+    h - footer * 0.68,
+    '600 ' + size * 0.83 + 'px ' + sans,
+    color('accent'),
+    'left',
+    w * 0.58
+  );
+  text(
     remark,
     pad + w * 0.18,
-    h - footer * 0.5,
+    h - footer * 0.32,
     '500 ' + size * 0.82 + 'px ' + sans,
     color('ink'),
     'left',

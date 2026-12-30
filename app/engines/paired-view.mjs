@@ -39,7 +39,7 @@ function panel(image, slot, view, angle, spread, highlighted, review) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute(
     'aria-label',
-    [slot, s.title, s.donor, view.label, angle, option, fuel, review, 'Visual concept, fit unverified']
+    [slot, s.title, s.donor, view.label, angle, option, fuel, review, 'Accuracy · Concept. Confidence · Low. Fit unverified.']
       .filter(Boolean)
       .join('. ')
   );
@@ -73,9 +73,8 @@ function panel(image, slot, view, angle, spread, highlighted, review) {
   line(option, top + h + 38, 33, 'ink');
   line(fuel, top + h + 82, 29, 'sub');
   line(
-    review
-      ? 'CONCEPT   /   FIT UNVERIFIED   /   ' + review.toUpperCase()
-      : 'VISUAL CONCEPT   /   ESTIMATED GEOMETRY   /   FIT UNVERIFIED',
+    'ACCURACY · CONCEPT   /   CONFIDENCE · LOW   /   FIT UNVERIFIED' +
+      (review ? '   /   ' + review.toUpperCase() : ''),
     top + h + 128,
     25,
     'accent',
@@ -230,7 +229,7 @@ export function pairedView(powers, state) {
     images,
     report,
     small(
-      'Both builds use the same scale and angle. The models include estimated geometry and reference parts. Physical fit is unverified.'
+      'Accuracy · Concept. Confidence · Low. Both builds use the same scale and angle. Physical fit is unverified.'
     )
   );
 }
