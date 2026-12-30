@@ -24,6 +24,8 @@ The reviewer may accept a useful note and decline a higher claim in the same sub
 
 ## Source checks
 
+Run `node tests/accuracy.mjs` to check [model ratings](accuracy.md), including a single displaced wheel, a missing tire, conflicting references and an unknown model. Supply the full stock ZIP's extracted geometry folder as the optional argument to check the actual assembly. In Garage, verify that the rating follows isolation, shared years and the emergency selection, clears on load failure and appears in the saved view and GLB.
+
 For [model downloads](model-downloads.md), run `python tests/download_packages.py` and `node tests/model-downloads.mjs`. Pass the matching native HTML and stock ZIP as two additional arguments to the Node check for byte comparison. In a browser, check the selected trim, shared reference label, offline saving, file size, clear handling of unavailable models and a switch to an unrelated car. Confirm the STEP and GLB actions keep their original scope.
 
 For [Windows installations](desktop.md), run `python tests/desktop.py Riviera-1997-Full.zip` against the reviewed package. Verify one live download, a second startup with no download, both trims, a damaged file, a failed replacement and a successful offline repair. Exercise the packaged window in a temporary profile with `tests/desktop_window.py`. Check a separate graphics-capable system before making rendering claims.

@@ -34,6 +34,12 @@ Record changes to shared interfaces here when they affect other work. Before rep
 
 When another chat changes a dependency, read its handoff before combining revisions. Report back what you checked, which build you changed and which questions are still open. A reply or an entry here is enough. Keep the record useful to contributors without access to the original chat.
 
+### Model accuracy and confidence
+
+Show a scoped [accuracy and confidence assessment](accuracy.md) with each model, including isolated parts, diagrams, emergency placeholders, photo alignment and captures. Include the assessment in study GLBs. Clear it during loads and failures. A new view without evidence starts unrated. Keep geometry, fit decisions and the original model downloads independent of the label.
+
+For the US 1997 Riviera, compare both wheelbases and both tracks from the assembled tire bounds to the owner manual and brochure at printed precision. Both sources agree at 113.8, 62.5 and 62.6 in. The height difference of 0.6 in remains open. Do not transfer those checks to another year, a modified body or hidden interfaces. Use `tests/accuracy.mjs` for wrong and missing geometry, and `tests/appearance.py` and `tests/garage.py` for transitions, captures and recovery. Independent body surface measurements and physical fit checks are still needed.
+
 ### Distribution planning
 
 The owner requested **Download full sized version** for the selected model. [Model downloads](model-downloads.md) use an explicit per-body package ID. Both US 1997 Riviera trims share the same stock package with L67 and L36 alternatives. Other years can display a clearly named reference only when the shared exterior is actually in use. Cut, GT Wide, personal work, Swap Bench and the research index stay out of this ZIP. Hardware keeps the STEP solid and GLB remains a separate visible-layer export.

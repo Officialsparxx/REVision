@@ -9,6 +9,7 @@ import {
   Vector3,
 } from 'three';
 import { xyz } from '../coordinates.mjs';
+import { exportRating, routeAccuracy } from '../accuracy.mjs';
 import { exportSurfaces } from '../coach/detail-export.mjs';
 import { deform, totalMM } from './paths.mjs';
 
@@ -99,6 +100,7 @@ export function exportCandidate(candidate) {
     }),
     {
       title: data.engine + ' · Local path study',
+      assessment: exportRating(routeAccuracy),
       assembly: data.model,
       origin: 'Pavement at axle midpoint',
       scope: 'Unverified open outer envelope. No fittings, clips, bore or bend validation. Local experiment.',

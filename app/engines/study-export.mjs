@@ -1,5 +1,6 @@
 import { exportSurfaces } from '../coach/detail-export.mjs';
 import { partInfo } from './assembly.mjs';
+import { conceptAccuracy, exportRating } from '../accuracy.mjs';
 
 const limits =
   'Standalone visual concept. Series II reference surfaces and estimated interfaces. No vehicle installation, machining, belt selection, operating limits or physical fit verified.';
@@ -28,6 +29,7 @@ export function buildGLB(groups, { power, visible }) {
     },
     {
       title: '3800 concept · ' + power.comparison.title,
+      assessment: exportRating(conceptAccuracy),
       scope: limits,
       comparison: power.comparison,
       build: power.recipe,

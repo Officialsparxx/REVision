@@ -28,7 +28,7 @@ export function measureButton(car,v,opt,ref) {
       'The selected length minus the wheelbase leaves '+signed(fit.residual)+' relative to F + G. The diagram splits this difference equally between both ends.':
       'The source and selected dimensions do not support combining these overhangs. The dimension guide keeps the axes separate.';
     const active=frame?.baseSweep?.map((v,i)=>v?['A','B'][i]:'').filter(Boolean).join(' and ');
-    const naming=frame?'Placeholder diagram. The outline shows the estimated center sections and side windows.':'The outline shows the selected length and height. The separate study mesh stays unchanged.';
+    const naming=frame?'Accuracy · Rough placeholder · Low confidence. The outline shows estimated center sections and side windows.':'Accuracy · Diagram · Moderate confidence in table values. The outline shows length and height only.';
     dialog(frame?'Body measurements · Placeholder':'Body measurements · Diagram',
       div('stack',title(where,3),small('Transport Canada · CVS 2026.1 · '+car.year+' record '+m.row+
         (m.compiled?' · compiled '+m.compiled:' · compilation year unavailable')),small(m.series)),
@@ -72,7 +72,7 @@ export function rideButton(car,opt,ref){
     const rear=w?'Use the prescribed offset from the brake hose bracket and the trailing arm to knuckle bolt.':'Outboard control arm bolt center relative to the bearing face on the arm.';
     dialog('Ride height references',
       div('stack',title(car.year+' '+car.make+' '+car.model+' · '+opt.body,3),small('Manual application · '+spec.application),small(spec.note)),
-      h?div('datum',underbodyPlot(model,h),small('Distances below the axles are in mm. Marks show longitudinal stations. The height of each check is measured from the ground.')):null,
+      h?div('datum',underbodyPlot(model,h),small('Accuracy · Diagram · Moderate confidence in table values. Distances below the axles are in mm. Marks show longitudinal stations. The height of each check is measured from the ground.')):null,
       h?table(['Check','Location','Height'],h.map(([label,distance,...limits],i)=>[
         label,length(distance,1)+(i?' forward of rear axle':' behind front axle'),fmt(limits)])):null,
       z&&d?div('stack',title('Suspension measurements',3),

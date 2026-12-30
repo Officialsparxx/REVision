@@ -149,7 +149,7 @@ const header = async (blob) => {
   return JSON.parse(await blob.slice(20, 20 + size).text());
 };
 
-async function checkPacked(directory) {
+async function checkPacked(directory, stockOnly) {
   const lib = makeAssetStore();
   lib.floor = new Group();
   function load(key) {
@@ -161,7 +161,7 @@ async function checkPacked(directory) {
   const stock = load('stock'),
     series = load('series'),
     geometry = { stock, series };
-  load('mod');
+  if (!stockOnly) load('mod');
   validateSeries(geometry);
   if (series.transmissions) {
     const tx = series.transmissions;
@@ -237,7 +237,7 @@ async function checkPacked(directory) {
     assert.ok(body.power.ids.has('cover' + engine));
     assert.equal([...body.power.ids].filter((id) => id.startsWith('injector')).length, 6);
     assert.equal([...body.power.ids].filter((id) => /^wire(L\d\d)?\d$/.test(id)).length, 6);
-    for (const style of ['stock', 'cut', 'wide']) {
+    for (const style of stockOnly ? ['stock'] : ['stock', 'cut', 'wide']) {
       body.style = style;
       isolateBody(body, shared, 'all');
       poseBody(groups, stock, body, shared);
@@ -277,6 +277,7 @@ async function checkPacked(directory) {
       [key]
     );
     assert.equal(doc.asset.extras.referenceEngine, engine);
+    assert.equal(doc.asset.extras.assessment.confidence, 'Low');
     if (series.transmissions)
       assert.deepEqual(doc.asset.extras.referenceTransmission, series.transmissions[engine]);
     assert.equal(doc.asset.extras.pose, 'Assembled');
@@ -295,6 +296,7 @@ async function checkPacked(directory) {
           () => {}
         );
         scene.update();
+        assert.equal(scene.assess().confidence, 'Low');
         if (bay && pulley === '38') assert.deepEqual(selection.visible, body.power.ids);
         if (!bay) assert.ok([...selection.visible].every((id) => series.components[id].use === 'engine'));
         assert.deepEqual(selection.visible, ids());
@@ -314,6 +316,7 @@ async function checkPacked(directory) {
         scene.update();
         assert.equal(scene.labels().length, 2);
         const original = exportEngine(groups, selection);
+        assert.equal((await header(original)).asset.extras.assessment.confidence, 'Low');
         trial.spread = 80;
         scene.update();
         assert.ok(scene.lock());
@@ -339,11 +342,11 @@ async function checkPacked(directory) {
     console.log(
       engine,
       body.power.ids.size,
-      'components, all styles, layers, routes and assembled coordinates passed.'
+      'components,', stockOnly ? 'stock style,' : 'all styles,', 'ratings, layers, routes and assembled coordinates passed.'
     );
   }
   configureBody(body, geometry, { ...riv, year: 1999 }, sc, { shared: true });
   poseBody(groups, stock, body, true);
   assert.equal(ids().size, 0);
 }
-if (process.argv[2]) await checkPacked(process.argv[2]);
+if (process.argv[2]) await checkPacked(process.argv[2], process.argv[3] === '--stock-only');

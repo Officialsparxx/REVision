@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { xyz } from '../coordinates.mjs';
+import { engineAccuracy, exportRating } from '../accuracy.mjs';
 import { exportSurfaces } from '../coach/detail-export.mjs';
 import { partInfo } from './assembly.mjs';
 import { transmissionInfo } from './driveline.mjs';
@@ -19,6 +20,7 @@ export function exportEngine(groups, inspection) {
     },
     {
       title,
+      assessment: exportRating(engineAccuracy(inspection)),
       referenceEngine: engine,
       assembly: meta.packId,
       ...(power.transmission ? { referenceTransmission: transmissionInfo(power) } : {}),
@@ -180,6 +182,7 @@ export function engineScene(library, state, current, selectPart) {
   return {
     root,
     update,
+    assess: () => engineAccuracy(current(), state.design),
     projectedBounds: projectedEngine(library.families, () => {
       const peer = current().peer;
       return peer

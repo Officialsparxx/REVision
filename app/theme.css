@@ -770,6 +770,70 @@ details[open] > summary::after {
 #subtitle {
   -webkit-line-clamp: 1;
 }
+.accuracy {
+  pointer-events: auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-height: 30px;
+  margin-top: 9px;
+  padding: 5px 9px;
+  gap: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.accuracy b {
+  color: var(--ink);
+  margin-left: 3px;
+}
+.accuracy span + span:not(.accuracyInfo) {
+  border-left: 1px solid var(--edge);
+  padding-left: 10px;
+}
+.accuracyInfo {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: var(--accent);
+  font: 700 11px/1 var(--mono);
+}
+.accuracy:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+#benchAccuracy {
+  margin: 0;
+}
+@media (max-width: 830px) {
+  .subnav {
+    flex-wrap: wrap;
+  }
+  #benchName {
+    display: none;
+  }
+}
+@media (max-width: 565px) {
+  #benchAccuracy {
+    order: 1;
+    width: 100%;
+  }
+}
+@container viewport (max-width: 545px) {
+  #accuracy {
+    margin-top: 5px;
+    padding: 4px 7px;
+    gap: 3px 7px;
+    font-size: 11px;
+  }
+  #accuracy span + span:not(.accuracyInfo) {
+    padding-left: 7px;
+  }
+}
 #surface,
 #overlay {
   position: absolute;

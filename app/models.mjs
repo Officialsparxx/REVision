@@ -7,6 +7,7 @@ import { availableLayers } from './coach/detail-parts.mjs';
 import { poseBody } from './coach/detail-motion.mjs';
 import { cabinCaption, cabinSelection } from './coach/riviera-cabin.mjs';
 import { allNative } from './native-geometry.mjs';
+import { bodyAccuracy, rivieraScale } from './accuracy.mjs';
 export const frameLayers = {
   cradle: 'Cradle',
   perch: 'Mount seats',
@@ -26,7 +27,8 @@ function resetPose(g) {
   g.position.set(0, 0, 0);
   g.quaternion.identity();
 }
-export function riviera(lib, shared = false) {
+export function riviera(lib, shared = false, car) {
+  const scale = rivieraScale(lib.families, car);
   function update(cfg = body) {
     lib.setPaint(cfg.paint);
     if (info.geometry.stock.cabin) lib.setCabin(cfg);
@@ -35,6 +37,10 @@ export function riviera(lib, shared = false) {
   }
   return {
     shared,
+    assess(assembled) {
+      const cfg = assembled ? { ...body, hidden: new Set(), isolated: null } : body;
+      return bodyAccuracy(cfg, shared, availableLayers(cfg, shared), scale);
+    },
     interior: cabinSelection(body),
     // Focus on the installed opening. Its position stays fixed while the
     // panel moves, and the same geometry is used in Car and Body study.

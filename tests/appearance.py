@@ -76,6 +76,9 @@ def check_workspace(page, width, height):
             check_support(page, panel)
         if panel == "#viewer":
             expect(page.locator("#saveView")).to_be_enabled(timeout=15000)
+            expect(page.locator("#accuracy")).to_be_in_viewport(ratio=0.99)
+            if name == "hardware":
+                expect(page.locator("#accuracy")).to_contain_text("CAD envelope")
         # Pages may scroll inside the app, but the shell must fit the screen.
         overflow = page.evaluate(
             """() => [document.documentElement, document.body].some(
@@ -100,7 +103,16 @@ def check_appearance(path):
         expect(page.locator("#themeMenu")).to_be_hidden()
 
         # Core starts with a dimension diagram. Ruler and exploded-view checks need a 3D model.
+        rating = page.locator("#accuracy")
+        expect(rating).to_contain_text("Diagram", timeout=15000)
         page.get_by_role("button", name="Show emergency placeholder").click()
+        expect(rating).to_contain_text("Rough", timeout=15000)
+        expect(rating).to_contain_text("Low")
+        rating.press("Enter")
+        expect(page.locator("#dialogContent")).to_contain_text("Emergency placeholder")
+        expect(page.locator("#dialogContent")).not_to_contain_text("null")
+        page.keyboard.press("Escape")
+        expect(rating).to_be_focused()
         canvas = page.locator("#surface canvas")
         expect(canvas).to_be_visible(timeout=15000)
         original = canvas.element_handle()

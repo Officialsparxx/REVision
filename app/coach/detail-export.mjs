@@ -7,6 +7,7 @@ import {transmissionInfo,transmissionLabel} from '../engines/driveline.mjs';
 import {cabinPart,cabinParts,deckParts,cabinSelection,cabinReading,cdParts,hasTape,tapeParts,storageInsert,consolePosition} from './riviera-cabin.mjs';
 import {sampleReading} from './delco.mjs';
 import {climateReading} from './comfort.mjs';
+import {bodyAccuracy,exportRating,rivieraScale} from '../accuracy.mjs';
 
 function normalized(normals) {
  const out=new Float32Array(normals.length);
@@ -171,7 +172,9 @@ export function exportBody(groups,car,variant,cfg,shared){
  const drive=transmissionInfo(cfg.power);
  const application=cfg.power ? (drive?cfg.power.engine+' with '+transmissionLabel(cfg.power)+' study. ':'L36 reference engine. Transmission omitted. ')
    : shared?'Reference body and cabin. Powertrain omitted. ':'';
- return exportSurfaces(assemblyOrder(groups),({zone,motion,piece})=>{
+ const ordered=assemblyOrder(groups);
+ const scale=rivieraScale(new Map(ordered.map(g=>[g.name,g])),car);
+ return exportSurfaces(ordered,({zone,motion,piece})=>{
     if(!showBody({zone,motion,piece},cfg,shared))return null;
     const layer=layers[detailLayer(zone,piece,motion,cfg)];
     if(zone.startsWith('s2.'))return partInfo(cfg.power,piece,layer);
@@ -198,6 +201,7 @@ export function exportBody(groups,car,variant,cfg,shared){
     ...(early?{stackReference:'1995 US Riviera Supercharged · '+option+', in 1997 reference coordinates'}:{}),
     ...(consolePose?{consolePose}:{}),
     ...(cfg.style==='stock' && cfg.frontPlate && !cfg.hidden.has('plate')?{frontPlate:'Riviera display plate and carrier'}:{}),
+    assessment:exportRating(bodyAccuracy(cfg,shared,layers,scale)),
     quality:'Detailed reconstruction',origin:'Ground, midway between the axle centers',
     wheelbaseMM:2890.52,frontHubHeightMM:318,rearHubHeightMM:318,
     scope:application+'Open surfaces. Attachment coordinates and physical fit are unverified.',

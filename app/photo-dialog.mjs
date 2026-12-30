@@ -1,7 +1,8 @@
 import {$,button,dialog,div,el,number,row,slider,small,details,segment} from './ui.mjs';
 import {makeFrame} from './coach/frame.mjs';
 import {cameraFit,scenePose,rivieraFrame} from './coach/camera.mjs';
-import {projectExterior} from './stage.mjs';
+import {currentAccuracy,projectExterior} from './stage.mjs';
+import {summary} from './accuracy.mjs';
 import {alignPreset} from './coach/side-checks.mjs';
 import {renderDimensions} from './vehicles.mjs';
 
@@ -32,7 +33,7 @@ export function photoPanel(car,variant,option,ref,preset=null,style=null){
  const points=[];
  let prompt='',closed=false,drag=null,mode='blend',request=0,token=0,dirty=true,fit=null,markers=true;
  const identity=[car.year,car.make,car.model,'·',variant.trim,'·',option.body,'·',style?'1997 reference · '+style:'Placeholder'].join(' ');
- const stage=div('photoFrame',small(identity),pane,text);
+ const stage=div('photoFrame',small(identity),small(summary(currentAccuracy(true))),pane,text);
  function reset(){
    prompt='';drag=null;points.length=0;fit=null;dirty=true;
    markerSwitch(true);

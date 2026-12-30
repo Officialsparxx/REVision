@@ -55,6 +55,9 @@ for (const bad of [
 const candidate = buildCandidate(path, edit);
 candidate.group.position.set(5, 8, 40);
 const first = await exportCandidate(candidate).arrayBuffer();
+const header = new DataView(first);
+const doc = JSON.parse(new TextDecoder().decode(new Uint8Array(first, 20, header.getUint32(12, true))));
+assert.equal(doc.asset.extras.assessment.confidence, 'Unrated');
 candidate.group.position.set(0, 0, 0);
 assert.deepEqual(await exportCandidate(candidate).arrayBuffer(), first);
 candidate.dispose();

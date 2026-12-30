@@ -1,4 +1,5 @@
 import {factoryButton} from './factory-dialog.mjs';
+import { diagramAccuracy } from './accuracy.mjs';
 import {
   $,
   info,
@@ -792,7 +793,7 @@ export function startGarage(go,retainDetailedView=false) {
         )
       );
       if (!inside) dock.append(paint());
-      if(!retainDetailedView || inside)stage.show('riviera',bodyResources(body),lib=>({ ...riviera(lib,detail.shared), pick }),
+      if(!retainDetailedView || inside)stage.show('riviera',bodyResources(body),lib=>({ ...riviera(lib,detail.shared,car), pick }),
         inside?stage.interiorViews:stage.bodyViews);
     } else {
       dock.append(assembly.toggle);
@@ -817,7 +818,8 @@ export function startGarage(go,retainDetailedView=false) {
         small('A diagram does not establish sheet metal, suspension travel or fit.')
       )
     );
-    stage.show('diagram', [], () => dimensions(plot), ['axon', 'above', 'side', 'front', 'quarter']);
+    const report = diagramAccuracy(ref, plot !== d);
+    stage.show('diagram', [], () => ({ ...dimensions(plot), assess: () => report }), ['axon', 'above', 'side', 'front', 'quarter']);
   } else noModel();
   if (supported && !useStudy) panel.push(benchControls());
   if (!useStudy && !useBody && !diagram)

@@ -64,7 +64,10 @@
 </header>
 <main id="viewer">
   <section id="display" aria-label="Model workspace">
-    <div id="hero"><div id="eyebrow" class="eyebrow"></div><h1 id="subject"></h1><div id="subtitle"></div></div>
+    <div id="hero">
+      <div id="eyebrow" class="eyebrow"></div><h1 id="subject"></h1><div id="subtitle"></div>
+      <button id="accuracy" class="accuracy" type="button" aria-haspopup="dialog" hidden></button>
+    </div>
     <div id="surface" tabindex="0" aria-label="3D workspace"></div>
     <div id="overlay" aria-live="polite"></div>
     <div id="orientation" aria-hidden="true"></div>
@@ -99,7 +102,7 @@
 <main id="references" hidden></main>
 <main id="community" hidden></main>
 <main id="bench" hidden>
-  <div class="subnav"><button id="return"><svg><use href="#backIcon"/></svg>Back to Garage</button><span id="benchName">Swap Bench</span><button id="benchFull">Expand</button></div>
+  <div class="subnav"><button id="return"><svg><use href="#backIcon"/></svg>Back to Garage</button><span id="benchName">Swap Bench</span><button id="benchAccuracy" class="accuracy" type="button" aria-haspopup="dialog" hidden></button><button id="benchFull">Expand</button></div>
   <div id="benchBody"></div>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle"><header><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close">×</button></header><div id="dialogContent"></div></dialog>

@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/evidence.mjs && node tests/vehicles.mjs && node tests/transmissions.mjs && node tests/search.mjs && node tests/fleet.mjs && node tests/profiles.mjs && node tests/panels.mjs && node tests/detail-export.mjs && node tests/native-geometry.mjs && node tests/model-downloads.mjs && node tests/engines.mjs && node tests/combinations.mjs && node tests/routes.mjs && node tests/riviera-cabin.mjs && node tests/camera.mjs && node tests/sightlines.mjs && node tests/labels.mjs && node tests/layout.mjs && node tests/plates.mjs && node tests/brakes.mjs && node tests/coach.mjs && node tests/equipment.mjs && node tests/export-study.mjs",
+    "test": "node tests/accuracy.mjs && node tests/evidence.mjs && node tests/vehicles.mjs && node tests/transmissions.mjs && node tests/search.mjs && node tests/fleet.mjs && node tests/profiles.mjs && node tests/panels.mjs && node tests/detail-export.mjs && node tests/native-geometry.mjs && node tests/model-downloads.mjs && node tests/engines.mjs && node tests/combinations.mjs && node tests/routes.mjs && node tests/riviera-cabin.mjs && node tests/camera.mjs && node tests/sightlines.mjs && node tests/labels.mjs && node tests/layout.mjs && node tests/plates.mjs && node tests/brakes.mjs && node tests/coach.mjs && node tests/equipment.mjs && node tests/export-study.mjs",
     "check": "node tools/check.mjs",
     "lint": "eslint app tests tools",
     "format": "prettier --write \"app/**/*.mjs\" \"tests/*.mjs\" \"tools/*.mjs\" \"tools/*.cjs\" app/theme.css eslint.config.mjs",

@@ -3,6 +3,8 @@ CONTRIBUTING.md
 CREDITS.md
 GOVERNANCE.md
 README.md
+app/accuracy-panel.mjs
+app/accuracy.mjs
 app/appearance.mjs
 app/bench.mjs
 app/brand.json
@@ -97,6 +99,7 @@ desktop/ModelStore.cs
 desktop/Program.cs
 desktop/REVision.manifest
 docs/3800-combinations.md
+docs/accuracy.md
 docs/community-build.md
 docs/desktop.md
 docs/evidence.md
@@ -159,6 +162,7 @@ packs/side-checks.json
 ruff.toml
 templates/modeling-prompt.md
 templates/observation.md
+tests/accuracy.mjs
 tests/appearance.py
 tests/brakes.mjs
 tests/camera.mjs

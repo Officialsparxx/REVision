@@ -20,6 +20,12 @@ def field(page, name):
 def ready(page, mode):
     expect(page.locator("#display")).to_have_attribute("data-mode", mode, timeout=60000)
     expect(page.locator("#saveView")).to_be_enabled(timeout=60000)
+    rating = page.locator("#accuracy")
+    expect(rating).to_be_visible()
+    expect(rating).to_contain_text("Confidence")
+    labels = {"grand-prix": "Low", "diagram": "Diagram", "exterior": "Rough", "layout": "Unrated"}
+    if mode in labels:
+        expect(rating).to_contain_text(labels[mode])
 
 
 def slide(page, name, value):
@@ -110,6 +116,14 @@ def private_part(page):
 
 def detailed_car(page, private):
     ready(page, "riviera")
+    rating = page.locator("#accuracy")
+    expect(rating).to_contain_text("Moderate")
+    if page.locator("#content").evaluate("e => !!JSON.parse(e.textContent).geometry.stock.nativeSurfaces"):
+        expect(rating).to_contain_text("Scale checked")
+        rating.click()
+        for value in ("113.8 in", "62.5 in", "62.6 in", "55.2 in", "54.6 in"):
+            expect(page.locator("#dialogContent")).to_contain_text(value)
+        page.keyboard.press("Escape")
     expect(button(page, "Show emergency placeholder")).to_have_count(0)
     expect(button(page, "GT Wide")).to_have_count(int(private))
     expect(button(page, "Swap Bench")).to_have_count(int(private))
@@ -141,11 +155,13 @@ def detailed_car(page, private):
     assert "trunk-100" in name and "hood-75" in name and "placeholder" not in name
     field(page, "Isolate part").select_option("lid")
     ready(page, "riviera")
+    expect(rating).to_contain_text("Estimated")
     expect(ruler).to_be_enabled()
     page.locator("summary").filter(has_text="Use in Blender").click()
     glb = result(page, "Export visible parts · GLB")
     meta = json.loads(glb[20 : 20 + struct.unpack_from("<I", glb, 12)[0]])
     assert meta["asset"]["extras"]["layers"] == ["Trunk lid"]
+    assert meta["asset"]["extras"]["assessment"]["scope"] == "Trunk lid"
     assert meta["asset"]["extras"]["pose"] == "Assembled"
     slide(page, "Open trunk", 81)
     slide(page, "Separate exterior parts", 63)
@@ -171,6 +187,8 @@ def detailed_car(page, private):
     field(page, "Year").select_option("1995")
     ready(page, "riviera")
     expect(page.locator("#subtitle")).to_contain_text("Powertrain omitted")
+    expect(rating).to_contain_text("Reference")
+    expect(rating).to_contain_text("Low")
     expect(button(page, "Swap Bench")).to_have_count(0)
     print("Detailed controls, captions, camera, isolation and assembled GLB passed.", flush=True)
 
@@ -222,6 +240,8 @@ def missing_stock(page):
     expect(page.locator("#empty")).to_contain_text("does not include stock")
     expect(page.locator("#saveView")).to_be_disabled()
     expect(page.locator("#surface")).to_be_hidden()
+    expect(page.locator("#accuracy")).to_be_hidden()
+    expect(page.locator("#accuracy")).to_have_text("")
     expect(button(page, "Show emergency placeholder")).to_have_count(0)
     button(page, "Dimensions").click()
     ready(page, "diagram")

@@ -1,4 +1,5 @@
 import { Group } from 'three';
+import { hardwareAccuracy } from './accuracy.mjs';
 import { cadMesh } from './mesh.mjs';
 import { downloadLabel } from './model-downloads.mjs';
 import {
@@ -107,6 +108,7 @@ function assembly(p, buffer) {
   }
   return {
     root,
+    assess: () => hardwareAccuracy(p, cad[p.id], mode),
     dispose: () => stage.disposeObject(root),
     lock: () => (mode === 'explode' ? 'Use Part or Stack to measure.' : ''),
     labels: () => tags.map(([pnt, t]) => [pnt.clone().add(stage.xyz(1.85 * p.diameter, 0, 0)), t]),

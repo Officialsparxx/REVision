@@ -56,6 +56,7 @@ def build(assets, output, modules, stock, cradle):
         "Garage has the 1997 Buick Riviera with both trims and the provisional front cradle of the\n"
         "1997 Pontiac Grand Prix GTP. The cradle is a separate study. It does not include a car body.\n"
         "The original-resolution Riviera can require substantial graphics memory.\n"
+        "Select Accuracy below the model name to review its confidence, checks and limits.\n"
         "Choose Download full sized version on the Riviera to save the exact ZIP for REVision on Windows.\n"
         "For a mesh of the visible layers, choose Body study and Use in Blender.\n"
         "Save your work separately. Geometry is for study and does not establish physical fit.\n"

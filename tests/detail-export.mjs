@@ -30,6 +30,7 @@ assert.equal(file.readUInt32LE(8),file.length);
 const e=20+file.readUInt32LE(12),json=JSON.parse(file.toString('utf8',20,e));
 assert.equal(file.readUInt32LE(e+4),0x004e4942);
 assert.equal(json.asset.extras.triangles,2);
+assert.equal(json.asset.extras.assessment.confidence,'Moderate');
 assert.deepEqual(json.asset.extras.layers,['Grille']);
 const p=json.meshes[0].primitives[0];
 function view(i){
