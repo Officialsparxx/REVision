@@ -1,55 +1,78 @@
 # REVision
 
-Explore a vehicle, compare possible changes and trace each important dimension back to its source.
+REVision is an offline app for exploring how cars are put together. Compare two cars at the same scale, look under the hood of a 3D model or design a part using your own measurements. You can check where a dimension came from and see which details are still estimates.
 
-REVision is a public source preview maintained by **Officialsparxx**. The goal is an open-source vehicle workbench with high-quality shared models and private workspaces for individual designs. Chassis Atlas is the vehicle library. The first studies grew out of a 1997 Buick Riviera with a supercharged 3800 Series II. The data format accepts other manufacturers, models, markets and drivetrains.
+Start with a car from **Chassis Atlas**, the built-in vehicle library, or create a record for your own car by year, make and model. You can get started without an account, programming experience or a 3D model of your car.
 
 ## Try it
 
-**[Download REVision for Windows x64](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Windows-x64.zip)** · 2.85 MB · [Preview notes and checksums](https://github.com/Officialsparxx/REVision/releases/tag/v0.2.0-preview.1)
+**[Download the offline browser viewer](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip) (53.93 MB)** for a first look. Extract the ZIP and open **REVision-Stock.html** in a current browser. The detailed 1997 Buick Riviera is included.
 
-1. Extract the entire ZIP and open **REVision.exe**. The Windows preview is unsigned and requires Microsoft Edge WebView2.
-2. In **Garage**, choose the **1997 Buick Riviera** and click **Download full sized version**. REVision installs one verified 50.76 MB package for both trims.
-3. When **Installed on this PC** appears, the car is available offline. Switch between Supercharged and Base to see the L67 and L36. [Windows setup and storage](docs/desktop.md)
+**[Download REVision for Windows x64](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Windows-x64.zip) (2.85 MB)** to start with the catalog, dimensions and hardware. Extract the entire ZIP and open **REVision.exe**. You can install the Riviera separately from **Garage**.
 
-**[Download the offline browser viewer](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip)** · 53.93 MB with the stock models included. Extract the ZIP and open **REVision-Stock.html** in a current browser. Both viewers require WebGL 2 and enough graphics memory for the full car. No GitHub account or build tools are needed.
+The 3D view requires WebGL 2 and enough graphics memory for the selected model. The Windows preview is unsigned and requires .NET Framework 4.8 and Microsoft Edge WebView2. [Preview notes and checksums](https://github.com/Officialsparxx/REVision/releases/tag/v0.2.0-preview.1)
 
-| Workspace | First thing to try |
+<details>
+<summary>Install the 3D model on Windows, online or offline</summary>
+
+In **Garage**, choose the **1997 Buick Riviera** and select **Download full sized version**. One 50.76 MB package covers both trims. When **Installed on this PC** appears, you can reopen the car offline.
+
+For an offline installation, place the [stock Riviera ZIP](https://github.com/Officialsparxx/REVision/releases/download/riviera-1997-v1/Riviera-1997-Full.zip) beside **REVision.exe** without extracting it, then use the same button. The browser viewer can also save a copy of this ZIP.
+
+[Windows setup and storage](docs/desktop.md) · [Model download guide](docs/model-downloads.md)
+
+</details>
+
+## What would you like to do?
+
+| Goal | Where to start |
 | --- | --- |
-| Garage | Select **1997 Buick Riviera Supercharged**. Try **Open hood** and **Open trunk**. Choose **Hood detail** or **Trunk detail** for a close-up, then **Reassemble**. Use **Find a car → 3D studies** for supported configurations. |
-| Parts layout | Choose **Create a part** to design a plate locally, or import your own STL. Save an editable design separately from its layout. [Guide](docs/parts-layout.md) |
-| Hardware | Inspect an M8 × 30 hex screw, switch between Part, Stack and Exploded, then download the STEP solid. |
-| References | Search for 611-964.1. Open its source record, read the limitations and generate a research prompt. |
-| Contribute | Review the wheel nut example or save an observation about your own car. No AI or Git account needed. |
+| Explore a car in 3D | In **Garage**, select the **1997 Buick Riviera Supercharged**. Drag **Open hood** and switch to **Hood detail**. Try **Open trunk**, then **Reassemble** to close both panels. |
+| Compare two cars | Open **Garage → Compare cars**. Align the outlines at the front axle and compare length, width and wheelbase. Check **Dimension sources** for the original figures. |
+| Start a project for your car | Choose **Garage → Add or open → Create a vehicle**. Enter the measurements you know, record their sources and leave the rest blank. Choose **Save project** to keep a copy. |
+| Design a part | Open **Garage → Parts layout**. Use **Create a part** to draw a plate and add holes, or import an STL file. [Parts layout guide](docs/parts-layout.md) |
+| See how fasteners go together | In **Hardware**, choose an M8 × 30 screw. Switch from **Stack** to **Exploded** to separate the screw, washer and nut. [Hardware guide](hardware/README.md) |
+| Research a part number | Search **References** for `611-964.1`. Open the wheel nut record to check its sources and see which dimensions are estimates. |
+| Work in Blender | On the Riviera, open **Body study → Use in Blender** to export the visible parts as a GLB in their assembled positions. |
 
-For an offline Windows installation, place the [stock Riviera ZIP](https://github.com/Officialsparxx/REVision/releases/download/riviera-1997-v1/Riviera-1997-Full.zip) beside **REVision.exe** without extracting it, then use the same button. The browser viewer can save a copy of the stock ZIP. Hardware downloads are STEP solids. [Model download guide](docs/model-downloads.md)
-
-In builds made from this source, **Garage → 3800 guide** lists US vehicles by engine generation. The optional [3800 parts comparison](docs/3800-combinations.md) adds side-by-side engine studies when a matching private model is installed. The family guide works without that model.
-
-Save local drafts before leaving. Files are not uploaded or submitted automatically. Changing display units preserves the source values. The source geometry and STEP files use millimetres. GLB exports use metres.
+**Save your work before closing.** Vehicle projects, parts layouts and observations are separate files. They stay on your device unless you choose to share them. Keep the original STL files to reattach when you reopen a layout.
 
 ## What is included
 
-- **Windows** starts with the catalog, dimensions and hardware. The optional full-size Riviera keeps the restored original-resolution body, named cabin and matched Series II engines. Other supported Riviera years can use the 1997 exterior as a reference.
-- **Offline stock** includes the same Riviera, both engine options and a provisional Grand Prix GTP front cradle. It opens from a single HTML file.
-- **Community review** includes the detailed stock 1997 Buick Riviera and a provisional 1997 Grand Prix GTP front cradle. Seven other matching Riviera configurations reuse the 1997 exterior without its engine or transmission. The [review build guide](docs/community-build.md) explains the input revisions and pending rights review.
-- **Core** includes the catalog, dimension diagrams, local part designer, CAD library and evidence editor. The application can be built from this source tree alone. For a car with no supported 3D model, choose **Show emergency placeholder** in Dimensions to see a labeled estimate. Changing the vehicle, body, year or trim clears this choice.
-- **The full private study** adds Cut and GT Wide, the 4T65-E HD and 4T80-E Swap Bench and the working research index. These optional assets are maintained separately.
-- **Hardware** includes 50 hex screws, six nuts, six washers and two partial aftermarket wheel-part references. The analytic geometry is editable through the Python source and dimension catalog. [Hardware guide](hardware/README.md)
+The library currently focuses on cars with GM’s 3800 engine. The **1997 Buick Riviera** is the detailed 3D example. Switch between **Base** and **Supercharged** to compare the two engines. Choose **Garage → Find a car → 3D studies** to see other supported vehicles.
 
-A dimensional diagram is not a complete body. A CAD solid can be numerically correct for its recipe and still be wrong for a vehicle. Research notes and model intersections do not establish mechanical compatibility, service requirements or fabrication approval. See [modeling and evidence](docs/modeling.md).
+Other entries may offer a shared exterior, a single assembly, a dimension diagram or just a catalog record. Where available, **Dimensions → Show emergency placeholder** displays a labeled estimate. Changing the vehicle, year, body or trim clears that choice.
+
+Use the models to decide what to measure on the real car. A gap on screen or a matching part number cannot confirm that a part fits or is safe to make or install. [How REVision documents measurements and estimates](docs/modeling.md)
+
+<details>
+<summary>Model coverage, hardware and export units</summary>
+
+- Both versions use the same original-resolution Riviera model, including the cabin and both engines (L36 and L67). Some other Riviera years use the 1997 exterior as a reference. The browser viewer also includes a provisional front cradle for the 1997 Pontiac Grand Prix GTP.
+- The hardware library contains 50 hex screws, six nuts, six washers and two partial aftermarket wheel-part references. Download individual parts as STEP solids for use in CAD.
+- Switching display units preserves the source values. Source geometry and STEP files use millimetres. GLB exports use metres.
+
+</details>
 
 ## Improve a part
 
-The source repository also includes [editable Riviera cabin components](https://github.com/Officialsparxx/REVision/blob/main/cabin/README.md) and a [Grand Prix exterior study](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix.md). These are independent Python studies. Some components are newer than the installed car. They do not supply the entire vehicle or change the default assemblies.
+A single measurement or a correction with a source can help. In **Contribute**, choose **Review a wheel nut example** to see how to describe what you measured and what remains unknown. Use **Review & save** to keep a draft. Remove private details before sharing a [factual observation or bug report](https://github.com/Officialsparxx/REVision/issues).
 
-1. Start with the exact vehicle, part and question. Use [the short observation template](templates/observation.md) or [the assistant prompt](templates/modeling-prompt.md).
-2. Preserve reference images as links, identify measurements and explicitly mark any estimates. Constrain anything that locates, fastens, mates or controls a clearance.
-3. Read [how to contribute](CONTRIBUTING.md), [the evidence format](docs/evidence.md), [validation and build instructions](docs/validation.md) and [the worked record](examples/riviera-wheel-nut.json).
+- **Recording a measurement?** Identify the vehicle, trim and part, then describe the two points you measured and the units. Use the [observation template](templates/observation.md) or see the [worked example](examples/riviera-wheel-nut.json).
+- **Modeling a part?** Start with the [contribution guide](CONTRIBUTING.md), [evidence format](docs/evidence.md) and [validation checks](docs/validation.md). An [optional assistant prompt](templates/modeling-prompt.md) covers research and modeling.
 
-### Build Core locally
+## Project status
 
-[Download the source](https://github.com/Officialsparxx/REVision/archive/refs/heads/main.zip) or clone the repository. With Node and a separate Python 3.12 environment available, run these commands at the repository root.
+**Officialsparxx** maintains the [official repository](https://github.com/Officialsparxx/REVision) and makes review and release decisions. This public source preview is a step toward an open-source workbench with shared vehicle models and private projects. The project has no public license or contributor agreement yet. Keep source patches local for now. This preview grants no permission to redistribute private studies or third-party content. See [governance](GOVERNANCE.md) and [credits](CREDITS.md).
+
+## Build Core locally
+
+Core includes the catalog, dimension diagrams, part designer, hardware and evidence tools. You can build it from the repository alone. The detailed car requires separate model files.
+
+<details>
+<summary>Build and test Core, Windows and the offline browser viewer</summary>
+
+[Download the source](https://github.com/Officialsparxx/REVision/archive/refs/heads/main.zip) or clone the repository. With Node.js and a separate Python 3.12 environment, run these commands at the repository root.
 
 ~~~text
 npm ci --ignore-scripts
@@ -64,7 +87,7 @@ python tools/release.py build/hardware build
 python tests/packages.py build
 ~~~
 
-The build only embeds the named files. Open the resulting HTML directly. Source edits do not require the original vehicle archive.
+Open **build/REVision-Core.html** directly in your browser.
 
 Follow the [Windows build guide](docs/desktop.md) to build the portable executable. For the offline stock viewer, use the original Riviera ZIP and the two pinned cradle files in the offline distribution's `models` folder. Choose a new output directory.
 
@@ -72,6 +95,16 @@ Follow the [Windows build guide](docs/desktop.md) to build the portable executab
 python tools/build_stock.py build build/stock Riviera-1997-Full.zip models
 node tests/model-downloads.mjs build/stock/REVision-Stock.html Riviera-1997-Full.zip
 ~~~
+
+</details>
+
+<details>
+<summary>Explore the source studies and build the Community review edition</summary>
+
+- In builds made from this source, **Garage → 3800 guide** lists US vehicles by engine generation. The optional [3800 parts comparison](docs/3800-combinations.md) requires a matching private model. The guide works without it.
+- The [editable Riviera cabin components](https://github.com/Officialsparxx/REVision/blob/main/cabin/README.md) and [Grand Prix exterior study](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix.md) are independent Python studies. Some components are newer than the installed car. They leave the default assemblies unchanged.
+- **Community review** includes the detailed stock 1997 Buick Riviera and a provisional 1997 Grand Prix GTP front cradle. Seven other matching Riviera configurations reuse the 1997 exterior without its engine or transmission. The [review build guide](docs/community-build.md) explains the input revisions and pending rights review.
+- The full private study adds separate body kits, the transmission Swap Bench and a working research index. These assets are outside the public downloads.
 
 ### Build the Community review edition
 
@@ -84,7 +117,10 @@ python tests/packages.py build --community
 node tests/panels.mjs models
 ~~~
 
-### Optional support button
+</details>
+
+<details>
+<summary>Configure the optional support button</summary>
 
 In [app/brand.json](app/brand.json), fill in the `support` fields for the services you use. Choose at most one PayPal destination. Blank fields hide individual options. Leave them all empty to hide **Support REVision** in About and Contribute.
 
@@ -100,6 +136,4 @@ Use only public destinations you control. Each HTML build and the Community sour
 
 Rebuild with `python tools/build_app.py build build/REVision-Core.html` and check each recipient before sharing. The build checks formatting only. Opening the menu works offline. Following a link opens the provider in a new tab, where the provider handles the payment.
 
-## Project status
-
-The official repository is [Officialsparxx/REVision](https://github.com/Officialsparxx/REVision). Garage is the vehicle workspace in the app. The maintainer controls the official branch, review decisions and release channel. No public license or contributor agreement has been chosen. This preview does not grant permission to redistribute the private study or third-party content. Review [governance](GOVERNANCE.md) and [credits](CREDITS.md).
+</details>
