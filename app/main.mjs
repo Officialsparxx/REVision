@@ -94,9 +94,11 @@ addEngineTab();
 for (const b of $('nav').children) b.onclick = () => switchTo(b.dataset.page);
 $('about').onclick = () => {
   const count = info.fleet.cars.reduce((n, c) => n + c.variants.length, 0);
-  const studies = info.fleet.cars.flatMap((c) => c.variants).filter((v) => v.asset || v.exteriorStudy).length + Number(!!info.geometry.review);
+  const studies = info.fleet.cars.flatMap((c) => c.variants).filter((v) => v.asset || v.exteriorStudy).length +
+    (info.geometry.review?.applications?.length ?? Number(!!info.geometry.review));
   let edition = studies ? 'Community preview' : 'Core preview';
-  if (info.geometry.review) edition = (info.geometry.stock ? 'Stock' : 'Core') + ' · Local exterior study';
+  if (info.geometry.review) edition = (info.geometry.stock ? 'Stock' : 'Core') +
+    (info.geometry.review.cabinViews ? ' · Local body and cabin study' : ' · Local exterior study');
   else if (info.desktopModel) edition = 'Windows preview';
   else if (info.geometry.mod) edition = 'Full private study';
   else if (info.geometry.series) edition = 'Stock preview';

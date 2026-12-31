@@ -42,7 +42,7 @@ export function measureButton(car,v,opt,ref,study=null) {
         small('A is unresolved. Extending both profiles meets at '+length(checks.frontExtension,1)+' from the nose, ahead of the visible glass. The top of the modeled dark band is at '+length(checks.frontBand,1)+'.'),
         small('B uses the top of the rear dark band. Measuring to the outer seal instead gives '+length(checks.rearSeal,1)+'. Both edges are estimates.'),
         small('C and D share the tallest clear opening, '+length(checks.station,1)+' behind the front axle. E spans the outer edges of the estimated roof joint moldings.')):
-        small(frame?'C and D are sampled at the same station in the largest unobstructed vertical glass opening. E depends on the roof seam or rail definition and remains a reference.':'The existing Riviera study has no automatic section check.'),
+        small(frame?'C and D are sampled at the same station in the largest unobstructed vertical glass opening. E depends on the roof seam or rail definition and remains a reference.':'This view has no automatic section check.'),
       m.glassCaution?small(m.glassCaution):small('The roof width E is distinct from the widest point on the body.'),
       div('datum',title('Axle placement',3),small(how),fit?list([
          ['CVS length minus F, G and wheelbase',signed(fit.native)],
@@ -52,7 +52,7 @@ export function measureButton(car,v,opt,ref,study=null) {
          fit.usable&&['Derived front overhang',length(fit.adjustedFront,1)],
          fit.usable&&['Derived rear overhang',length(fit.adjustedRear,1)]
       ]):null,small('We flag discrepancies over 30 mm for review. This is a display rule. It does not specify a fit tolerance.')),
-      active?small('The model uses '+active+' to place the center of the glass at its lower edge. Agreement there is a design constraint.'):small(study?.assembly?'The grouped sedan measurements informed the glass and roof study. They are not independent validation.':'Glass locations remain independent of this reference.'),
+      active?small('The model uses '+active+' to place the center of the glass at its lower edge. Agreement there is a design constraint.'):small(study?.assembly?'The grouped sedan measurements informed the glass and roof study. They are not independent validation.':m.glassBasis||'Glass locations remain independent of this reference.'),
       title('Selected source comparison',3),
       table(['Dimensions','CVS','Selected'],dims),
       small(ref.label+'. The Canadian records are in whole centimetres. Dashes indicate missing data or an unmeasured feature.'),

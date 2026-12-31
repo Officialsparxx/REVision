@@ -18,7 +18,8 @@ export function reviewAccuracy(table, cfg, assembled = false) {
   if (!visible.length) return unrated;
   const layer = visible.length === 1 ? visible[0] : null;
   const selection = visible.length < layers.length;
-  const scope = selection ? visible.length + ' of ' + layers.length + ' exterior layers' : record.scope;
+  const suffix = table.cabinViews ? ' layers' : ' exterior layers';
+  const scope = selection ? visible.length + ' of ' + layers.length + suffix : record.scope;
   return assessment(
     selection ? 'Estimated' : record.accuracy,
     record.confidence,
@@ -32,6 +33,7 @@ export function reviewAccuracy(table, cfg, assembled = false) {
 }
 
 export function finishes(table) {
+  if (table.swatches) return table.swatches;
   return [[...table.paint, ...table.palette['review.pearl'].slice(0, 3)], ...paintOptions];
 }
 
@@ -60,13 +62,45 @@ export function isolateReview(cfg, table, part) {
   if (cfg.isolated) for (const key of Object.keys(table.layers)) if (key !== part) cfg.hidden.add(key);
 }
 
+// Select by component ownership before applying visibility. Assembled photo
+// comparisons and isolated exports must never include a sibling's parts.
+function selectedGroups(groups, table, lib = null) {
+  const rows = new Map();
+  let count = 0, faces = 0;
+  for (const row of table.entries) {
+    const key = table.equipment?.[row.slot];
+    if (table.equipment && key !== row.choice && !Object.hasOwn(row.finishes || {}, key)) continue;
+    if (!rows.has(row.group)) rows.set(row.group, []);
+    rows.get(row.group).push(row.finishes?.[key] || row.mat);
+    count++;
+    faces += row.t;
+  }
+  const result = [];
+  for (const group of groups) {
+    if (group.userData.zone !== 'review' || !rows.has(group.name)) continue;
+    const finishes = rows.get(group.name);
+    if (group.children.length !== finishes.length) throw Error('Incomplete exterior component.');
+    if (lib && table.equipment)
+      group.children.forEach((mesh, i) => {
+        mesh.material = lib.material(finishes[i]);
+      });
+    rows.delete(group.name);
+    result.push(group);
+  }
+  if (rows.size || !count || (table.equipment && (table.selectedRows !== count || table.selectedFaces !== faces)))
+    throw Error('The selected exterior did not load completely.');
+  return result;
+}
+
 export function reviewModel(lib, cfg, table) {
   const frame = reviewFrame(table);
   const center = new Vector3(0, frame.radius, frame.l / 2 - frame.front);
   const options = finishes(table);
-  const groups = [...lib.families.values()].filter((g) => g.userData.zone === 'review');
-  if (groups.reduce((n, g) => n + g.children.length, 0) !== table.entries.length)
+  const all = [...lib.families.values()].filter((g) => g.userData.zone === 'review');
+  if (all.reduce((n, g) => n + g.children.length, 0) !== table.entries.length)
     throw Error('The exterior study did not load completely.');
+  const groups = selectedGroups(all, table, lib);
+  for (const group of all) group.visible = false;
   const position = (assembled) => {
     const spread = assembled ? 0 : cfg.spread / 100;
     lib.setPaint(cfg.paint, options, ['review.pearl']);
@@ -83,13 +117,15 @@ export function reviewModel(lib, cfg, table) {
     }
   };
   return {
+    poses: table.cabinViews,
+    reviewLabel: table.studyLabel,
     assembled: () => position(true),
     assess: (assembled) => reviewAccuracy(table, cfg, assembled),
     update: () => position(false),
-    lock: () => (cfg.spread ? 'Reassemble the exterior to measure.' : ''),
+    lock: () => (cfg.spread ? (table.cabinViews ? 'Reassemble the car to measure.' : 'Reassemble the exterior to measure.') : ''),
     caption: () =>
       [
-        'Exterior study',
+        table.studyLabel || 'Exterior study',
         cfg.isolated
           ? table.layers[cfg.isolated]
           : cfg.hidden.size
@@ -112,13 +148,13 @@ export function reviewModel(lib, cfg, table) {
 export function exportReview(groups, cfg, table) {
   const rating = reviewAccuracy(table, cfg);
   return exportSurfaces(
-    groups,
+    table.equipment ? selectedGroups(groups, table) : groups,
     ({ zone, motion, piece }) =>
       zone === 'review' && !cfg.hidden.has(piece)
         ? { name: motion, layer: table.layers[piece], extras: { part: motion } }
         : null,
     {
-      title: table.vehicle + ' · Exterior study',
+      title: table.vehicle + ' · ' + (table.studyLabel || 'Exterior study'),
       revision: table.revision,
       assessment: { ...exportRating(rating), basis: rating.basis },
       origin: table.origin,
@@ -126,6 +162,8 @@ export function exportReview(groups, cfg, table) {
       limitations: table.limitations,
       evidence: table.evidence,
       nominalMM: table.nominalMM,
+      ...(table.equipment ? { application: table.target, equipment: table.equipment,
+          configuration: table.configuration, layerNotes: table.layerNotes } : {}),
     }
   );
 }

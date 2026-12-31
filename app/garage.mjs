@@ -317,7 +317,7 @@ function runningGear({wheel},review){
   }
   return details('Wheels and brakes',list(lines),
    small('One representative tire option. The diameter comes from the size code. Actual tire shape, wheel offset and clearance require separate checks.'),
-   review?small('The visible wheel has nine openings and a dark backing. The brake references below are separate catalog examples.') :
+   review?small(review.wheelNote||'The visible wheel has nine openings and a dark backing. The brake references below are separate catalog examples.') :
    small(wheel.brakes?'Hide a wheel to see its brake. Only listed brake dimensions constrain the shape. Calipers, castings and mounting depths are illustrative.':'Hardware shown behind the wheels is illustrative. Brake dimensions have not been assigned.'),
    wheel.note?small(wheel.note):null,
    wheel.brakeNote?small(wheel.brakeNote):null,
@@ -569,21 +569,24 @@ function reviewControls(table,option,assembly) {
  const save=button('Export visible parts · GLB',()=>{
    try{
      const blob=exportReview(stage.visibleAssembly('review'),cfg,table);
-     const name=['REVision',car.year,car.make,car.model,variant.trim,'exterior-study',cfg.isolated].filter(Boolean).join('-');
+     const study=table.cabinViews?'visual-study':'exterior-study';
+     const name=['REVision',car.year,car.make,car.model,variant.trim,study,cfg.isolated].filter(Boolean).join('-');
      download(name+'.glb',blob,'model/gltf-binary');
    }catch(error){explain(error);}
  });
  const studying=mode==='study';
  const panel=section(
-   div('spread',title(studying?'Body study':'Exterior',3,'layers'),reset),
-   small('Stock appearance study · Estimated surfaces. Cabin and powertrain omitted. Fit remains unverified.'),
+   div('spread',title(studying?'Body study':table.cabinViews?'Body and cabin':'Exterior',3,'layers'),reset),
+   table.cabinViews?small('Estimated surfaces and cabin positions. No powertrain or verified fit. Choose a cabin view to look inside.'):
+     small('Stock appearance study · Estimated surfaces. Cabin and powertrain omitted. Fit remains unverified.'),
+   table.equipment?small(table.configuration+'.'):null,
    assembly.amount,
    studying?layerPicker(cfg,table.layers,id=>isolateReview(cfg,table,id)):null,
    details(el('span','summaryName',ico('eye'),'Visible layers'),layers(cfg,table.layers)),
    studying?details(el('span','summaryName',ico('download'),'Use in Blender'),save,
      small('Visible surfaces in assembled positions, in metres. The origin is midway between the front hubs.')):null,
    studying?photoButton(car,variant,option,null,null,{camera:reviewFrame(table),status:'Exterior study'}):null,
-   details('Model and sources',small(table.configuration+'.'),small(table.reference.note),
+   details('Model and sources',table.equipment?null:small(table.configuration+'.'),small(table.reference.note),
      list(Object.entries(table.nominalMM).map(([k,v])=>[dimNames[k],length(v,2)])),
      small('Wheel offset is unknown. Loaded height and seams are estimates. Changing the diagram leaves the model unchanged.'),
      links([info.fleet.sources[table.reference.source],...table.sources.map(([label,key])=>[label,info.fleet.sources[key][1]])]))
@@ -599,7 +602,8 @@ function profileInfo(opt,detail,sedan,review){
  return details(uses.length>1?'Shared body · '+years:'Body profile · '+years,
    small(opt.spec.name+' · '+uses.length+' selection'+(uses.length===1?'':'s')),
    sedan?small('Only the US 1997 GTP sedan uses this ' + info.geometry.gp97.status.toLowerCase() + '. The shared profile below describes schematic views.'):
-   review?small('The exterior study applies only to this year and trim. The shared profile below is a separate proportion guide.'):
+   review?small('The study applies only to this year and trim. The shared profile below is a separate proportion guide.'):
+   opt.spec.diagramOnly?small('Only the dimension diagram is available for this selection.'):
    detail?small('The detailed 1997 Riviera retains its original project coordinates. Year-specific tables are kept separately.'):
      small('Only an emergency placeholder is available for the exterior. Its panels and part positions are estimates.'),
    base?small('Shares controls with '+info.profiles[base.from].name+'. '+base.reason):null,
@@ -840,10 +844,13 @@ export function startGarage(go,retainDetailedView=false) {
     }),cockpit?['interior','instruments',...stage.carViews]:stage.bodyViews);
     if(supported)panel.push(benchControls());
   }else if (useStudy && review) {
-    const assembly = assemblyControls(reviewState, 82, 'Assembly', 'Separate exterior parts');
+    const assembly = assemblyControls(reviewState, 82, 'Assembly', review.cabinViews?'Separate parts':'Separate exterior parts');
     panel.push(reviewControls(review,option,assembly));
-    dock.append(assembly.toggle,paint(reviewState,finishes(review)));
-    if(!retainDetailedView)stage.show('review',['review'],lib=>reviewModel(lib,reviewState,review),stage.bodyViews);
+    const colors = paint(reviewState, finishes(review));
+    if (review.swatches) colors.classList.add('reviewFinishes');
+    dock.append(assembly.toggle, colors);
+    const views=review.cabinViews&&!reviewState.isolated?[...stage.bodyViews,...Object.keys(review.cabinViews)]:stage.bodyViews;
+    if(!retainDetailedView)stage.show('review',['review'],lib=>reviewModel(lib,reviewState,review),views);
   }else if (useStudy) {
     const assembly = detail ? null : assemblyControls(frame, 85, 'Cradle view', 'Separate systems');
     const inside = detail && cabinSelection(body);

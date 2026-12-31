@@ -336,6 +336,7 @@ export function makeAssetStore(scene=null){
   }
   return {
     families,
+    material,
     read(meta, buffer, authoredNormals = null, layout = null) {
       validateCabin(meta);
       if (meta.bytes !== buffer.byteLength) throw Error('Unexpected size of geometry buffer.');

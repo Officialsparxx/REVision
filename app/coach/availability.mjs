@@ -63,9 +63,27 @@ function grandPrixSedan(fleet, car, variant, option) {
   );
 }
 
-// A local exterior review names one catalog application. Even cars with the
-// same profile and tire need their own review before a study can be shared.
+// A shared local exterior lists every exact application. A matching tire
+// alone cannot identify a wheel finish, trim or optional equipment.
+function reviewSelection(fleet, car, variant, table) {
+  if (!table?.applications) return table;
+  const matches = table.applications.filter((row) => {
+    const t = row.target;
+    if (!t || t.trim !== variant.trim || t.model !== car.model) return false;
+    const item = reviewTarget(fleet, row);
+    return item?.car === car && item.variant === variant;
+  });
+  if (matches.length !== 1) return null;
+  const selected = { ...table, ...matches[0] };
+  delete selected.applications;
+  return selected;
+}
+
 export function reviewTarget(fleet, table) {
+  if (table?.applications) {
+    const first = reviewTarget(fleet, table.applications[0]);
+    return first && reviewSelection(fleet, first.car, first.variant, table) ? first : null;
+  }
   if (!table?.target) return null;
   const t = table.target;
   const matches = [];
@@ -91,13 +109,26 @@ export function reviewTarget(fleet, table) {
     }
   }
   if (matches.length !== 1) return null;
-  const match = matches[0];
-  return match.variant.asset || match.variant.exteriorStudy ? null : match;
+  const { variant } = matches[0];
+  if (variant.asset || variant.exteriorStudy) return null;
+  if (table.equipment) {
+    const { wheel, equipment } = variant.exterior;
+    if (
+      !equipment ||
+      t.face !== wheel.face ||
+      t.pcd !== wheel.pcd ||
+      Object.keys(equipment).length !== Object.keys(table.equipment).length ||
+      Object.entries(equipment).some(([key, value]) => table.equipment[key] !== value)
+    )
+      return null;
+  }
+  return matches[0];
 }
 
 // The library and Garage must agree on the best supported geometry. A swap
 // host is not, by itself, evidence that a complete vehicle is available.
 export function availability(fleet, car, variant, option, table = null) {
+  table = reviewSelection(fleet, car, variant, table);
   const detail = detailedBody(fleet, car, variant, option);
   const cradle = variant.asset === 'w97' && hasAssembly(car, variant);
   const grandPrix = grandPrixSedan(fleet, car, variant, option);
@@ -107,13 +138,17 @@ export function availability(fleet, car, variant, option, table = null) {
     !detail &&
     !cradle &&
     option?.id === table.target.profile &&
-    option.body === table.target.body
+    option.body === table.target.body &&
+    (!table.equipment ||
+      (option.wheel?.code === table.target.tire &&
+        option.wheel.face === table.target.face &&
+        option.wheel.pcd === table.target.pcd))
   ) {
     const target = reviewTarget(fleet, table);
     if (target?.car === car && target.variant === variant)
-      return { detail, grandPrix, cradle, review: table, placeholder: false, label: 'Exterior study' };
+      return { detail, grandPrix, cradle, review: table, placeholder: false, label: table.studyLabel || 'Exterior study' };
   }
-  const placeholder = !!option && !detail && !grandPrix;
+  const placeholder = !!option && !option.spec?.diagramOnly && !detail && !grandPrix;
   const label = grandPrix
     ? variant.exteriorStudy === grandPrixAssemblyId
       ? 'Visual assembly study'

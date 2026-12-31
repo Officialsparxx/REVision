@@ -1,0 +1,4 @@
+# Authoring environment. Blender uses its own Python and bundled NumPy.
+numpy==2.3.5
+scipy==1.18.1
+shapely==2.2.0
