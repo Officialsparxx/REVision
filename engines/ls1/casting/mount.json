@@ -1,0 +1,239 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Engine mount pair",
+    "number": "22179268",
+    "manufacturer": "General Motors",
+    "side": "left and right",
+    "revision": "Replacement part and secondary A5314 visual comparison. Actual date code and material revision unknown."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local millimetres at the intersection of the crank axis and the transverse plane of cylinder 1. X to vehicle left, Y aft, Z up. Estimated part positions only. See core.json for the bank convention.",
+  "scope": "Fourth-generation US Camaro, two-door coupe, RWD, VIN G. Block-side isolators only. Preserve the mount-pad normal through a proper rotation on each side.",
+  "evidence": [
+    {
+      "id": "mb",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/engine/engine_transmission_mounting.html",
+      "locator": "2002 Camaro F(LS1) mounting illustration and 22179268 engine mount row. Quantity two. M12 × 1.75 × 140 and M10 × 1.5 × 30 hardware descriptions."
+    },
+    {
+      "id": "mount",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-mount-22179268.html",
+      "locator": "GM 22179268, opposing quarter views. Symmetric hole groups, stepped pressing edges and twin crowns."
+    },
+    {
+      "id": "mount2",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/135231228045",
+      "locator": "A5314 replacement boxed isolator, end and back views. Use only to estimate profiles. Scale inferred from four holes and a through bolt."
+    },
+    {
+      "id": "installed",
+      "type": "report",
+      "url": "https://www.motortrend.com/how-to/1604-how-to-swap-an-ls-into-lt1-fourth-gen",
+      "locator": "MotorTrend, LS into LT1 fourth-generation F-body. Mount orientation relative to K-member."
+    },
+    {
+      "id": "spacing",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/conversions-swaps/1131961-holes-block-5-3-iron-ls1-same.html",
+      "locator": "LS1Tech block hole comparison, 112 × 78 mm as reported in the thread. No GM drawing or gauge calibration."
+    },
+    {
+      "id": "early",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/800005067295",
+      "locator": "Earlier LS1 casting 12550592, views from the oil pan side and passenger side. Four views locate the webs and attachment planes. Revision transfer unverified."
+    },
+    {
+      "id": "isogm",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-engine-mount-22179268",
+      "locator": "GM Genuine Parts 22179268. Black housing and rubber bushing, product and alternate images. Listed 7.75 in length and 7.25 in height have no specified axes or reference faces. Retained for comparison only."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "quantity",
+      "feature": "Block side mount assemblies",
+      "value": 2,
+      "unit": "count",
+      "status": "documented",
+      "sources": [
+        "mb"
+      ],
+      "critical": true,
+      "note": "One per side. A single four-piece design is used twice."
+    },
+    {
+      "id": "patternY",
+      "feature": "Longitudinal bolt spacing",
+      "value": 112,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "spacing",
+        "early"
+      ],
+      "critical": true,
+      "note": "Reported GM-family dimension adopted as the registration constraint. Confirm on the casting."
+    },
+    {
+      "id": "patternZ",
+      "feature": "Across-pad bolt spacing",
+      "value": 78,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "spacing",
+        "early"
+      ],
+      "critical": true,
+      "note": "Measured direction in the pad plane. It is inclined relative to global Z."
+    },
+    {
+      "id": "blockThread",
+      "feature": "Nominal block fastener diameter",
+      "value": 10,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "mb"
+      ],
+      "critical": true,
+      "note": "M10 × 1.5 × 30. Nominal cylindrical holes show clearance and tap envelopes only."
+    },
+    {
+      "id": "bolt",
+      "feature": "Nominal through-fastener diameter",
+      "value": 12,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "mb"
+      ],
+      "critical": true,
+      "note": "M12 × 1.75 × 140. No head, seat, thread or installed bolt is inferred."
+    },
+    {
+      "id": "angle",
+      "feature": "Outward pad normal below horizontal",
+      "value": 45,
+      "unit": "deg",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "installed"
+      ],
+      "critical": true,
+      "note": "Right bank four-view registration. The left bank is assumed to use a symmetric plane."
+    },
+    {
+      "id": "normal",
+      "feature": "Pad offset across the bank",
+      "value": 91,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early"
+      ],
+      "critical": true,
+      "note": "Along outward normal from origin in XZ. Reconstructed from photos, rounded."
+    },
+    {
+      "id": "height",
+      "feature": "Pad center projected on cylinder axis",
+      "value": 147,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early"
+      ],
+      "critical": true,
+      "note": "Along bank direction in XZ. Lower-confidence transfer to this revision."
+    },
+    {
+      "id": "eye",
+      "feature": "Unloaded sleeve bore",
+      "value": 13.1,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "mount2",
+        "mb"
+      ],
+      "critical": true,
+      "note": "A visual clearance around the M12 designation. No verified bushing ID."
+    },
+    {
+      "id": "span",
+      "feature": "Through-sleeve length",
+      "value": 120,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "mount",
+        "mount2"
+      ],
+      "critical": true,
+      "note": "Outside-to-outside in Y. Static study only."
+    },
+    {
+      "id": "shell",
+      "feature": "Pressing thickness",
+      "value": 2.4,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "mount",
+        "mount2"
+      ],
+      "critical": false,
+      "note": "Section estimate. The formed shell does not guarantee uniform sheet thickness."
+    },
+    {
+      "id": "heightLoaded",
+      "feature": "Loaded position or travel",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Need in-car readings and rubber condition."
+    },
+    {
+      "id": "stands",
+      "feature": "Location of cradle-side brackets",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Measure each side independently with the stock K-member."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Physical stock comparison",
+      "outcome": "unresolved",
+      "note": "Verify the stated revision, mounting planes, hole axes and installed position on an identified original assembly. No measured chassis transform."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "No cradle brackets, host placement, fastener geometry, rubber preload or load model. The external shape of the aftermarket part is supporting imagery only."
+}
