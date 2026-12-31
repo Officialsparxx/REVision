@@ -12,6 +12,7 @@ import {dimensionOptions} from '../vehicles.mjs';
 export const parts={
  body:['Body sides',[0,0,0]], hood:['Hood',[0,-205,615]], deck:['Deck lid',[0,360,530]],
  plate:['Rear plate template',[0,996,470]],
+ frontHolder:['Front plate holder · estimate',[0,-840,0]],
  nose:['Front bumper',[0,-840,0]], tail:['Rear bumper',[0,840,0]],
  frontLights:['Grille and lamps',[0,-570,215]], rearLights:['Rear lamps',[0,635,184]],
  trim:['Side trim and seams',[0,0,131]], liner:['Liners and floor',[0,0,-462]],

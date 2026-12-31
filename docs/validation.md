@@ -26,6 +26,10 @@ The reviewer may accept a useful note and decline a higher claim in the same sub
 
 Run `node tests/accuracy.mjs` to check [model ratings](accuracy.md), including a single displaced wheel, a missing tire, conflicting references and an unknown model. Supply the full stock ZIP's extracted geometry folder as the optional argument to check the actual assembly. In Garage, verify that the rating follows isolation, shared years and the emergency selection, clears on load failure and appears in the saved view and GLB.
 
+For the [model library](library.md), run `node tests/model-library.mjs` and `python tools/model_catalog.py --check`. Verify that one package serves both stock trims and that shell references, component studies and personal records receive no extra package. With Playwright and Chromium available, run `python tests/library_browser.py REVision-Stock.html` on a stock browser build. This check loads the controls offline with model binaries omitted and WebGL disabled.
+
+For the lightweight browser build, run `python tests/library_browser.py REVision-Core.html --core`. Check for a catalog with no embedded vehicle packages, no requests during browsing, a direct ZIP link and access to dimensions without installation. The packaged Windows check also inspects the embedded assets before first launch.
+
 For [model downloads](model-downloads.md), run `python tests/download_packages.py` and `node tests/model-downloads.mjs`. Pass the matching native HTML and stock ZIP as two additional arguments to the Node check for byte comparison. In a browser, check the selected trim, shared reference label, offline saving, file size, clear handling of unavailable models and a switch to an unrelated car. Confirm the STEP and GLB actions keep their original scope.
 
 For [Windows installations](desktop.md), run `python tests/desktop.py Riviera-1997-Full.zip` against the reviewed package. Verify one live download, a second startup with no download, both trims, a damaged file, a failed replacement and a successful offline repair. Exercise the packaged window in a temporary profile with `tests/desktop_window.py`. Check a separate graphics-capable system before making rendering claims.
@@ -72,6 +76,8 @@ For changes to the interface, `python tests/appearance.py build/REVision-Core.ht
 
 ### Check the detailed models and private designs
 
+For the optional [local Grand Prix study](model-downloads.md#optional-grand-prix-study), run `node tests/grand-prix.mjs` and `python tests/grand_prix_inputs.py`. Pass the extracted geometry directory to the Python command to include actual table validation. Without it the private-data test is skipped. Check that a normal Core build contains no exterior input or local assignment. With the pack, exercise both blade lengths, wheel finishes, isolated part extents, photo comparison, GLB and the native ZIP. Confirm the coupe, other trims and other years cannot select the study. A failed load must keep the error visible. Authoring and photo files stay outside the Community source.
+
 Use the [Community build guide](community-build.md) for the two separate model inputs. With the Core files already built, run the following in the extracted source folder.
 
 ~~~text
@@ -105,6 +111,12 @@ Verify the unmodified L36 and L67 first. Review the selected donor and each cont
 For an optional rail review, reject an unmatched revision, part set, pose or invalid site. Check the original L67 and L36 before comparing raised inlets. Review the direct and raised rails at the same angle. Crossing indicators must track the assembled meshes, disappear on separation and stay out of picking, measurement and exported geometry. An older comparison without review data should omit the control.
 
 ## Verify placements
+
+Run `node tests/cabin-slots.mjs`, `node tests/finishes.mjs` and `node tests/riviera-modules.mjs` for the synthetic cabin, color and door checks. With the native Riviera package, pass its extracted geometry directory to `node tests/riviera-modules.mjs`. An optional second directory supplies the separate Cut pair. The test streams only the relevant rows into the viewer decoder, checks every partitioned triangle, 101 left/right poses, assembled GLB identity, isolation, column retention and disposal. These checks cannot measure actual hinge travel.
+
+Run `node tests/riviera-trim.mjs` for the texture, storage and availability checks. Pass the extracted geometry directory to test the original console, selector, inserts, dashboard trim, both bezels, media suppression, door motion, unmodified attributes and assembled export. Check the Silver Arrow details against the donor mesh, then switch back to the regular trim and verify stock materials. The sample distances describe the model only.
+
+Run `python tests/garage_controls.py REVision-Stock.html` on a freshly built stock viewer to check both door sliders, paint and leather feedback, rejected and accepted STL and texture files, placement, stock restoration, year changes, Silver Arrow, front plates, the 1995 console CD and three viewport widths offline. It strips binary resources and disables WebGL. On a graphics-capable system also check both sides from above, mirror and glass motion, steering switches, the seat and door grain, quarter emblems, plaque, embroidery and saved views. See [the cabin notes](riviera-cabin.md#opening-the-doors).
 
 Use the [layout guide](parts-layout.md) with a known local test mesh. Confirm dimensions, rotation order, retained origin and scale. Reopen the saved layout after a reload. A different file must fail the fingerprint check. Compare exported assembly coordinates with display separation set to 0 and 100 percent. The files should be identical. Test a source change and confirm a stale CAD revision is rejected.
 

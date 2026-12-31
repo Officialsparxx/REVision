@@ -3,6 +3,11 @@
 import {cabinVisible} from './riviera-cabin.mjs';
 import {engineLayers} from '../engines/assembly.mjs';
 import {transmissionLabel} from '../engines/driveline.mjs';
+export const cutReference = {
+ title: 'sqrivi · Riviera Performance bumper project',
+ url: 'https://rivperformance.editboard.com/t5729-write-up-front-rear-bumper-modification',
+ locator: 'Independent visual reconstruction. Supports, clearances and impact performance are unverified.',
+};
 const stockGroups={
  fenders:'Front fenders',doors:'Doors and handles',quarters:'Rear quarters',mirrors:'Mirrors',
  glass:'Fixed glazing',glassSide:'Side glazing',wiper:'Wiper assembly',fuelDoor:'Fuel door',
@@ -49,7 +54,7 @@ export function isolateBody(cfg,shared,id){
  closeBody(cfg);
 }
 export function closeBody(cfg){
- cfg.spread=cfg.hood=cfg.trunk=0;
+ cfg.spread=cfg.hood=cfg.trunk=cfg.doorL=cfg.doorR=0;
 }
 export function reconcileBody(cfg,shared){
  if(cfg.isolated){
@@ -92,14 +97,14 @@ export function showBody({zone,piece,motion},cfg,shared=false){
  if(piece==='plate'&&!cfg.frontPlate)return false;
  if((cfg.power||shared)&&(piece==='engine'||piece==='cover'))return false;
  if(piece==='inside'&&!cabinVisible(motion,cfg))return false;
- if(zone==='add.lip'&&!cfg.spoiler)return false;
+ if(zone==='add.lip'&&(!cfg.spoiler||cfg.cutStudy))return false;
  return !cfg.hidden.has(detailLayer(zone,piece,motion,cfg));
 }
 export function availableLayers(cfg,shared){
  const omitted=new Set(shared?['cover','engine']:[]);
  if(cfg.style!=='stock'){omitted.add('frontbar');omitted.add('rearbar');}
  if(cfg.style!=='wide')omitted.add('arches');
- if(cfg.style==='stock'||!cfg.spoiler)omitted.add('lip');
+ if(cfg.style==='stock'||!cfg.spoiler||cfg.cutStudy)omitted.add('lip');
  const layers=Object.fromEntries(Object.entries(bodyLayers).filter(([key])=>!omitted.has(key)));
  if(cfg.style==='stock'&&cfg.frontPlate)layers.plate='Front display plate and carrier';
  if(cfg.power){

@@ -11,6 +11,8 @@ import {
 import { cabinReading, validateReceiver, hasMediaControls, sampleReading } from './delco.mjs';
 import { validateClimate } from './comfort.mjs';
 import { validateStorage, storageLabels } from './console-storage.mjs';
+import { leathersFor } from './riviera-colors.mjs';
+export { bucketLeathers } from './riviera-colors.mjs';
 export { cabinReading };
 export const cabinRevision = 'riviera-1997-1';
 export const cabinParts = {
@@ -53,6 +55,7 @@ export const tapeParts = {
 };
 export const storageInsert = 'Four CD storage doors';
 export const hasTape = (cfg) => cfg.cabin95 === 'tape';
+export const stockConsole = (cfg) => (cfg.cabinSlots?.console?.mode ?? 'stock') === 'stock';
 
 export function supportsCD95(stock, car, variant) {
   return (
@@ -162,6 +165,7 @@ export const cabinViews = {
   park: view('Gear indicator and gate',[49,-231,1030],[-1,-382,547],302,369,['console']),
   storage: view('Glove box and script', [-365, -188, 817], [-437, -682, 759], 610, 398, ['dash']),
   seats: view('Front buckets', [790, -1850, 1180], [0, 76, 682], 1760, 1200, ['bucketL', 'bucketR']),
+  headrest: view('Driver headrest', [368, -155, 1090], [368, 282, 1045], 342, 212, ['bucketL']),
   entry: view('Through the driver door', [1631,-397,988],[315,6,686],1800,1350,
     Object.keys(cabinParts).filter((key)=>key!=='doorL')),
   cushion: view('Seat cushion and stitching',[987,-710,829],[359,-96,426],790,555,['bucketL','bucketR','floor','belts','console']),
@@ -220,8 +224,17 @@ const tapeViews = {
     ['radio','bezel','climate','media']),
 };
 
+// Selection is also queried per group during a redraw. Build the three
+// sets of cameras once, including the cases without console equipment.
+const consoleOnly = new Set([...Object.keys(consoleViews),'media','split','park']);
+const withoutConsole = new Map([cabinViews,alternateViews,tapeViews].map(views => [views,{
+  ...Object.fromEntries(Object.entries(views).filter(([id]) => !consoleOnly.has(id))),
+  shifter: {...views.shifter, label: 'Floor shifter area'},
+}]));
+
 export function interiorViews(cfg,stock) {
   const views=hasTape(cfg) ? tapeViews : cfg.cabin95 ? alternateViews : cabinViews;
+  if (!stockConsole(cfg)) return withoutConsole.get(views);
   // Earlier packs have a fixed insert. The remote player replaces the four
   // storage doors, with its own face and camera.
   if (stock && !stock.cabinStorage)
@@ -239,12 +252,13 @@ export function chooseStack(cfg, choice) {
 
 export function cabinSelection(cfg) {
   if (cfg.isolated !== 'inside' || !cfg.cabinView) return null;
-  if (!Object.hasOwn(interiorViews(cfg), cfg.cabinView)) throw Error('Unknown interior view.');
-  return interiorViews(cfg)[cfg.cabinView];
+  const views = interiorViews(cfg);
+  if (!Object.hasOwn(views, cfg.cabinView)) throw Error('Unknown interior view.');
+  return views[cfg.cabinView];
 }
 
 export function consolePosition(cfg) {
-  if (!cfg.consolePose || cfg.hidden?.has('inside'))return null;
+  if (!stockConsole(cfg) || !cfg.consolePose || cfg.hidden?.has('inside'))return null;
   const selection=cabinSelection(cfg);
   if (selection?.parts && !selection.parts.includes('console'))return null;
   return {id:cfg.consolePose,label:storageLabels[cfg.consolePose],travel:'Illustrative pose only'};
@@ -257,7 +271,7 @@ export function cabinCaption(cfg,shared){
 
 function referenceCaption(cfg, shared) {
   const view = cabinSelection(cfg);
-  const option = hasTape(cfg) ? '1995 cassette and console CD' : '1995 CD stack';
+  const option = hasTape(cfg) ? (stockConsole(cfg) ? '1995 cassette and console CD' : '1995 cassette') : '1995 CD stack';
   if (!view)
     return [shared ? '1997 reference exterior' : '', cfg.cabin95 ? option : '']
       .filter(Boolean)
@@ -273,6 +287,7 @@ function referenceCaption(cfg, shared) {
 
 export function cabinVisible(motion, cfg) {
   let key = cabinPart(motion);
+  if (key === 'media' && !stockConsole(cfg)) return false;
   if(key && Object.hasOwn(deckParts,key)){
     if(motion!=='cabin.'+key||cfg.cabin95||Boolean(cfg.radio?.tape)!==(key==='cartridge'))return false;
     key='radio';
@@ -291,20 +306,21 @@ export function recallReading(mesh, cfg) {
   return cabinReading(cfg) === 'clock' ? (cfg.radio?.band === 'AM' ? 'am' : 'fm') : 'clock';
 }
 
-// Appearance samples from two photographed cars. These are not trim codes.
-const burgundy = {
-  trim_seat: 0x8b4649,
-  trim_hide: 0x803e42,
-  trim_leather: 0x723339,
-  trim_insert: 0x602c32,
-  trim_welt: 0x5a262e,
-  trim_carpet: 0x53212f,
-  trim_thread: 0xb86863,
-  trim_padtop: 0x48212a,
-  trim_belt: 0x803d47,
-  trim_seam: 0x361b1f,
-  trim_lining: 0x733a42,
-  trim_pillar: 0x6a2e33,
+// Retain the photographed burgundy sample separately. The second value shades
+// each trim surface relative to a selected leather in linear color space.
+const trimSurfaces = {
+  trim_seat: [0x8b4649, 1],
+  trim_hide: [0x803e42, 0.87],
+  trim_leather: [0x723339, 0.68],
+  trim_insert: [0x602c32, 0.52],
+  trim_welt: [0x5a262e, 0.46],
+  trim_carpet: [0x53212f, 0.32],
+  trim_thread: [0xb86863, 1.42],
+  trim_padtop: [0x48212a, 0.24],
+  trim_belt: [0x803d47, 0.78],
+  trim_seam: [0x361b1f, 0.17],
+  trim_lining: [0x733a42, 0.92],
+  trim_pillar: [0x6a2e33, 0.72],
 };
 const displays = ['ip_phosphor', 'ip_amberText', 'ip_warmText', 'ip_clockOnly', 'ip_frequencyOnly'];
 
@@ -321,10 +337,12 @@ export function cabinOptions(selection, cfg = {}) {
 // Restrict changes to this cabin, including when the model or another kit
 // shares finishes such as rubber, glass and paint with the stock exterior.
 export function applyCabinFinish(materials, palette, cfg) {
-  for (const [name, color] of Object.entries(burgundy)) {
+  const leather = leathersFor(cfg).find(([code]) => code === cfg.cabinTrim);
+  for (const [name, [burgundy, shade]] of Object.entries(trimSurfaces)) {
     const m = materials.get(name);
     if (!m) continue;
-    if (cfg.cabinTrim === 'burgundy') m.color.setHex(color);
+    if (leather) m.color.set(leather[2]).multiplyScalar(shade);
+    else if (cfg.cabinTrim === 'burgundy') m.color.setHex(burgundy);
     else m.color.setRGB(...palette[name][0]);
   }
   for (const key of displays) {
@@ -388,6 +406,10 @@ export function cabinSurface(geo, m, textures) {
     m.color.multiplyScalar(1.26);
   }
   if (!wood) m.normalMap = textures.leather;
+  applyGrainUV(geo, wood);
+}
+
+export function applyGrainUV(geo, wood) {
   const pos = geo.attributes.position;
   const uv = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {

@@ -1,8 +1,10 @@
 """Check a trusted, locally built Windows preview ZIP in a fresh WebView2 profile."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_app import model_pin
 from build_desktop import APP_NAME, MANAGED, compiler, pin_bytes
+
+
+def check_shell(payload, pin):
+    if payload.count(pin_bytes(pin)) != 1:
+        raise ValueError("The Windows build does not contain the reviewed model pin")
+    marker = b'<script type="application/json" id="content">'
+    if payload.count(marker) != 1:
+        raise ValueError("Expected one embedded viewer manifest")
+    info = json.loads(payload.split(marker, 1)[1].split(b"</script>", 1)[0])
+    allowed = {"hardware", *("step-" + part["id"] for part in info["hardware"]["parts"])}
+    assets = re.findall(rb'id="data-([a-zA-Z0-9_.-]+)"', payload)
+    if (info["geometry"] or info["hasArchive"] or len(assets) != len(allowed)
+            or {key.decode("ascii") for key in assets} != allowed
+            or payload.count(b'type="application/octet-stream"') != len(allowed)):
+        raise ValueError("The app-only download must exclude vehicle payloads")
+    print("Windows shell contains the catalog and hardware with zero embedded vehicle packages.")
 
 
 def check(package, source):
@@ -29,8 +47,8 @@ def check(package, source):
             hashes = []
             for name, key in zip(names, expected):
                 payload = archive.read(key)
-                if name == "REVision.exe" and payload.count(pin_bytes(pin)) != 1:
-                    raise ValueError("The Windows build does not contain the reviewed model pin")
+                if name == "REVision.exe":
+                    check_shell(payload, pin)
                 (folder / name).write_bytes(payload)
                 hashes.append(hashlib.sha256(payload).hexdigest() + "  " + key + "\n")
             if archive.read("SHA256SUMS.txt") != "".join(hashes).encode("ascii"):

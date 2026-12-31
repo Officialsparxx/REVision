@@ -1,6 +1,6 @@
 import {along,clamp,ellipse,mix,offset,rect,rounded,samplePath,sides,step} from './surfaces.mjs';
 
-import {placePlate} from './plate.mjs';
+import {placePlate,frontHolder} from './plate.mjs';
 
 // Project trim onto the same curved fascia as the painted skin. Contours are
 // described in face half-widths and master heights. Stand-offs are illustrative.
@@ -861,6 +861,7 @@ function avenueModern(kit,f,{ports,finalYear,ultra}){
 }
 
 function rivieraCoupe(kit,f){
+ kit.afterEnvelope?.(placement=>frontHolder(kit,f,371,placement));
  const nose=onFace(kit,f,0,'nose'),head=onFace(kit,f,0,'frontLights');
  const rear=onFace(kit,f,1,'rearLights'),tail=onFace(kit,f,1,'tail');
  const mouth=mirror(1,[[-.538,581],[-.478,617],[-.323,632],[0,634],[.323,632],[.478,617],[.538,581],[.522,545],[.397,506],[.179,492],[0,490],[-.179,492],[-.397,506],[-.522,545]],.377);
@@ -1142,6 +1143,7 @@ function ovalR(loop,centerX,centerZ,rx,rz){
  loop([[-.918,0],[.918,0]].map(at),false);
 }
 function rivieraE(kit,f,{short,update,tType}){
+ kit.afterEnvelope?.(placement=>frontHolder(kit,f,short?358:373,placement));
  const head=onFace(kit,f,0,'frontLights'),nose=onFace(kit,f,0,'nose');
  const rear=onFace(kit,f,1,'rearLights'),tail=onFace(kit,f,1,'tail');
  const grilleWidth=short?.411:.384;

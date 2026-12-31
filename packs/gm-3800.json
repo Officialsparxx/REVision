@@ -320,6 +320,14 @@
       "1999 Riviera Supercharged · second car in two oblique views",
       "https://bringatrailer.com/listing/1999-buick-riviera-8/"
     ],
+    "rv99arrow": [
+      "Buick · 1999 Riviera history, pp. 10–11 · Silver Arrow finish, emblems, plaque and headrests",
+      "https://xr793.com/wp-content/uploads/2017/02/1999-Buick-Riviera-History.pdf#page=11"
+    ],
+    "rv99trim": [
+      "Riviera Owners Association · US 1999 colors, trim and wheel finishes",
+      "https://rivowners.org/features/Ev_Stats/colortrim/99.html"
+    ],
     "r92Lside": [
       "1992 Regal Limited coupe · pillar, glass and side reference",
       "https://smclassiccars.com/buick/131333-1992-buick-regal-limited-coupe-2-door-38l-no-reserve.html"
@@ -24436,9 +24444,55 @@
         "dimBR5599",
         "gmb19202731",
         "gmb18021768",
-        "rideR99"
+        "rideR99",
+        "rv99arrow",
+        "rv99trim"
       ],
       "variants": [
+        {
+          "trim": "Silver Arrow",
+          "engine": "L67",
+          "power": "3.8 L supercharged V6",
+          "transmission": "4T65-E HD",
+          "body": "Coupe",
+          "note": "1999 Silver Arrow edition · 200 cars. Sterling Silver Metallic, gray leather and chrome wheels. Shared 1997 surfaces with estimated appearance details. The roof, wheels and unseen equipment retain the reference geometry.",
+          "exterior": {
+            "bodies": {
+              "Coupe": "rv95"
+            },
+            "wheel": {
+              "code": "225/60R16",
+              "spokes": 12,
+              "pcd": 115,
+              "refs": [
+                "rvRims",
+                "rimBuick",
+                "rv99check",
+                "rv99trim",
+                "euroBr15",
+                "dimBR55034",
+                "dimBR5599"
+              ],
+              "fullCap": true,
+              "cover": false,
+              "chrome": true,
+              "note": "16-inch chrome finish seen on Silver Arrow examples. Spoke geometry is representative.",
+              "brakeNote": "Check the correct casting and brake option for the vehicle.",
+              "brakes": {
+                "front": {
+                  "part": "BR55034"
+                },
+                "rear": {
+                  "part": "BR5599"
+                }
+              }
+            }
+          },
+          "units": [
+            "9CMB-L67"
+          ],
+          "ident": "9CMB"
+        },
         {
           "trim": "Supercharged",
           "engine": "L67",

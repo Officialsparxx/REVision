@@ -110,6 +110,7 @@ This edition starts with dimensions and includes optional emergency placeholders
         "docs/modeling.md",
         "docs/accuracy.md",
         "docs/desktop.md",
+        "docs/library.md",
         "docs/model-downloads.md",
         "docs/grand-prix-viewer.md",
         "docs/native-geometry.md",

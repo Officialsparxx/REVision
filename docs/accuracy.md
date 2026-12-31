@@ -31,7 +31,7 @@ When these checks agree, **Scale checked** means high confidence in those three 
 - Car and Body study use the same assessment. Isolation and layer changes narrow its scope. Opening a panel or separating parts never improves the assessment. Photo alignment uses the assembled model.
 - Emergency placeholders and the provisional Grand Prix front cradle carry low confidence. A schematic outline in the picker or a comparison is separate from the model opened in Garage.
 - For standard hardware, a high rating covers the checked nominal CAD envelope. The STEP reimport limit of 0.0001 mm is a numerical check against a recipe. Verify real threads, seats, tolerances and mating surfaces independently. The partial wheel hardware references and example stacks have lower confidence.
-- The engine studies include estimated surfaces and routes. Local edits and layouts have no assigned confidence. A display gap cannot establish physical fit.
+- The engine studies include estimated surfaces and routes. Local edits and layouts have no assigned confidence. A cabin view with your own STL parts is unrated, and the rating of the whole car says that these parts are not covered. A display gap cannot establish physical fit.
 - Saved views include both labels. Assembled GLB studies carry an `assessment` in `asset.extras`. Emergency GLBs use the existing root node extras. Original model packages and component STEP files stay unchanged.
 
 ## Adding and checking a view

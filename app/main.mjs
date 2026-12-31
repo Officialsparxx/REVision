@@ -4,6 +4,7 @@ import {
   ico,
   button,
   info,
+  links,
   supportMenu,
   dialog,
   closeDialog,
@@ -101,6 +102,7 @@ $('about').onclick = () => {
     (info.geometry.review.cabinViews ? ' · Local body and cabin study' : ' · Local exterior study');
   else if (info.desktopModel) edition = 'Windows preview';
   else if (info.geometry.mod) edition = 'Full private study';
+  else if (info.geometry.cut) edition = 'Stock and Cut study';
   else if (info.geometry.series) edition = 'Stock preview';
   if (info.geometry.gp97) edition = info.geometry.stock ? 'Private with Grand Prix study' : 'Local Grand Prix study';
   dialog(
@@ -123,6 +125,8 @@ $('about').onclick = () => {
         info.hardware.parts.length +
         ' downloadable STEP solids'
     ),
+    title('Questions and discussion', 3),
+    links([['REVision and WRAITH Facebook group', 'https://www.facebook.com/groups/1829332021622691']]),
     title('Reading the model', 3),
     txt(
       info.desktopModel

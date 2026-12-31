@@ -91,6 +91,17 @@ cfg.hidden = new Set(Object.keys(availableLayers(cfg, false)));
 assert.equal(rate(), unrated);
 cfg.style = 'wide';
 assert.equal(rate().confidence, 'Low');
+{
+  // A person's own cabin part never inherits the rating of the car around it.
+  const own = { ...cfg, style: 'stock', hidden: new Set() };
+  const rateOwn = () => bodyAccuracy(own, false, availableLayers(own, false), scale, true);
+  assert.equal(rateOwn().accuracy, 'Scale checked');
+  assert.match(rateOwn().limits, /Local cabin parts have no rating/);
+  assert.doesNotMatch(bodyAccuracy(own, false, availableLayers(own, false), scale).limits, /Local cabin/);
+  isolateBody(own, false, 'inside');
+  assert.equal(rateOwn().confidence, 'Unrated');
+  assert.equal(bodyAccuracy(own, false, availableLayers(own, false), scale).confidence, 'Low');
+}
 
 for (const id of ['exterior', 'combinations', 'grand-prix', 'bench']) {
   const result = viewAccuracy(id);

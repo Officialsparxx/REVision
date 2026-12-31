@@ -5,21 +5,29 @@ import json
 from pathlib import Path
 import re
 
-from build_app import ROOT, SERIES_PAIR, check_community_model, deliver, edition_fleet, generate, model_pin
+from build_app import ROOT, SERIES_PAIR, check_community_model, deliver, edition_fleet, generate, model_pin, reviewed_cut
 from package import archive
 from release import embedded
 
 
-def inspect(raw, pin):
+def inspect(raw, pin, *, cut_review=None):
     token = b'<script type="application/json" id="content">'
     if raw.count(token) != 1 or raw.count(b"connect-src 'none'") != 1:
         raise ValueError("Missing offline content policy or manifest")
     info = json.loads(raw.split(token, 1)[1].split(b"</script>", 1)[0])
-    if (set(info["geometry"]) != {"stock", "series", "chassis"} or info["hasArchive"]
+    expected = {"stock", "series", "chassis"}
+    if cut_review is not None:
+        table, blob = reviewed_cut(*cut_review)
+        if info["geometry"].get("cut") != table or embedded(raw, "cut") != blob:
+            raise ValueError("Cut contents changed in the offline viewer")
+        expected.add("cut")
+    if (set(info["geometry"]) != expected or info["hasArchive"]
             or "desktopModel" in info or info["fleet"] != edition_fleet(False, True)):
         raise ValueError("Unexpected stock viewer inputs")
     order = ("zip-stock", "stock", "zip-series", "series", "zip-end")
     allowed = {"hardware", "chassis", *order, *("step-" + row["id"] for row in info["hardware"]["parts"])}
+    if cut_review is not None:
+        allowed.add("cut")
     resources = re.findall(rb'id="data-([a-zA-Z0-9_.-]+)"', raw)
     if (len(resources) != len(allowed) or {name.decode("ascii") for name in resources} != allowed
             or raw.count(b'type="application/octet-stream"') != len(allowed)):
@@ -57,6 +65,7 @@ def build(assets, output, modules, stock, cradle):
         "1997 Pontiac Grand Prix GTP. The cradle is a separate study. It does not include a car body.\n"
         "The original-resolution Riviera can require substantial graphics memory.\n"
         "Select Accuracy below the model name to review its confidence, checks and limits.\n"
+        "Garage > Model library > Downloads lists the included models.\n"
         "Choose Download full sized version on the Riviera to save the exact ZIP for REVision on Windows.\n"
         "For a mesh of the visible layers, choose Body study and Use in Blender.\n"
         "Save your work separately. Geometry is for study and does not establish physical fit.\n"

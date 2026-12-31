@@ -56,3 +56,23 @@ Use a CAD sketch, solid model or constrained source when fit matters. STL suppli
 An STL must be at most 16 MB with 1–200,000 complete, finite, nondegenerate triangles. The limit is 20 layers, 32 copies per layer, 160 instances and 1.2 million triangles per layout, including hidden layers. The app rejects unexpected fields and changed CAD references. It does not prove that a supplied file depicts the claimed part.
 
 Review every name, note, coordinate and file fingerprint before sharing. No app action submits a contribution.
+
+## Preview a steering wheel or seats in the Riviera
+
+Open **Garage → Car** or **Body study → Cabin parts** on a detailed Riviera with the named interior. This separate preview uses the 1997 US reference cabin. It does not attach a Parts layout to the car.
+
+1. Choose the steering wheel, either front seat, rear bench or center stack surround. The matched native cabin also separates the center console, floor shifter, two door inserts and dashboard trim. **View this part** opens the corresponding interior camera. **Empty** hides the selected assembly.
+2. Choose the STL export units and select **Choose STL file**. Check the three extents in millimetres and the triangle count. Change the units and choose the file again if the scale is wrong. The file limits above apply to each position.
+3. Choose an initial alignment and select **Use local STL**. **Match bounds centers** moves the center of the STL bounding box to the stock reference center. The split wheel uses the rim as its reference. This is an estimated starting point. **Keep STL origin in car coordinates** uses the ground midway between the axles as the origin. Neither choice rescales the part.
+4. Adjust the part color, offsets and angles. Positive X points left, Y rearward and Z up. Rotations apply about fixed X, then Y, then Z around the chosen center or origin. Offsets in millimetres apply last. **Reset offsets** clears the angles and translations.
+5. Switch between **Stock**, **Empty** and **Local STL** to compare. **Show all stock cabin parts** retains the imports for this selection. **Remove STL and restore stock** discards the selected import.
+
+Check the steering wheel label. On the supported split assembly the column, stalk and ignition remain in place when the wheel and its switches are removed. On a grouped assembly the entire wheel and column change together. The preview cannot establish compatibility of a hub, airbag, controls, seat tracks, belts or anchors. See the [cabin evidence](riviera-cabin.md) for the stock model's limits.
+
+If a console model already contains a lever, set **Floor shifter** to **Empty**. Otherwise the original lever remains. The console carries its own gear gate, storage and CD equipment. An imported door insert moves with the rest of its door. **Dashboard trim** replaces the wide fascia and script. **Center stack surround** changes just the bezel around the radio and climate controls.
+
+## Change upholstery and inlays
+
+Open **Upholstery and inlays** for the matched stock surfaces. Choose **Seat upholstery**, **Door inserts**, **Console and dash inlays** or **Dashboard fascia**. Try a material, adjust the color, or use **Choose texture** for a repeating PNG or JPEG up to 4 MB and 2048 pixels on each side. The viewer flattens transparency onto white and re-encodes the pixels without the source filename. A thumbnail shows the original tile before tinting. The material applies to the remaining original parts in the selected area. The fascia option colors the wide band around the instruments independently of the console and center bezel. STL imports have a separate solid color. **Reset all materials** drops the custom finishes and texture files. **Reset finishes** in the paint panel restores the vehicle's base color selections.
+
+The preview stays in memory for the current selection. Changing vehicles, years or trims or reloading the app clears it. **Save layout** and stock package downloads exclude these edits. A saved view shows the current preview. **Export visible parts · GLB** includes visible local meshes with their assembled placement, color and any visible custom surface textures. Check the contents before sharing a capture or GLB.

@@ -216,7 +216,7 @@ const surfaces = new Set([
   'rearLamp',
   'fuelDoor',
 ]);
-export function bodyAccuracy(cfg, shared, layers, scale) {
+export function bodyAccuracy(cfg, shared, layers, scale, localParts = false) {
   if (cfg.style !== 'stock')
     return assessment(
       'Concept',
@@ -227,6 +227,18 @@ export function bodyAccuracy(cfg, shared, layers, scale) {
     );
   const visible = Object.keys(layers).filter((id) => !cfg.hidden.has(id));
   if (!visible.length) return unrated;
+  if (localParts && visible.length === 1 && visible[0] === 'inside')
+    return assessment(
+      'Local',
+      'Unrated',
+      'Cabin with local parts',
+      'This view includes parts from your own files. The stock parts around them follow photographs.',
+      'Size, placement, attachment, clearance and function of the local parts are unverified.'
+    );
+  if (localParts) {
+    const result = bodyAccuracy(cfg, shared, layers, scale);
+    return { ...result, limits: result.limits + ' Local cabin parts have no rating.' };
+  }
   if (visible.length === 1 && visible[0] === 'inside')
     return assessment(
       'Visual study',

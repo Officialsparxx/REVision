@@ -1,16 +1,30 @@
 import { binary, button, div, download, el, explain, ico, info, number, small } from './ui.mjs';
-import { grandPrixPack } from './coach/availability.mjs';
 import { allNative } from './native-geometry.mjs';
 import { pairId } from './engines/assembly.mjs';
+import { assignedPackage, desktopPackage } from './model-library.mjs';
 import { modelLibrary } from './installed-model.mjs';
+import { grandPrixPack } from './coach/availability.mjs';
 
 export const downloadLabel = 'Download full sized version';
 export const localModels = modelLibrary(info);
 
+let descriptionId = 0;
+function describe(action, caption) {
+  // The inspector, library and engine workspace can share a package.
+  caption.id = 'modelDownloadDescription-' + ++descriptionId;
+  action.setAttribute('aria-describedby', caption.id);
+}
+
+export function packageSize(bytes) {
+  if (bytes >= 1e9) return number(bytes / 1e9, 2) + ' GB';
+  if (bytes < 1000) return number(bytes, 0) + ' B';
+  return bytes < 1e6 ? number(bytes / 1e3, 2) + ' KB' : number(bytes / 1e6, 2) + ' MB';
+}
+
 function installControl(item, reference) {
   const { state } = localModels;
   const caption = small(
-    (reference ? 'Shared reference only · ' : '') + item.label + ' · ' + number(item.bytes / 1e6, 2) + ' MB'
+    (reference ? 'Shared reference only · ' : '') + item.label + ' · ' + packageSize(item.bytes)
   );
   if (state.ready) {
     return div('modelDownload', el('span', 'installedModel', ico('check'), 'Installed on this PC'), caption);
@@ -31,12 +45,11 @@ function installControl(item, reference) {
     action.disabled = true;
     action.textContent = 'Installing…';
   }
-  caption.id = 'modelDownloadDescription';
-  action.setAttribute('aria-describedby', caption.id);
+  describe(action, caption);
   const hint = small(
     state.error ||
       (item.url
-        ? 'Installs once for offline use.'
+        ? 'Optional 3D download. Install once for offline use.'
         : 'Place ' + item.filename + ' beside REVision.exe to install it offline.')
   );
   hint.setAttribute('role', state.error ? 'alert' : 'status');
@@ -80,7 +93,8 @@ async function checkedZip(item, keys, name) {
   return data;
 }
 
-function control(item, reference = false) {
+export function packageControl(id, reference = false) {
+  const item = id && Object.hasOwn(info.modelDownloads || {}, id) ? info.modelDownloads[id] : null;
   let action;
   if (!item) {
     action = el('button', 'minor', ico('download'), downloadLabel);
@@ -88,8 +102,7 @@ function control(item, reference = false) {
     action.disabled = true;
     return div('modelDownload', action, small('No full-size package is available for this selection.'));
   }
-  if (item === info.modelDownloads?.[info.desktopModel] && info.desktopModel === pairId)
-    return installControl(item, reference);
+  if (desktopPackage(info, id)) return installControl(item, reference);
   if (item.url) {
     // A normal user-initiated navigation works with the offline connect-src
     // policy and lets the browser stream even very large release assets.
@@ -120,16 +133,14 @@ function control(item, reference = false) {
       'download'
     );
   }
-  const size = item.bytes < 1e6 ? number(item.bytes / 1e3, 2) + ' KB' : number(item.bytes / 1e6, 2) + ' MB';
   const caption = small(
     (reference ? 'Shared reference only · ' : '') +
       item.label +
       ' · ZIP · ' +
-      size +
+      packageSize(item.bytes) +
       (item.url ? ' · GitHub' : ' · Included in this viewer')
   );
-  caption.id = 'modelDownloadDescription';
-  action.setAttribute('aria-describedby', caption.id);
+  describe(action, caption);
   const box = div('modelDownload', action, caption);
   if (item.url) {
     const hash = el(
@@ -138,24 +149,27 @@ function control(item, reference = false) {
       el('summary', '', 'File checksum'),
       el('code', '', 'SHA-256 ' + item.sha256)
     );
-    box.append(small('Saves a ZIP. Use REVision for Windows to install the model.'), hash);
+    const hint =
+      id === pairId
+        ? 'Saves a ZIP. Use REVision for Windows to install the model.'
+        : 'Saves a ZIP through your browser. This version cannot install it.';
+    box.append(small(hint), hash);
   }
   return box;
 }
 
 export function vehicleDownload(car, variant, body, detail, showingModel) {
   if (car.record || !info.fleet.cars.includes(car) || !car.variants.includes(variant)) return null;
-  const catalog = info.modelDownloads || {};
-  const id = variant.modelDownloads?.[body];
-  if (id && Object.hasOwn(catalog, id)) return control(catalog[id]);
+  const id = assignedPackage(info, car, variant, body);
+  if (id) return packageControl(id);
   // Only the existing, validated shared-body rule can supply a reference.
-  if (showingModel && detail?.shared && !id) {
+  if (showingModel && detail?.shared && !variant.modelDownloads?.[body]) {
     const shared = detail.variant.modelDownloads?.[detail.body];
-    if (shared && Object.hasOwn(catalog, shared)) return control(catalog[shared], true);
+    if (shared && Object.hasOwn(info.modelDownloads || {}, shared)) return packageControl(shared, true);
   }
-  return showingModel ? control(null) : null;
+  return showingModel ? packageControl(null) : null;
 }
 
 export function engineDownload() {
-  return control(info.modelDownloads?.[info.geometry.series.packId]);
+  return packageControl(info.geometry.series.packId);
 }

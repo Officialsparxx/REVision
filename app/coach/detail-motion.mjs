@@ -1,6 +1,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { xyz } from '../coordinates.mjs';
 import { detailLayer, showBody } from './detail-parts.mjs';
+import { poseDoors } from './riviera-doors.mjs';
 
 const xAxis = new Vector3(1, 0, 0);
 const rotation = (angle) => new Quaternion().setFromAxisAngle(xAxis, angle);
@@ -91,6 +92,8 @@ export function poseBody(groups, stock, cfg, shared) {
     // shape connecting an artificially separated panel to the car.
     g.visible = showBody(g.userData, cfg, shared) &&
       !(cfg.trunk && motion === 'cable') && !(gap && motion === '01Y');
+    // Restore even a hidden family when closing or reassembling.
+    if (!cfg.doorL && !cfg.doorR) poseDoors(g, cfg);
     if (!g.visible) continue;
     if (motion === '01Y') flexLead(g, cfg.hood || 0);
     const pose = poses.get(motion);
@@ -101,9 +104,10 @@ export function poseBody(groups, stock, cfg, shared) {
       g.position.set(0, 0, 0);
       g.quaternion.identity();
     }
+    if (cfg.doorL || cfg.doorR) poseDoors(g, cfg);
     if (!gap) continue;
     const part = detailLayer(zone, piece, motion, cfg);
-    if (part === 'nose' && zone !== 'frontbar') g.position.z += 0.85 * gap;
+    if ((part === 'nose' || part === 'plate') && zone !== 'frontbar') g.position.z += 0.85 * gap;
     if (part === 'tail' && zone !== 'rearbar') g.position.z -= 0.85 * gap;
     if (motion === 'hood') g.position.y += gap * 0.54;
     if (motion === 'deck') g.position.y += gap * (piece === 'spoiler' ? 0.73 : 0.44);

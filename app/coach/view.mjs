@@ -4,6 +4,7 @@ import {buildExterior,parts} from './build.mjs';
 export function choicesFor(opt){
  return Object.fromEntries(Object.entries(parts)
    .filter(([key])=>{
+    if(key==='frontHolder')return ['rivieraE','rivieraCoupe'].includes(opt.spec.style);
     if(key==='softTop'||key==='sideGlass')return !!opt.spec.softTop;
     if(key==='frontBrakes')return !!opt.wheel.brakes?.front;
     if(key==='rearBrakes')return !!opt.wheel.brakes?.rear;

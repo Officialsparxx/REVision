@@ -15,8 +15,15 @@ __pycache__/
 *.stp
 *.stl
 *.glb
+*.gltf
+*.fbx
+*.3ds
+*.usdz
 *.obj
 *.zip
+*.gz
+*.tgz
+*.7z
 *.heic
 *.jpeg
 *.jpg

@@ -137,6 +137,24 @@ for(const c of fleet.cars){
        const built=buildExterior(opt,d);
        try{
          assert.deepEqual([...built.groups.keys()].sort(),Object.keys(choicesFor(opt)).sort(),label+' layer list');
+         const holder=built.groups.get('frontHolder');
+         assert.equal(!!holder,c.model==='Riviera',label+' front holder');
+         if(holder){
+           const panel=holder.children.find(m=>m.material===built.palette.black);
+           const span=new T.Box3().setFromObject(panel);
+           near(span.max.x-span.min.x,plate.width,.001,label+' front blank width');
+           near(span.max.z-span.min.z,plate.height,.001,label+' front blank height');
+           near(span.max.x+span.min.x,0,.001,label+' front blank center');
+           assert(span.max.y<-f.front+100,label+' front projection');
+           assert.deepEqual(parts.frontHolder[1],parts.nose[1]);
+           const front=[holder,...['nose','frontLights','trim','body'].map(key=>built.groups.get(key))];
+           for(const x of [-135,0,135])for(const dz of [-46,0,46]){
+             const z=(span.min.z+span.max.z)/2+dz;
+             const ray=new T.Raycaster(new T.Vector3(x,-d.length,z),new T.Vector3(0,1,0));
+             const first=ray.intersectObjects(front,true)[0];
+             assert(first?.object===panel,label+' front blank obscured at '+x+', '+dz+' by '+first?.object.name);
+           }
+         }
          const plateKey=JSON.stringify([id,features,d.length,d.width,d.height]);
          if(!checkedPlate.has(plateKey)){
             checkPlate(built,d,label);

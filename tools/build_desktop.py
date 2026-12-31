@@ -79,11 +79,13 @@ def build(assets, destination, modules, sdk):
     (target / "CREDITS.md").write_bytes((ROOT / "CREDITS.md").read_bytes())
     instructions = (
         "Extract all files together and open REVision.exe. Windows x64 with WebView2 is required.\n"
-        "Choose 1997 Buick Riviera in Garage. "
+        "Browse vehicles, compare dimensions and design parts without downloading a car.\n"
+        "For optional 3D, open Garage > Model library > Downloads and find the 1997 Buick Riviera. "
         + ("Select Download full sized version to install the verified model.\n" if pin.get("url") else
            "For offline installation put " + pin["filename"] + " beside REVision.exe and use the model button.\n")
         + "Both engine choices share one stock package. Installed models stay in %LOCALAPPDATA%\\REVision\\Models.\n"
         "No sign-in is needed. The model and its estimated geometry are for study, not a guarantee of fit.\n"
+        "For questions and discussion, open About and choose REVision and WRAITH Facebook group.\n"
         "Project and checks at https://github.com/Officialsparxx/REVision\n"
     )
     (target / "START-HERE.txt").write_text(instructions, encoding="utf8")

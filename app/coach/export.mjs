@@ -107,6 +107,7 @@ export async function exportStudy(car,variant,option,ref,cfg,sources={}) {
       assessment:exportRating(placeholderAccuracy),
       ...gear,
       ...(present.includes('plate')?{plateSource:plateSource[1],plateReference:'TxDMV passenger template. Estimated placement and support. No bracket fit claim.'}:{}),
+      ...(present.includes('frontHolder')?{frontHolder:'Generic placeholder holder with nominal blank. Bracket and location estimated.',frontBlankSource:plateSource[1]}:{}),
       ...(option.spec.popups?{headlamps:option.features.raised?'raised':'closed'}:{}),
       ...(option.spec.softTop?{softTop:cfg.hidden.has('softTop')?'hidden':'up',doorGlass:cfg.hidden.has('sideGlass')?'hidden':'up',heightReference:'Top raised'}:{}),
       application:[car.year,car.make,car.model,variant.trim,option.body].join(' '),

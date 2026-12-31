@@ -1,13 +1,15 @@
 // Export only the authored, indexed surfaces. Display translations, exploded
 // offsets and hood or trunk motion affect the group, never the source vertex arrays.
 // Stream typed-array views into a Blob instead of encoding a second scene.
-import {assemblyOrder,availableLayers,detailLayer,showBody} from './detail-parts.mjs';
+import {assemblyOrder,availableLayers,cutReference,detailLayer,showBody} from './detail-parts.mjs';
 import {partInfo} from '../engines/assembly.mjs';
 import {transmissionInfo,transmissionLabel} from '../engines/driveline.mjs';
-import {cabinPart,cabinParts,deckParts,cabinSelection,cabinReading,cdParts,hasTape,tapeParts,storageInsert,consolePosition} from './riviera-cabin.mjs';
+import {cabinPart,cabinParts,deckParts,cabinSelection,cabinReading,cdParts,hasTape,tapeParts,storageInsert,consolePosition,stockConsole} from './riviera-cabin.mjs';
 import {sampleReading} from './delco.mjs';
 import {climateReading} from './comfort.mjs';
 import {bodyAccuracy,exportRating,rivieraScale} from '../accuracy.mjs';
+import { finishInfo } from './finishes.mjs';
+import { selectedSlots, slotName } from './cabin-slots.mjs';
 
 function normalized(normals) {
  const out=new Float32Array(normals.length);
@@ -111,6 +113,7 @@ export function exportSurfaces(groups,select,extras){
     if(!index.length)continue;
     if(!finishes.has(finish)){
       const entry=material(finish);
+      if(finish.userData?.customSurface) entry.extras={...finish.userData.customSurface};
       if(finish.map?.userData.cabinPNG)entry.pbrMetallicRoughness.baseColorTexture=image(finish.map);
       if(finish.normalMap?.userData.cabinPNG)entry.normalTexture=image(finish.normalMap);
       finishes.set(finish,doc.materials.push(entry)-1);
@@ -144,13 +147,15 @@ export function exportSurfaces(groups,select,extras){
   layers.get(layer).children.push(doc.nodes.push(node)-1);
  }
  if(!triangles)throw Error('Show at least one part before exporting.');
+ const overrides = doc.materials.filter(m=>m.extras?.zone).map(m=>m.name);
+ if(overrides.length)doc.asset.extras.customSurfaces=[...new Set(overrides)];
  Object.assign(doc.asset.extras,{layers:[...layers.keys()],triangles});
  return pack(doc,bytes,parts);
 }
 function includesEarlyStack(cfg){
  if(!cfg.cabin95 || cfg.hidden.has('inside'))return false;
  const parts=cabinSelection(cfg)?.parts;
- return !parts || parts.some(key=>Object.hasOwn(cdParts,key) || (hasTape(cfg) && ['media','console'].includes(key)));
+ return !parts || parts.some(key=>Object.hasOwn(cdParts,key) || (hasTape(cfg) && stockConsole(cfg) && ['media','console'].includes(key)));
 }
 export function bodyFile(car,variant,cfg,shared){
  const parts=['REVision',car.year,car.make,car.model,variant.trim,shared?'1997-reference':'detailed',cfg.style,cfg.isolated||''];
@@ -158,6 +163,7 @@ export function bodyFile(car,variant,cfg,shared){
  if(consolePosition(cfg))parts.push(cfg.consolePose);
  if(cfg.style==='stock' && cfg.frontPlate && !cfg.hidden.has('plate'))parts.push('front-plate');
  if(includesEarlyStack(cfg))parts.push(hasTape(cfg)?'1995-Tape':'1995-CD');
+ if(selectedSlots(cfg).length)parts.push('custom-cabin');
  if(cfg.power)parts.push(cfg.power.engine);
  return parts.filter(Boolean).join('-').replace(/[^a-zA-Z0-9_-]+/g,'-')+'.glb';
 }
@@ -168,17 +174,32 @@ export function exportBody(groups,car,variant,cfg,shared){
  const consolePose=consolePosition(cfg);
  const tape=hasTape(cfg);
  const onlyEarly=early && cabinSelection(cfg)?.parts?.every(key=>Object.hasOwn(cdParts,key)||key==='media');
- const option=tape?'cassette and console CD':'CD only';
+ const option=tape?(stockConsole(cfg)?'cassette and console CD':'cassette'):'CD only';
  const drive=transmissionInfo(cfg.power);
+ const cabinChanges=selectedSlots(cfg);
+ const finishes=finishInfo(cfg);
  const application=cfg.power ? (drive?cfg.power.engine+' with '+transmissionLabel(cfg.power)+' study. ':'L36 reference engine. Transmission omitted. ')
    : shared?'Reference body and cabin. Powertrain omitted. ':'';
  const ordered=assemblyOrder(groups);
  const scale=rivieraScale(new Map(ordered.map(g=>[g.name,g])),car);
- return exportSurfaces(ordered,({zone,motion,piece})=>{
+ return exportSurfaces(ordered,({zone,motion,piece,cabinSlot,slotMode,slotUnit,slotAlign,slotPose,cabinColumn,cabinModule,editionMark})=>{
     if(!showBody({zone,motion,piece},cfg,shared))return null;
     const layer=layers[detailLayer(zone,piece,motion,cfg)];
     if(zone.startsWith('s2.'))return partInfo(cfg.power,piece,layer);
     const key=piece==='inside'&&cabinPart(motion);
+    if(editionMark)return {layer,name:'Silver Arrow · '+editionMark,extras:{
+      editionMark,reference:'1999 Buick Riviera Silver Arrow',evidence:'Illustrative lettering and placement on the 1997 reference.'}};
+    if(cabinColumn) return {layer,name:'Steering column, stalk and ignition',
+      extras:{part:'column',reference:'1997 US Riviera · stock column',evidence:'Estimated interfaces.'}};
+    if(cabinSlot){
+      if(slotMode==='empty')return null;
+      const label=slotName(cfg,cabinSlot);
+      return {layer,name:label+' · local STL',pose:slotPose,extras:{
+        part:cabinSlot,source:'Local STL',sourceUnit:slotUnit,alignment:slotAlign,
+        evidence:'User placement. Attachment, clearance and function unverified.'}};
+    }
+    if(cabinModule && cabinModule!==key)return {layer,name:slotName(cfg,cabinModule),extras:{
+      part:cabinModule,reference:'1997 US Riviera · retained stock part',evidence:'Estimated interfaces.'}};
     if(key&&(motion.startsWith('cabin95.')||motion.startsWith('cabin95t.'))){
        const lit=cfg.cabinLit!==false;
        const name=tape && tapeParts[key] || cdParts[key];
@@ -187,7 +208,7 @@ export function exportBody(groups,car,variant,cfg,shared){
          ...(key==='media'?{display:'off',sample:{shown:''}}:{}),
          evidence:'Estimated 1995 face in the 1997 frame. Mounting and interchange unverified.'}};
     }
-    if(key)return {layer,name:key==='media'?storageInsert:(cabinParts[key]??deckParts[key]),extras:{part:key,reference:'1997 US Riviera · floor shift',
+    if(key)return {layer,name:key==='media'?storageInsert:cabinModule==='console'?'Center console':(cabinParts[key]??deckParts[key]),extras:{part:key,reference:'1997 US Riviera · floor shift',
       ...(key==='radio'?{display:cabinReading(cfg),sample:sampleReading(cfg)}:{}),
       ...((key==='console'||key==='media')&&consolePose?{consolePose}:{}),
       ...((key==='climate'||key==='doorR')&&cfg.climate?{sample:climateReading(cfg)}:{}),
@@ -200,9 +221,13 @@ export function exportBody(groups,car,variant,cfg,shared){
     ...(drive?{referenceTransmission:drive}:{}),
     ...(early?{stackReference:'1995 US Riviera Supercharged · '+option+', in 1997 reference coordinates'}:{}),
     ...(consolePose?{consolePose}:{}),
+    ...(cabinChanges.length?{cabinChanges}:{}),
+    ...(finishes?{finishes:{...finishes,appearance:'Estimated screen colors'}}:{}),
+    ...(cfg.silverArrow?{edition:'1999 Silver Arrow appearance preview. The 1997 reference retains its roof and wheel geometry.'}:{}),
     ...(cfg.style==='stock' && cfg.frontPlate && !cfg.hidden.has('plate')?{frontPlate:'Riviera display plate and carrier'}:{}),
-    assessment:exportRating(bodyAccuracy(cfg,shared,layers,scale)),
-    quality:'Detailed reconstruction',origin:'Ground, midway between the axle centers',
+    ...(cfg.style==='cut'?{designReference:cutReference}:{}),
+    assessment:exportRating(bodyAccuracy(cfg,shared,layers,scale,cabinChanges.some(c=>c.mode==='local'))),
+    quality:cabinChanges.length?'Detailed reference with custom interior':'Detailed reconstruction',origin:'Ground, midway between the axle centers',
     wheelbaseMM:2890.52,frontHubHeightMM:318,rearHubHeightMM:318,
     scope:application+'Open surfaces. Attachment coordinates and physical fit are unverified.',
  });

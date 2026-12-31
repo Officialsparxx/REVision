@@ -26,6 +26,36 @@ export function plateOutline(){
  return {edge:rect(0,0,width/2,height/2,.04),slots};
 }
 
+// Opt-in exterior placeholders only. The E and G bumpers have different
+// carriers. Use a generic rim and the reference blank against each estimated
+// contour, without scaling the nominal blank or altering the body envelope.
+export function frontHolder(kit,f,z,{ratio,station}){
+ const center=f.dz(z);
+ const skin=(x,h)=>{
+   const at=z+h/f.dz(1);
+   const q=x/(ratio*f.detail(0,1,at)[0]);
+   return station(f.detail(0,q,at)[1]);
+ };
+ const hw=plate.width/2,hh=plate.height/2;
+ const outer=rect(0,0,hw+8,hh+8,.052);
+ const recess=rect(0,0,hw+1.5,hh+1.5,.045);
+ const front=Math.min(...step(22,t=>skin(0,(t-.5)*2*(hh+8))))-20;
+ const project=d=>(x,h)=>[x,front+d,center+h];
+ const rim=kit.shape('frontHolder','satin');
+ rim.plane(outer,[recess],project(0),false);
+ rim.join(outer.map(([x,h])=>[x,skin(x,h)+2,center+h]),outer.map(([x,h])=>project(0)(x,h)));
+ rim.join(recess.map(([x,h])=>project(0)(x,h)),recess.map(([x,h])=>project(3)(x,h)));
+ rim.plane(recess,[],project(3),false);
+ const blank=kit.shape('frontHolder','black');
+ const {edge,slots}=plateOutline();
+ const out=project(3-plate.thickness),back=project(3);
+ blank.plane(edge,slots,out,false);
+ for(const loop of [edge,...slots]){
+   const boundary=loop===edge?loop:[...loop].reverse();
+   blank.join(boundary.map(([x,h])=>back(x,h)),boundary.map(([x,h])=>out(x,h)));
+ }
+}
+
 // Approximate the slope of the seat, then translate the whole blank
 // outwards. The mounting pose is deliberately independent of slot spacing.
 export function placePlate(kit,f,z,depth,{ratio,station}){

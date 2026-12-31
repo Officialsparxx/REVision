@@ -31,6 +31,8 @@ class Study(unittest.TestCase):
         for key in ["community_models", "offline_stock", "desktop"]:
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "local study"):
                 generate(root, None, root, grand_prix=root, **{key: root})
+        with self.assertRaisesRegex(ValueError, "local study"):
+            generate(root, None, root, grand_prix=root, offline_stock=(root, root), cut_review=(root, root))
         with self.assertRaisesRegex(ValueError, "standalone"):
             generate(root, None, root, grand_prix_cradle=root)
         with self.assertRaisesRegex(ValueError, "standalone"):
