@@ -371,6 +371,18 @@ def bind_review(fleet, table):
     return variant
 
 
+def bind_shared_review(fleet, table):
+    """One body for several cars that are already in the catalog. Each application names exactly one."""
+    apps = table["applications"]
+    if len(apps) < 2 or table.get("target") or table.get("equipment"):
+        raise ValueError("A shared exterior needs at least two applications and no target of its own")
+    for app in apps:
+        if (table.keys() & app.keys()) - {"vehicle"}:
+            raise ValueError("An application cannot override shared study data")
+    if len({id(bind_review(fleet, table | app)) for app in apps}) != len(apps):
+        raise ValueError("Every application of a shared exterior needs its own catalog selection")
+
+
 def bind_review_family(fleet, profiles, table, catalog):
     """An explicit local diagram and its applications cannot replace a catalog car."""
     car, profile, key = catalog["car"], catalog["profile"], catalog["id"]
@@ -437,10 +449,12 @@ def add_exterior_review(fleet, table, payload, *, profiles=None, catalog=None):
         if key in fleet["sources"] or len(source) != 3 or not source[1].startswith("https://"):
             raise ValueError("Duplicate or invalid local review source")
         fleet["sources"][key] = source
-    if "applications" in table or catalog is not None:
-        if profiles is None or catalog is None or not table.get("applications"):
+    if catalog is not None:
+        if profiles is None or not table.get("applications"):
             raise ValueError("A review family requires explicit local catalog data")
         bind_review_family(fleet, profiles, table, catalog)
+    elif "applications" in table:
+        bind_shared_review(fleet, table)
     else:
         bind_review(fleet, table)
 

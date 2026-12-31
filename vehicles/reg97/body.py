@@ -15,7 +15,7 @@ COWL, BACK = 355.0, 3020.0
 DECK_EDGE = 619.0
 EDGE = 392.0
 # Estimated longitudinal ordinates in mm. Guide views and chosen stations
-# are described in docs/regal.md. s is deliberately not arc length.
+# are described in docs/regal-1997.md. s is deliberately not arc length.
 belt = curve(
     (F, 768),
     (-1380, 759),

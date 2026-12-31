@@ -39,7 +39,7 @@ STUDY = {
     "quality": "visual study",
     "opacity": {"lens": 0.17, "rubyLens": 0.47},
     "configuration": "Solid roof, nine-opening aluminum wheels, two-tone Bordeaux and gray appearance",
-    "evidence": "docs/regal.md",
+    "evidence": "docs/regal-1997.md",
     "origin": "Midpoint of the front hubs",
     "axes": "X left, Y up, Z forward",
     "nominalMM": dict(length=LENGTH, width=WIDTH, height=HEIGHT, wheelbase=WB, frontTrack=TF, rearTrack=TR),

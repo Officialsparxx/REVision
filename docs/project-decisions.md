@@ -52,7 +52,11 @@ A dedicated Garage review build can attach a single native exterior to one appli
 
 Revision 2.1 covers the US 1997½ Buick Regal GS sedan. Its brochure and manual agree on a 109 in wheelbase but differ on length by 1.7 in. The study uses the GS brochure. All 25 layer exports and the assembled model retained the original positions and triangle indices. Offline checks covered photo alignment, switching cars, missing data and retry. Surfaces, loaded height, wheel offset, hidden structure and engine placement still need measurements.
 
-[Issue #3](https://github.com/Officialsparxx/REVision/issues/3) describes a separate 1998 GS study. Both studies use the front hub midpoint and the same drawing axes. Keep the original datums and compare each body against the same fresh evidence before choosing a shared master. The 1997 study has no application to the LS or any other year pending review.
+[Issue #3](https://github.com/Officialsparxx/REVision/issues/3) compares it with a separate 1998 GS study. Both studies use the front hub midpoint and the same drawing axes. The maintainer then asked for one coherent Regal built from the best of both, so that a chassis can serve both years.
+
+The [shared exterior](regal.md) in `vehicles/regal` is now the master for the US 1997½ and 1998 GS sedans. Put new exterior work there, with differences between the years in `vehicles/regal/years.py`. `vehicles/common` holds the general surface, mesh and camera code. The [first 1997½ study](regal-1997.md) stays available with its Blender export. Neither study applies to the LS, coupes or other years.
+
+A shared study lists its cars under `applications`. The loader binds each one to exactly one catalog selection and rejects repeated, unknown and occupied ones. Build a Regal chassis for both years on the datums in `vehicles/regal/datums.py`. GM parts lists name one front frame for both Regals and the 1997 Grand Prix, but different front lower arms, trailing arms, lateral rods and springs. Open questions are the suspension code of the GS, measured mounting positions and three Canadian survey sizes that differ from the model by 60 to 116 mm.
 
 ### LS1 engine reference
 
