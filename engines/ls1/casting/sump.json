@@ -1,0 +1,613 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "F-body structural rear sump and baffle",
+    "number": "12628771",
+    "manufacturer": "General Motors",
+    "side": "underside",
+    "revision": "Service pan replaces 12558762 and 12598151. Use PF48-style service fitting in this study. No as-built assignment."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local millimetres at the intersection of the crank axis and the transverse plane of cylinder 1. X to vehicle left, Y aft, Z up. Estimated part positions only. See core.json for the bank convention.",
+  "scope": "Fourth-generation US Camaro, two-door coupe, RWD, VIN G. Stock F-body reference application with a separately documented service package. Profile estimated from dimensioned replacement illustrations and compared with photos.",
+  "evidence": [
+    {
+      "id": "service",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-engine-oil-pan-12628771",
+      "locator": "GM Genuine Parts 12628771, metric product dimensions, hole count and description. PF48 replacement filter."
+    },
+    {
+      "id": "pan",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pan-oil-12628771.html",
+      "locator": "Service part 12628771 supersedes 12558762 and 12598151. Multiple pan views, including the sender and filter corner."
+    },
+    {
+      "id": "pan2",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/164898260697",
+      "locator": "Replacement LS1 F-body pan kit. Multi-view listing includes the interior, rear flange and dimensioned section/plan. No as-built date code assumed."
+    },
+    {
+      "id": "sump",
+      "type": "diagram",
+      "url": "https://teamcpp.com/wp-content/uploads/2022/11/Sec-9-LS.pdf#page=5",
+      "locator": "Classic Performance Products, page 260, PKIT-1014 LS1 F-body replacement profile. Inches. Interpret the profile as a contour study, not a GM print."
+    },
+    {
+      "id": "summitpan",
+      "type": "diagram",
+      "url": "https://s3-us-west-2.amazonaws.com/eventsquid/Eventsquid/squid3-user_uploads-filename-ca7b4122-a9e0-e31d-4a0a8bccb1b015de.pdf#page=83",
+      "locator": "Summit LS handbook, LS Swap Oil Pans. Compare the upper profile at p. 83. The deep callout and individual runs differ slightly from the other diagram."
+    },
+    {
+      "id": "gasket",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-gasket-12612350.html",
+      "locator": "GM 12612350 gasket. Cross-check the asymmetric mounting and oil transfer rows. The photograph supplies no scale."
+    },
+    {
+      "id": "fasteners",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/engine/engine_assembly_oil_pump_pan_related_parts.html",
+      "locator": "2002 Camaro LS1, engine oil pump and pan. M8 and long M6 cover fasteners, and nominal M12 × 1.75 × 25 drain. See also 12552357, 13/16 in at 16 TPI to M20 × 1.5."
+    },
+    {
+      "id": "level",
+      "type": "catalog",
+      "url": "https://www.speedwaymotors.com/LS-Low-Oil-Level-Sensor-Plug%2C35277.html",
+      "locator": "LS sensor replacement plug M20 × 1.5. Application evidence only. Sender part excluded."
+    },
+    {
+      "id": "filter",
+      "type": "catalog",
+      "url": "https://www.improvedracing.com/oil-pan-for-ls1-camaro-firebird-f-body-12628771.html",
+      "locator": "Improved Racing 12628771 service pan listing, filter connection M22 × 1.50."
+    },
+    {
+      "id": "rail",
+      "type": "manual",
+      "url": "https://d27kz3h5jc94vh.cloudfront.net/1779291922H75-Manual-082521.pdf#page=68",
+      "locator": "Rottler H75X manual, section 5-12, parallels example. LS1 crank centerline to pan rail 2.60 in or 66 mm. Use rounded metric setup value."
+    },
+    {
+      "id": "t56",
+      "type": "photo",
+      "url": "https://www.ebay.com/p/676107265",
+      "locator": "Tremec listing for 1386-212-005. Photos 3 to 5, 1600 × 1066. Gear face, ribs and lower bolts registered across three viewpoints. Visible foundry mark ends in 905."
+    },
+    {
+      "id": "change",
+      "type": "catalog",
+      "url": "https://www.improvedracing.com/4th-gen-f-body-camaro-firebird-ls1-oil-pan-dimensions",
+      "locator": "Improved Racing, fourth-generation F-body LS1 pan specifications, Oil Filter Thread row. Distinguishes pre- and post-June 2007 ends."
+    },
+    {
+      "id": "union",
+      "type": "manufacturer",
+      "url": "https://allstarperformance.com/content/ALL92000.pdf#page=1",
+      "locator": "Allstar Performance, ALL92005 and ALL92006. Both use a 20 mm × 1.50 pan end. The service-style example has a hex body. Replacement evidence only."
+    },
+    {
+      "id": "connector",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/15483365/acdelco-12600225",
+      "locator": "ACDelco 12600225, specifications, thread types M20 × 1.5 and M22 × 1.5. The 23.8 mm end OD field does not define the hex. No claim that this exact part ships with 12628771."
+    },
+    {
+      "id": "early",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/800005067295",
+      "locator": "Earlier LS1 casting 12550592, views from the oil pan side and passenger side. Four views locate the webs and attachment planes. Revision transfer unverified."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "serviceLength",
+      "feature": "Catalog overall length",
+      "value": 552.32,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "service"
+      ],
+      "critical": true,
+      "note": "Catalog extent only. The visible flange projection and the face-to-floor profile drive the CAD."
+    },
+    {
+      "id": "serviceWidth",
+      "feature": "Catalog overall width",
+      "value": 332.1,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "service"
+      ],
+      "critical": true,
+      "note": "The listing does not identify the bounding fittings. No lateral padding added."
+    },
+    {
+      "id": "serviceDepth",
+      "feature": "Catalog depth",
+      "value": 162.25,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "service"
+      ],
+      "critical": true,
+      "note": "Datum and included accessories are unspecified. Distinct from the 5.62 in drawn sump depth."
+    },
+    {
+      "id": "serviceCount",
+      "feature": "Mounting hole count",
+      "value": 14,
+      "unit": "count",
+      "status": "documented",
+      "sources": [
+        "service"
+      ],
+      "critical": true,
+      "note": "The service bill of materials and visual pad count differ. Model fourteen vertical mounting holes and leave the round blank unbored."
+    },
+    {
+      "id": "frontRun",
+      "feature": "Front shallow run",
+      "value": 4.3,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump"
+      ],
+      "critical": true,
+      "note": "Dimensioned F-body swap pan applied provisionally. From front body, outside the top flange extension."
+    },
+    {
+      "id": "slopeRun",
+      "feature": "Sloping run",
+      "value": 5.04,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump"
+      ],
+      "critical": true,
+      "note": "Same replacement drawing. Preserve chain and break station."
+    },
+    {
+      "id": "rearRun",
+      "feature": "Deep sump run",
+      "value": 11.71,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump",
+        "summitpan"
+      ],
+      "critical": true,
+      "note": "Adjacent reference gives 11.72 in. Registration uses the rear face."
+    },
+    {
+      "id": "frontDepth",
+      "feature": "Shallow floor below rail",
+      "value": 1.38,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump",
+        "summitpan"
+      ],
+      "critical": true,
+      "note": "Shared drawing value."
+    },
+    {
+      "id": "rampStart",
+      "feature": "Beginning of ramp below rail",
+      "value": 2.16,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump"
+      ],
+      "critical": true,
+      "note": "Use as a sketch intersection before blending."
+    },
+    {
+      "id": "rampEnd",
+      "feature": "End of ramp below rail",
+      "value": 3.1,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump",
+        "summitpan"
+      ],
+      "critical": true,
+      "note": "Depth at the break before the corner radius."
+    },
+    {
+      "id": "sumpDepth",
+      "feature": "Deepest floor below rail",
+      "value": 5.62,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump",
+        "summitpan"
+      ],
+      "critical": true,
+      "note": "The comparison shows 5.63 in. No scale adjustment to reach the service catalog depth."
+    },
+    {
+      "id": "heelDepth",
+      "feature": "Rear face height below rail",
+      "value": 5.32,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "sump"
+      ],
+      "critical": true,
+      "note": "Upper rail to rear lower edge of casting."
+    },
+    {
+      "id": "span",
+      "feature": "Across rail mounting rows",
+      "value": 9.37,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "gasket"
+      ],
+      "critical": true,
+      "note": "Adopted as an approximate bolt-row separation. Right and left rows are asymmetric in plan."
+    },
+    {
+      "id": "frontHoles",
+      "feature": "Front mounting line to rear face",
+      "value": 21.03,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pan2"
+      ],
+      "critical": true,
+      "note": "Different dimension from the 21.05 in side-profile chain."
+    },
+    {
+      "id": "oilX",
+      "feature": "Transfer centerline, vehicle left of crank",
+      "value": 119,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Register ten block holes. Leave both galleries out of each planar fit. Round the gasket and replacement estimates. Compare with the service pan and early block."
+    },
+    {
+      "id": "oilNear",
+      "feature": "Transfer port nearest rear face, forward offset",
+      "value": 59,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Approximate center, projected onto the rail plane. Both ports share one transverse location."
+    },
+    {
+      "id": "oilFar",
+      "feature": "Forward transfer port, ahead of rear face",
+      "value": 91,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Photo survey. The spacing in CAD is 32 mm. Neither port defines the filter axis."
+    },
+    {
+      "id": "oilSize",
+      "feature": "Transfer mouth bore diameter",
+      "value": 15,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Nominal reconstruction diameter. Sealing lands, depths and internal routing need an actual casting."
+    },
+    {
+      "id": "frontRH",
+      "feature": "Front cover hole, vehicle right of crank",
+      "value": 89,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "gasket"
+      ],
+      "critical": true,
+      "note": "Approximate from gasket and pan plan. The ear protrudes beyond the shallow end."
+    },
+    {
+      "id": "frontLH",
+      "feature": "Front cover hole, vehicle left of crank",
+      "value": 73,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "gasket"
+      ],
+      "critical": true,
+      "note": "Plan and gasket agree only approximately. Axial location follows the 21.03 in callout."
+    },
+    {
+      "id": "backX",
+      "feature": "Rear cover hole offset either side of crank",
+      "value": 85,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan",
+        "pan2",
+        "gasket"
+      ],
+      "critical": true,
+      "note": "Symmetric approximation of the two photographed rear holes. The service view on the port side is ambiguous."
+    },
+    {
+      "id": "backY",
+      "feature": "Rear cover holes forward of rear face",
+      "value": 16,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan",
+        "pan2",
+        "gasket"
+      ],
+      "critical": true,
+      "note": "Selected from the gasket and upper kit view. The illustrated underside gives a shorter apparent offset. Long clearance columns and baffle cutouts are reconstructed."
+    },
+    {
+      "id": "ears",
+      "feature": "Pan ear axis below crank",
+      "value": 174,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56",
+        "pan2"
+      ],
+      "critical": true,
+      "note": "Three-view housing study. Recheck with transmission hardware."
+    },
+    {
+      "id": "wall",
+      "feature": "Approximate shell thickness",
+      "value": 5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan",
+        "pan2"
+      ],
+      "critical": false,
+      "note": "Design offset only. No minimum wall or oil capacity implied."
+    },
+    {
+      "id": "relief",
+      "feature": "Oval at the first incline, rise normal to ramp",
+      "value": 4.2,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan",
+        "pan2"
+      ],
+      "critical": false,
+      "note": "Lower and upper views show an oval near the shallow transition. An ellipse revolved about X approximates its outline. Paired inner and outer cuts maintain the 5 mm vertical section."
+    },
+    {
+      "id": "baffle",
+      "feature": "Baffle thickness",
+      "value": 1.5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan",
+        "pan2"
+      ],
+      "critical": false,
+      "note": "Visual estimate of the sheet. No developed blank."
+    },
+    {
+      "id": "filter",
+      "feature": "Filter union nominal major diameter",
+      "value": 22,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "filter",
+        "change",
+        "union"
+      ],
+      "critical": true,
+      "note": "Current M22 × 1.50 fitting. Do not infer earlier filter interchange."
+    },
+    {
+      "id": "panThread",
+      "feature": "Pan side of filter fitting",
+      "value": 20,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "union",
+        "fasteners",
+        "connector"
+      ],
+      "critical": true,
+      "note": "Smooth nominal M20 × 1.50. Both adapter types and the earlier GM 12552357 agree. Exact included fitting in this service kit not identified."
+    },
+    {
+      "id": "earlyThread",
+      "feature": "Earlier filter thread, excluded",
+      "value": 0.8125,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "fasteners",
+        "change",
+        "union"
+      ],
+      "critical": true,
+      "note": "12552357 uses a 13/16 in, 16 TPI filter end. The CAD represents a replacement with the later filter thread."
+    },
+    {
+      "id": "hex",
+      "feature": "Filter fitting across flats",
+      "value": 24,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan2",
+        "union"
+      ],
+      "critical": true,
+      "note": "Underside kit photo, 800 px square, at the filter. Visible hex spans about 44 px corner to corner against about 36 px across the thread. Rounded approximation only. Do not select a socket from the model."
+    },
+    {
+      "id": "projection",
+      "feature": "Filter fitting below pad",
+      "value": 24,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan2"
+      ],
+      "critical": true,
+      "note": "Underside photo. Approximately 30 px between the mouth and the pad, under foreshortening. Includes an estimated 6 mm hex."
+    },
+    {
+      "id": "engagement",
+      "feature": "Fitting extension into pan",
+      "value": 13,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "union",
+        "pan2"
+      ],
+      "critical": true,
+      "note": "Hidden reach estimated from the free fitting in the comparative photograph. Thread geometry, engagement and seals unresolved."
+    },
+    {
+      "id": "filterBore",
+      "feature": "Fitting passage diameter",
+      "value": 14,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "pan2"
+      ],
+      "critical": true,
+      "note": "Visible mouth appears about two thirds of the end diameter. No flow or bypass inference."
+    },
+    {
+      "id": "drain",
+      "feature": "Drain thread nominal diameter",
+      "value": 12,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "fasteners"
+      ],
+      "critical": true,
+      "note": "Smooth, nominal M12 × 1.75 opening only."
+    },
+    {
+      "id": "level",
+      "feature": "Sender opening diameter",
+      "value": 20,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "level",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Smooth envelope based on service plug. No thread profile."
+    },
+    {
+      "id": "frontCover",
+      "feature": "Timing cover attachment plane and threads",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Confirm covers separately on a known assembly."
+    },
+    {
+      "id": "pickup",
+      "feature": "Pickup tube, pickup clearance and oil circuit",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Neither a pickup design nor a validated fluid domain."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Physical stock comparison",
+      "outcome": "unresolved",
+      "note": "Verify the stated revision, mounting planes, hole axes and installed position on an identified original assembly. No measured chassis transform."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "No host clearances, oil control, pickup reach or filter service space claims. Catalog overall dimensions and drawn profile depths are distinct evidence. Verify sump, gasket and baffle revision."
+}

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>REVision · LS1 engine reference</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #182825;
+        --muted: #526560;
+        --line: #ccd4cb;
+        --paper: #f4f5ee;
+        --sea: #126456;
+        --orange: #f5af60;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        margin: 0;
+        font:
+          15px/1.5 'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+        padding: 22px clamp(14px, 4vw, 65px) 44px;
+      }
+      header,
+      nav,
+      .row,
+      .selector,
+      .crank,
+      .bank,
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+      b.brand {
+        letter-spacing: -0.04em;
+        font-size: 21px;
+      }
+      .brand i {
+        color: var(--sea);
+        font-style: normal;
+      }
+      .mono,
+      small,
+      output,
+      .stats strong,
+      .num,
+      dt {
+        font-family: Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      small {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 4.4vw, 58px);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+      h2 {
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 18px 0 6px;
+      }
+      p {
+        color: var(--muted);
+        max-width: 75ch;
+        margin-top: 6px;
+      }
+      .title {
+        padding: 22px 0 18px;
+        align-items: end;
+      }
+      nav {
+        gap: 3px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      button,
+      select,
+      .download {
+        background: transparent;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 8px 12px;
+        font:
+          600 14px 'Segoe UI',
+          sans-serif;
+        cursor: pointer;
+        max-width: 100%;
+        min-height: 38px;
+      }
+      button:hover,
+      .download:hover {
+        background: #e2e9df;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #499bcf;
+        outline-offset: 2px;
+      }
+      nav button {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+        padding: 10px 15px;
+      }
+      nav button[aria-pressed='true'] {
+        color: var(--sea);
+        border-color: var(--sea);
+      }
+      a {
+        color: var(--sea);
+        text-underline-offset: 0.2em;
+      }
+      .download {
+        text-decoration: none;
+        display: inline-block;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.95fr) minmax(280px, 1fr);
+        gap: clamp(16px, 3vw, 40px);
+      }
+      .stage {
+        overflow: hidden;
+        background: #112729;
+        color: #f6f9ef;
+        border-radius: 10px;
+      }
+      .tools,
+      .bottom {
+        padding: 13px 16px;
+        background: #183234;
+        gap: 5px;
+      }
+      .stage small,
+      .stage p {
+        color: #bed4ce;
+      }
+      .stage button {
+        border-color: #48605f;
+        color: #e0ece4;
+        min-width: 36px;
+        padding: 7px 10px;
+      }
+      .stage button:hover {
+        background: #254849;
+      }
+      .stage button[aria-pressed='true'] {
+        background: #deeee3;
+        color: #112729;
+      }
+      #order button[aria-pressed='true'] {
+        background: var(--orange);
+        color: #182825;
+        border-color: var(--orange);
+      }
+      #order {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+        margin: 7px 0;
+      }
+      #order button {
+        padding: 6px;
+        min-width: 0;
+        font-size: 17px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        max-height: 54vh;
+        min-height: 220px;
+        touch-action: pan-y;
+      }
+      #drawing {
+        cursor: grab;
+        background: radial-gradient(ellipse at 55% 35%, #214243, transparent 75%);
+      }
+      #drawing:active {
+        cursor: grabbing;
+      }
+      .crank {
+        margin-top: 10px;
+        gap: 12px;
+      }
+      input {
+        min-width: 60px;
+        flex: 1;
+        accent-color: var(--orange);
+        cursor: pointer;
+      }
+      output {
+        color: var(--orange);
+        font-size: 18px;
+      }
+      .bottom p,
+      .caption {
+        font-size: 13px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 14px;
+      }
+      .stats strong {
+        font-size: 24px;
+        display: block;
+        letter-spacing: -0.04em;
+      }
+      .stats small {
+        letter-spacing: 0;
+      }
+      aside > div,
+      aside > section {
+        margin-bottom: 15px;
+      }
+      dl {
+        margin: 8px 0 0;
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      dt {
+        color: var(--muted);
+        font-family: inherit;
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-family: Consolas, monospace;
+      }
+      .note {
+        padding: 12px 14px;
+        background: #f4e7d1;
+        border-left: 3px solid #c97c31;
+        color: #553a20;
+        border-radius: 3px;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      .sub {
+        padding-top: 18px;
+      }
+      details {
+        margin-top: 15px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 9px;
+        vertical-align: top;
+      }
+      th {
+        background: #e6ebe2;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      td:nth-child(2) {
+        font-weight: 600;
+      }
+      td a {
+        display: inline-block;
+        margin-right: 8px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .selector {
+        margin: 16px 0;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #car {
+        max-width: 100%;
+      }
+      #fit p,
+      #parts p {
+        margin-bottom: 12px;
+      }
+      #links {
+        padding: 14px 0 0;
+      }
+      footer {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 24px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .title {
+          padding: 18px 0;
+        }
+        nav button {
+          padding: 9px 7px;
+          font-size: 13px;
+        }
+        svg {
+          max-height: 60vh;
+        }
+        .title p {
+          font-size: 14px;
+        }
+        .tools,
+        .bottom {
+          padding: 10px;
+        }
+        header small {
+          letter-spacing: 0;
+        }
+        label {
+          max-width: 100%;
+        }
+        .row .selector {
+          margin: 4px 0;
+        }
+        th,
+        td {
+          padding: 8px 4px;
+          font-size: 13px;
+        }
+        .stats strong {
+          font-size: 22px;
+        }
+        .stats small {
+          font-size: 11px;
+        }
+        .stage button {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 520px) {
+        #drawing text {
+          font-size: 20px;
+        }
+        #drawing text[font-size='19'] {
+          font-size: 23px;
+        }
+        #ring text {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b class="brand">RE<i>Vision</i></b
+        ><small>Powertrain &nbsp; / &nbsp; Study 01</small>
+      </header>
+      <div class="row title">
+        <div>
+          <h1>LS1 <span style="font-weight: 400">5.7 L V8</span></h1>
+          <p>
+            Gen III &nbsp;·&nbsp; 2002 Chevrolet Camaro Z28 coupe &nbsp;·&nbsp; US &nbsp;·&nbsp; MM6 six-speed
+          </p>
+        </div>
+        <a class="download" href="LS1-reference.json" download>Save reference data ↓</a>
+      </div>
+      <nav aria-label="Study sections">
+        <button data-page="engine" aria-pressed="true">Engine layout</button
+        ><button data-page="cars">Factory cars</button> <button data-page="fit">Swap checks</button
+        ><button data-page="parts">Parts</button>
+      </nav>
+      <section id="engine">
+        <div class="layout">
+          <div>
+            <div class="stage">
+              <div class="row tools">
+                <div class="bank" id="views">
+                  <button data-view="oblique">Oblique</button><button data-view="top">Top</button
+                  ><button data-view="pair">Pair view</button>
+                </div>
+                <button id="reset">Reset</button>
+              </div>
+              <svg
+                id="drawing"
+                viewBox="0 0 720 470"
+                role="img"
+                aria-label="Orthographic diagram of the LS1 crank throw, rods and deck-referenced stroke volumes"
+              ></svg>
+              <div class="bottom">
+                <div class="row"><small>Jump to firing TDC</small><small id="now"></small></div>
+                <div id="order"></div>
+                <div class="crank">
+                  <label for="angle">Crank angle</label
+                  ><input type="range" id="angle" value="0" min="0" max="720" step="1" /><output
+                    id="degrees"
+                    for="angle"
+                  ></output>
+                </div>
+                <p>Drag the diagram to rotate. Each number selects a cylinder at firing top dead center.</p>
+              </div>
+            </div>
+            <p class="caption">
+              Dimensioned schematic. Each cylinder shows one stroke from the deck. Lines connect journal and
+              pin centers. The circles show reference diameters. Confidence in the nominal dimensions is moderate.
+              The bank offset and installed position remain unverified.
+            </p>
+          </div>
+          <aside>
+            <div class="stats" id="stats"></div>
+            <section>
+              <div class="row">
+                <h2 id="cylinder"></h2>
+                <small id="side"></small>
+              </div>
+              <dl id="station"></dl>
+              <p class="caption">
+                Pin travel uses an ideal centered rod. The actual wrist pin offset and piston crown height
+                remain open.
+              </p>
+            </section>
+            <section>
+              <h3>Block dimensions</h3>
+              <dl id="geometry"></dl>
+            </section>
+            <p class="note">
+              Bank offset is provisional. This study has no external casting, installed position or clearance
+              result.
+            </p>
+            <div id="links" class="bank">
+              <a href="LS1-displacement-reference.step" download>Stroke volumes ↓</a
+              ><a href="LS1-axes-TDC-reference.step" download>Axes at #1 TDC ↓</a>
+            </div>
+            <p class="caption">
+              STEP · mm · Engine coordinates. Camera and slider settings do not change either file.
+            </p>
+          </aside>
+        </div>
+        <details>
+          <summary>Dimensions and evidence</summary>
+          <div id="coreTable"></div>
+        </details>
+      </section>
+      <section id="cars" hidden>
+        <h2>US factory applications</h2>
+        <p>
+          These production records identify LS1 options. They leave vehicle placement and hardware open. The
+          engine diagram stays on the 2002 reference.
+        </p>
+        <div class="selector">
+          <label>Body and trim<select id="car"></select></label><label>Year<select id="year"></select></label>
+        </div>
+        <div id="choice" aria-live="polite"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model years</th>
+                <th>Vehicle</th>
+                <th>Trim and body</th>
+                <th>Transmission</th>
+              </tr>
+            </thead>
+            <tbody id="allCars"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Selected application sources</summary>
+          <div id="carRefs"></div>
+        </details>
+      </section>
+      <section id="fit" hidden>
+        <h2>Camaro donor checks</h2>
+        <p>
+          Identify the casting and actual donor parts first. Service engine 89017352 calls for pan, pickup and
+          balancer changes on 2001–02 F-cars. The engine code alone cannot establish fit.
+        </p>
+        <p class="note">Stock installation unresolved. No swap clearances can be reported.</p>
+        <div id="interfaceTable"></div>
+      </section>
+      <section id="parts" hidden>
+        <h2>Independent part references</h2>
+        <p>
+          Each ring represents catalog dimensions. No seal lip, compressed joint, rivets or installed location
+          are implied.
+        </p>
+        <div class="selector">
+          <label>Part<select id="part"></select></label>
+        </div>
+        <div class="layout">
+          <div class="stage">
+            <svg
+              id="ring"
+              viewBox="0 0 720 390"
+              role="img"
+              aria-label="Facing and side elevations of the selected annular envelope"
+            ></svg>
+          </div>
+          <aside id="partInfo"></aside>
+        </div>
+        <div id="partTable"></div>
+      </section>
+      <footer>
+        Local engineering study · No vehicle fit verified · All source images remain with their owners.
+        External links require a connection.
+      </footer>
+      <script type="text/plain" id="source">
+        <!-- data -->
+      </script>
+      <script>
+        /* diagram */
+      </script>
+    </main>
+  </body>
+</html>

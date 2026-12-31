@@ -1,0 +1,88 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 1999,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Clutch facing",
+    "number": "unknown",
+    "manufacturer": "Valeo",
+    "revision": "1999 F-202 facing. Catalog 12581651 identifies a service disc, not this lining alone.",
+    "side": "One facing, same nominal sizes on pressure plate and flywheel sides"
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Axial face center. +Y through one facing, +X left, +Z up. Reference face normal -Y. Independent part coordinates.",
+  "scope": "Nominal annular extent of one dry clutch facing on the MY1999 5.7 L manual. No carryover to other years.",
+  "evidence": [
+    {
+      "id": "sheet",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=60",
+      "locator": "Chevrolet 1999 Camaro AAMA sheet 8A, MM6 clutch, Valeo F-202. Nominal diameters, thickness per side and total effective area."
+    },
+    {
+      "id": "parts",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/1999-chevrolet-camaro/engine/clutch.html",
+      "locator": "1999 LS1 MM6 clutch exploded view. Flywheel kit 12581650, driven plate 12581651. Illustration establishes assembly context only."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "outside",
+      "feature": "Facing outside diameter",
+      "value": 280,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["sheet"],
+      "note": "Nominal.",
+      "critical": true
+    },
+    {
+      "id": "inside",
+      "feature": "Facing inside diameter",
+      "value": 180,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["sheet"],
+      "note": "Inner edge of the facing, distinct from the input shaft.",
+      "critical": true
+    },
+    {
+      "id": "thickness",
+      "feature": "One facing thickness",
+      "value": 3.3,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["sheet"],
+      "note": "Each side separately. No total stack height inferred.",
+      "critical": true
+    },
+    {
+      "id": "axialPosition",
+      "feature": "Installed axial location",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Need the flywheel surface and disc construction.",
+      "critical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Installed disc",
+      "outcome": "unresolved",
+      "note": "Spline, fasteners, stack, release travel and housing unlocated."
+    }
+  ],
+  "credit": { "public": false, "handle": "" },
+  "limitations": "One continuous annular envelope. Segmentation, rivets, wear, hidden backing, hub and spring geometry are excluded. No substitution or torque capacity conclusion."
+}

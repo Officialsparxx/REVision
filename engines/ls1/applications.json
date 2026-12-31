@@ -1,0 +1,316 @@
+{
+  "market": "US",
+  "engine": "LS1",
+  "sources": {
+    "gm1997": {
+      "url": "https://service-info.gm.com/gsi/mode6/1997eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, 5.7L rows. Y-car Corvette uses LS1. The F-car still uses LT1."
+    },
+    "gm1998": {
+      "url": "https://service-info.gm.com/gsi/mode6/1998eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, 5.7L LS1 rows for F-car Camaro and Firebird and Y-car Corvette."
+    },
+    "gm1999": {
+      "url": "https://service-info.gm.com/gsi/mode6/1999eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, 5.7L LS1 rows for F-car and Y-car Corvette."
+    },
+    "gm2000": {
+      "url": "https://service-info.gm.com/gsi/mode6/2000eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, LS1 / G rows for F Camaro and Firebird and Y Corvette."
+    },
+    "gm2001": {
+      "url": "https://service-info.gm.com/gsi/mode6/2001eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, 5.7L rows below the truck heading. Camaro, Firebird and Corvette share LS1 / G. Corvette also lists LS6 / S."
+    },
+    "gm2002": {
+      "url": "https://service-info.gm.com/gsi/mode6/2002eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, passenger car rows for LS1 / G, Corvette LS6 / S and the F-car V6 L36 / K."
+    },
+    "gm2003": {
+      "url": "https://service-info.gm.com/gsi/mode6/2003eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, Corvette rows for LS1 / G and LS6 / S."
+    },
+    "gm2004": {
+      "url": "https://service-info.gm.com/gsi/mode6/2004eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, passenger car LS1 / G row for Corvette and GTO. LS6 / S lists Corvette and CTS-V."
+    },
+    "gm2005": {
+      "url": "https://service-info.gm.com/gsi/mode6/2005eparms.html",
+      "locator": "GM Engine Diagnostic Parameters, 6.0L LS2 / U row for Corvette and GTO."
+    },
+    "camaro1998": {
+      "url": "https://xr793.com/wp-content/uploads/2017/07/1998-Chevrolet-Camaro.pdf#page=11",
+      "locator": "Chevrolet Camaro brochure, PDF pp. 11, 13 and 18. Z28, SS package and Power Teams/Chassis table."
+    },
+    "camaro1999": {
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=24",
+      "locator": "Chevrolet Camaro kit, Feature Availability and Order Guide, PDF pp. 24, 40 and 43. Both Z28 bodies, LS1, SS package and transmission choices."
+    },
+    "camaro2000": {
+      "url": "https://www.cars.com/research/chevrolet-camaro-2000/",
+      "locator": "Cars.com model review, Under the Hood. Z28 V8, SS package and both V8 transmissions."
+    },
+    "f2001": {
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/2001-Chevrolet-Camaro.pdf#page=30",
+      "locator": "Chevrolet Camaro Restoration Kit, Z28 and SS feature lists and p. 30 transmission table for both Camaro and Firebird LS1."
+    },
+    "camaro2002": {
+      "url": "https://www.auto-brochures.com/makes/Chevrolet/Camaro/Chevrolet_US%20Camaro_2002.pdf#page=7",
+      "locator": "Chevrolet Camaro brochure, PDF pp. 7–8 and 19. LS1 Z28 and SS, body choices and Power Teams/Chassis table."
+    },
+    "f2002": {
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=22",
+      "locator": "Chevrolet Camaro Restoration Kit, printed p. 14. Camaro and Firebird LS1 rows list 4L60-E (M30) and T56 (MM6)."
+    },
+    "firebird1998": {
+      "url": "https://www.cars.com/research/pontiac-firebird-1998/trims/",
+      "locator": "Cars.com Formula and Trans Am rows. The 5.7L models are the Formula coupe and both Trans Am bodies."
+    },
+    "firebird1998gearboxes": {
+      "url": "https://drivechicago.com/reviews/article/133/more-potent-v-8",
+      "locator": "DriveChicago 1998 Firebird review, Engine section. Formula and Trans Am V8 transmission options."
+    },
+    "firebird1999": {
+      "url": "https://xr793.com/wp-content/uploads/2020/02/1999-Pontiac-Firebird-Prestige.pdf",
+      "locator": "Pontiac Firebird brochure, LS1 illustration and Mechanical Features table. Compare the 5.7L and transmission rows by body."
+    },
+    "firebird2000": {
+      "url": "https://xr793.com/wp-content/uploads/2023/07/2000-Pontiac-Firebird-Specs.pdf#page=2",
+      "locator": "Pontiac Firebird specification sheet, Mechanical Features and Engine/drive tables. V8 body styles, rear drive and transmissions."
+    },
+    "firebird2001": {
+      "url": "https://www.cars.com/research/pontiac-firebird-2001/trims/",
+      "locator": "Cars.com Formula and Trans Am rows, body styles and 5.7L V8."
+    },
+    "firebird2002": {
+      "url": "https://xr793.com/wp-content/uploads/2023/07/2002-Pontiac-Firebird-Spec-Sheet.pdf",
+      "locator": "Pontiac Firebird specification sheet, pp. 1–2. Engines, fuel economy by transmission, available bodies and Ram Air restriction."
+    },
+    "c5": {
+      "url": "https://experience.gm.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2002/chevrolet/corvette/2002_chevrolet_corvette_owners.pdf#page=7",
+      "locator": "2002 Corvette owner's manual, p. vi. C5 body introductions, rear transmission and 2001 hardtop change to Z06 with LS6."
+    },
+    "corvette1997": {
+      "url": "https://www.auto-brochures.com/makes/Chevrolet/Corvette/Chevrolet_US%20Corvette_1997.pdf#page=20",
+      "locator": "Chevrolet Corvette brochure, Standards and Options. LS1 with four-speed automatic or six-speed manual."
+    },
+    "hardtop1999": {
+      "url": "https://www.wardsauto.com/news/archive-wards-1999-corvette-hardtop-chalk-one-up-for-checkbook-liberation-/762703/",
+      "locator": "WardsAuto 1999 Corvette Hardtop review, LS1 and six-speed manual as the only transmission."
+    },
+    "corvette2000": {
+      "url": "https://www.cars.com/articles/2000-chevrolet-corvette-whats-new-1420687101259/",
+      "locator": "Cars.com 2000 Corvette review, powertrain description. Fixed roof gets the manual only. Other bodies offer both transmissions."
+    },
+    "corvette2004": {
+      "url": "https://xr793.com/wp-content/uploads/2021/11/2004-Chevrolet-Corvette-Spec-Sheet.pdf",
+      "locator": "Chevrolet Corvette specification sheet, pp. 1–2. LS1 coupe and convertible, LS6 Z06 and transmission choices by model."
+    },
+    "gto2004": {
+      "url": "https://hsv-gts.ls2.com/2004PontiacGTORestoKit.pdf",
+      "locator": "Pontiac GTO Restoration Kit, model highlights, printed pp. 3, 5 and 14. Monaro basis, rear-drive coupe, VIN G and LS1, M30 and M12 option codes."
+    },
+    "gto2004options": {
+      "url": "https://www.auto-brochures.com/makes/Pontiac/GTO/Pontiac_US%20GTO_2004-specs.pdf",
+      "locator": "Pontiac GTO US specification sheet, p. 1 equipment table. Standard LS1 with automatic and available Tremec manual."
+    }
+  },
+  "applications": [
+    {
+      "make": "Chevrolet",
+      "model": "Camaro",
+      "generation": "F4",
+      "years": [1998, 2002],
+      "trim": "Z28",
+      "body": "Coupe",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Includes the SS package at engine level. Excludes the V6 coupe and special-service applications.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "camaro1998",
+        "camaro1999",
+        "camaro2000",
+        "f2001",
+        "camaro2002",
+        "f2002"
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Camaro",
+      "generation": "F4",
+      "years": [1998, 2002],
+      "trim": "Z28",
+      "body": "Convertible",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Includes the SS package at engine level. Excludes the V6 convertible.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "camaro1998",
+        "camaro1999",
+        "camaro2000",
+        "f2001",
+        "camaro2002",
+        "f2002"
+      ]
+    },
+    {
+      "make": "Pontiac",
+      "model": "Firebird",
+      "generation": "F4",
+      "years": [1998, 2002],
+      "trim": "Formula",
+      "body": "Coupe",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Formula coupe only. The 2002 Ram Air option was limited to Trans Am.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "firebird1998",
+        "firebird1998gearboxes",
+        "firebird1999",
+        "firebird2000",
+        "firebird2001",
+        "f2001",
+        "firebird2002",
+        "f2002"
+      ]
+    },
+    {
+      "make": "Pontiac",
+      "model": "Firebird",
+      "generation": "F4",
+      "years": [1998, 2002],
+      "trim": "Trans Am",
+      "body": "Coupe",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Excludes the base V6 coupe. Confirm the intake package for the individual car.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "firebird1998",
+        "firebird1998gearboxes",
+        "firebird1999",
+        "firebird2000",
+        "firebird2001",
+        "f2001",
+        "firebird2002",
+        "f2002"
+      ]
+    },
+    {
+      "make": "Pontiac",
+      "model": "Firebird",
+      "generation": "F4",
+      "years": [1998, 2002],
+      "trim": "Trans Am",
+      "body": "Convertible",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Excludes the base V6 convertible. Confirm the intake package for the individual car.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "firebird1998",
+        "firebird1998gearboxes",
+        "firebird1999",
+        "firebird2000",
+        "firebird2001",
+        "f2001",
+        "firebird2002",
+        "f2002"
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C5",
+      "years": [1997, 2004],
+      "trim": "Base",
+      "body": "Coupe",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "Removable roof panel and rear-mounted transmission. The fixed-roof car has a separate entry.",
+      "sources": [
+        "gm1997",
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "gm2003",
+        "gm2004",
+        "gm2005",
+        "c5",
+        "corvette1997",
+        "corvette2000",
+        "corvette2004"
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C5",
+      "years": [1998, 2004],
+      "trim": "Base",
+      "body": "Convertible",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "The C5 convertible began in 1998 and uses a rear-mounted transmission.",
+      "sources": [
+        "gm1998",
+        "gm1999",
+        "gm2000",
+        "gm2001",
+        "gm2002",
+        "gm2003",
+        "gm2004",
+        "gm2005",
+        "c5",
+        "corvette2000",
+        "corvette2004"
+      ]
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C5",
+      "years": [1999, 2000],
+      "trim": "Base",
+      "body": "Hardtop",
+      "transmissions": ["6-speed manual"],
+      "notes": "Fixed roof with rear-mounted manual only. The 2001–04 Z06 hardtop used the LS6.",
+      "sources": ["gm1999", "gm2000", "gm2001", "c5", "hardtop1999", "corvette2000", "corvette2004"]
+    },
+    {
+      "make": "Pontiac",
+      "model": "GTO",
+      "generation": "Monaro-based",
+      "years": [2004, 2004],
+      "trim": "Base",
+      "body": "Coupe",
+      "transmissions": ["4-speed automatic", "6-speed manual"],
+      "notes": "US GTO with M30 automatic or M12 manual. The 2005 GTO used the LS2.",
+      "sources": ["gm2004", "gm2005", "gto2004", "gto2004options"]
+    }
+  ]
+}

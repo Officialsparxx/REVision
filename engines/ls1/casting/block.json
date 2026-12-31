@@ -1,0 +1,448 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Cylinder block, liners and bearing caps",
+    "number": "12559378",
+    "manufacturer": "General Motors",
+    "side": "both banks",
+    "revision": "Casting-family study, unverified on a particular VIN. Smooth bearing housings and estimated cast contours."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local millimetres at the intersection of the crank axis and the transverse plane of cylinder 1. X to vehicle left, Y aft, Z up. Estimated part positions only. See core.json for the bank convention.",
+  "scope": "Fourth-generation US Camaro, two-door coupe, RWD, VIN G. Use core.json for the shared 99 mm bore, pitch, deck, bank angle and provisional offset. Earlier and C5 views inform shape only.",
+  "evidence": [
+    {
+      "id": "usblock",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/286268761734",
+      "locator": "Seller's 5.7 L aluminum block. Images 1–3 show the timing face and RH deck. The last view shows 12559378. The bore rims on the 1080 × 1417 view establish the planar registration."
+    },
+    {
+      "id": "gmkit",
+      "type": "manual",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=53",
+      "locator": "Chevrolet 2002 Camaro Restoration Kit, manual mirror. Printed pp. 45–47 list V8 service limits and p. 52 describes the main caps and block."
+    },
+    {
+      "id": "length",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=50",
+      "locator": "GM's 1999 Camaro AAMA sheet 3A, LS1 block length. Earlier model year."
+    },
+    {
+      "id": "width",
+      "type": "report",
+      "url": "https://www.motortrend.com/how-to/0603tr-chevy-gen-3-small-block-tech",
+      "locator": "Truckin’ Gen III block comparison, LS1 row. Reported 460 mm overall width. No corner locations given."
+    },
+    {
+      "id": "mahle",
+      "type": "manufacturer",
+      "url": "https://www.mahle-aftermarket.com/media/local-media-north-america/pdfs-%26-thumbnails/catalogs-and-literature/engine-bearings/eb-20-18.pdf#page=513",
+      "locator": "MAHLE Clevite EB-20-18. Search SH-1814S, General Motors first design. Compare SH-1814, 1815 and 1816 housing bores. These are housing dimensions, separate from bearing IDs."
+    },
+    {
+      "id": "rottler",
+      "type": "manual",
+      "url": "https://www.epartrade.com/uploads/contents/377767a1-6414-11e8-be4b-560001755c9c/2019/01/EM69ATC-Manual-011019.pdf#page=102",
+      "locator": "Rottler EM69ATC, section 5-30, Chevy LS1 row. Cam axis and front-dowel references for lifters. Some entries are duplicated."
+    },
+    {
+      "id": "h79",
+      "type": "manual",
+      "url": "https://rottlerdynamics.com/wp-content/uploads/legacy/F79A-Manual-050919.pdf#page=105",
+      "locator": "Rottler F79A, section 5, Chevy LS1 lifter table. Different irregular off-pitch entries. Same cam height."
+    },
+    {
+      "id": "altcam",
+      "type": "report",
+      "url": "https://www.engineprofessional.com/articles/EPQ318_12-40.pdf#page=3",
+      "locator": "Engine Professional, Nighthawk II, Dart SHP LS Next iron specification, stock cam position only. Different block."
+    },
+    {
+      "id": "camx",
+      "type": "report",
+      "url": "https://www.onallcylinders.com/2017/10/12/ls1-engine-specs-performance-bore-stroke-cylinder-heads-cam-specs/",
+      "locator": "OnAllCylinders LS1 specification table. Conflicting cam-to-crank centerline."
+    },
+    {
+      "id": "rail",
+      "type": "manual",
+      "url": "https://d27kz3h5jc94vh.cloudfront.net/1779291922H75-Manual-082521.pdf#page=68",
+      "locator": "Rottler H75X manual, section 5-12, parallels example. LS1 crank centerline to pan rail 2.60 in or 66 mm. Use rounded metric setup value."
+    },
+    {
+      "id": "canton",
+      "type": "manufacturer",
+      "url": "https://www.cantonracingproducts.com/canton-11-280-oil-pan-for-gm-ls1-open-chassis-steel-circle-track-rear-sump-pan/",
+      "locator": "Canton 11-280 open chassis racing pan listing. 7 in from crank and 4.75 in from rail imply 2.25 in. The aftermarket application's indirect result conflicts with the LS1 setup."
+    },
+    {
+      "id": "early",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/800005067295",
+      "locator": "Earlier LS1 casting 12550592, views from the oil pan side and passenger side. Four views locate the webs and attachment planes. Revision transfer unverified."
+    },
+    {
+      "id": "c5",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/336737226852",
+      "locator": "5.7 L C5 listing, rear face. Compare location of the cover and recesses. No transfer of the C5 driveline."
+    },
+    {
+      "id": "rearref",
+      "type": "report",
+      "url": "https://www.lsenginediy.com/gen-iii-3-ls-production-parts-performance/",
+      "locator": "LS Engine DIY, Gen III production blocks, rear oil transfer recess by year. Use as a comparison of wall features."
+    },
+    {
+      "id": "liners",
+      "type": "report",
+      "url": "https://www.corvetteactioncenter.com/tech/knowledgebase/pdf-386.html#page=8",
+      "locator": "Corvette Action Center technical article, p. 8. Cast-in gray iron liners. No specific outside diameter assigned in the article."
+    },
+    {
+      "id": "gasket",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-gasket-12612350.html",
+      "locator": "GM 12612350 gasket. Cross-check the asymmetric mounting and oil transfer rows. The photograph supplies no scale."
+    },
+    {
+      "id": "pan2",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/164898260697",
+      "locator": "Replacement LS1 F-body pan kit. Multi-view listing includes the interior, rear flange and dimensioned section/plan. No as-built date code assumed."
+    },
+    {
+      "id": "pan",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pan-oil-12628771.html",
+      "locator": "Service part 12628771 supersedes 12558762 and 12598151. Multiple pan views, including the sender and filter corner."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "length",
+      "feature": "Front face to rear face",
+      "value": 519,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "length"
+      ],
+      "critical": true,
+      "note": "Earlier LS1 family nominal length. Centering this span on the mean of the two banks is an estimate."
+    },
+    {
+      "id": "width",
+      "feature": "Across widest outside bosses",
+      "value": 460,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "width",
+        "usblock"
+      ],
+      "critical": true,
+      "note": "Reported overall width, assigned to the two front lugs. Unspecified endpoints on the actual casting."
+    },
+    {
+      "id": "rail",
+      "feature": "Crank to oil pan rail",
+      "value": 66,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "rail",
+        "canton"
+      ],
+      "critical": true,
+      "note": "Rottler nominal setup distance downward. Confirm the actual machined rail plane before comparing sumps."
+    },
+    {
+      "id": "saddles",
+      "feature": "Bare main housing bore",
+      "value": 69.88,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "gmkit"
+      ],
+      "critical": true,
+      "note": "Midpoint of the 2002 limits, no bearing shells.",
+      "tolerance": [
+        69.871,
+        69.889
+      ]
+    },
+    {
+      "id": "lifter",
+      "feature": "Lifter bore diameter",
+      "value": 21.43,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "gmkit"
+      ],
+      "critical": true,
+      "note": "Midpoint of the V8 limits. Actual angle and regularized stations need inspection.",
+      "tolerance": [
+        21.417,
+        21.443
+      ]
+    },
+    {
+      "id": "cam",
+      "feature": "Camshaft axis above crank",
+      "value": 4.885,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "rottler",
+        "h79",
+        "altcam",
+        "camx"
+      ],
+      "critical": true,
+      "note": "Both LS1 machine tables give 4.885 in. Another reference gives 4.914 in. Check the casting."
+    },
+    {
+      "id": "cam15",
+      "feature": "Cam housing, first and last",
+      "value": 2.327,
+      "unit": "in",
+      "status": "derived",
+      "sources": [
+        "mahle",
+        "rottler"
+      ],
+      "critical": true,
+      "note": "SH-1814 first-design housing midpoint. The fixture manual prints different limits. Confirm bearing series.",
+      "tolerance": [
+        2.326,
+        2.328
+      ]
+    },
+    {
+      "id": "cam24",
+      "feature": "Cam housing, second and fourth",
+      "value": 2.3171,
+      "unit": "in",
+      "status": "derived",
+      "sources": [
+        "mahle"
+      ],
+      "critical": true,
+      "note": "SH-1815 housing midpoint.",
+      "tolerance": [
+        2.3161,
+        2.3181
+      ]
+    },
+    {
+      "id": "cam3",
+      "feature": "Cam housing, center",
+      "value": 2.3073,
+      "unit": "in",
+      "status": "derived",
+      "sources": [
+        "mahle"
+      ],
+      "critical": true,
+      "note": "SH-1816 housing midpoint.",
+      "tolerance": [
+        2.3063,
+        2.3083
+      ]
+    },
+    {
+      "id": "linerRadius",
+      "feature": "Outside liner radius",
+      "value": 52,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "usblock",
+        "liners"
+      ],
+      "critical": true,
+      "note": "Fit to the visible rim only. No interference or hidden casting profile."
+    },
+    {
+      "id": "linerDepth",
+      "feature": "Liner length from deck",
+      "value": 139,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "usblock"
+      ],
+      "critical": true,
+      "note": "A visual cutoff at the crankcase. Measure a bare block before testing piston travel."
+    },
+    {
+      "id": "bolt",
+      "feature": "M11 head hole column either side of bore axis",
+      "value": 52,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "usblock"
+      ],
+      "critical": true,
+      "note": "From the perspective-corrected deck. Nominal tap sizes in the model are smooth symbolic bores."
+    },
+    {
+      "id": "capInner",
+      "feature": "Main cap inner bolt offset",
+      "value": 42.5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early"
+      ],
+      "critical": true,
+      "note": "Four-view reconstruction along X from crank center."
+    },
+    {
+      "id": "capOuter",
+      "feature": "Main cap outer bolt offset",
+      "value": 66,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early"
+      ],
+      "critical": true,
+      "note": "Four-view reconstruction along X from crank center."
+    },
+    {
+      "id": "cross",
+      "feature": "Skirt cross bolt below crank",
+      "value": 52,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early"
+      ],
+      "critical": true,
+      "note": "Second solve with variable head depth. Expect uncertainty from the head and seat offsets."
+    },
+    {
+      "id": "oilX",
+      "feature": "Transfer centerline, vehicle left of crank",
+      "value": 119,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Register ten block holes. Leave both galleries out of each planar fit. Round the gasket and replacement estimates. Compare with the service pan and early block."
+    },
+    {
+      "id": "oilNear",
+      "feature": "Transfer port nearest rear face, forward offset",
+      "value": 59,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Approximate center, projected onto the rail plane. Both ports share one transverse location."
+    },
+    {
+      "id": "oilFar",
+      "feature": "Forward transfer port, ahead of rear face",
+      "value": 91,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Photo survey. The spacing in CAD is 32 mm. Neither port defines the filter axis."
+    },
+    {
+      "id": "oilSize",
+      "feature": "Transfer mouth bore diameter",
+      "value": 15,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "early",
+        "gasket",
+        "pan2",
+        "pan"
+      ],
+      "critical": true,
+      "note": "Nominal reconstruction diameter. Sealing lands, depths and internal routing need an actual casting."
+    },
+    {
+      "id": "machining",
+      "feature": "Local lug and recess depths",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [
+        "usblock",
+        "c5"
+      ],
+      "critical": true,
+      "note": "Illustrate recesses using estimated section depths. No thread engagement or minimum wall assessment."
+    },
+    {
+      "id": "jacket",
+      "feature": "Complete water jacket and oil route",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Only the visible ports are reconstructed."
+    },
+    {
+      "id": "actual",
+      "feature": "Original casting serial and installed datums",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "No vehicle-specific original part or stock survey."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Physical stock comparison",
+      "outcome": "unresolved",
+      "note": "Verify the stated revision, mounting planes, hole axes and installed position on an identified original assembly. No measured chassis transform."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Unmeasured casting walls, heat treatment, core shifts, hole depths and fluid passages. No machining, weight, pressure or compatibility claim."
+}

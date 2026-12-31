@@ -1,0 +1,328 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "T56 clutch housing",
+    "number": "12453263",
+    "manufacturer": "General Motors / Tremec",
+    "side": "rear",
+    "revision": "GM service cross-reference. Tremec 1386-212-005 family. Photo casting mark 13-86-212-905. Exact donor unresolved."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local millimetres at the intersection of the crank axis and the transverse plane of cylinder 1. X to vehicle left, Y aft, Z up. Estimated part positions only. See core.json for the bank convention.",
+  "scope": "Fourth-generation US Camaro, two-door coupe, RWD, VIN G. F-body LS1 manual clutch housing with estimated hole centers and seat openings. Transmission face starts at the working block rear plane plus the reported depth.",
+  "evidence": [
+    {
+      "id": "bell",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-housing-12453263.html",
+      "locator": "GM 12453263, clutch housing assembly, service fitment. Does not locate the transmission front plate."
+    },
+    {
+      "id": "tremec",
+      "type": "catalog",
+      "url": "https://www.canadawideparts.com/fr/downloads/2009%20Tremec%20Mini%20Catalogue.pdf#page=6",
+      "locator": "TREMEC 2009 Mini Catalogue, PDF p. 6, T-56 Installation Dimensions and Specifications. The 1998–2002 F-body row gives 1386-212-005. The earlier 1993–97 row lists 1386-212-001. No housing-only depth in that table."
+    },
+    {
+      "id": "depthcheck",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/manual-transmission/1421493-ls1-input-shaft-length-after-bellhousing.html",
+      "locator": "LS1Tech, LS1 input shaft length after bellhousing, reply giving 140 mm. No part mark, measurement method or tolerances."
+    },
+    {
+      "id": "bellb",
+      "type": "catalog",
+      "url": "https://www.hawksmotorsports.com/f-body-gto-t56-ls1-ls2-bellhousing-tremec/",
+      "locator": "Hawks F-body/GTO T56 housing product identifiers. Verify the recipient transmission separately."
+    },
+    {
+      "id": "t56",
+      "type": "photo",
+      "url": "https://www.ebay.com/p/676107265",
+      "locator": "Tremec listing for 1386-212-005. Photos 3 to 5, 1600 × 1066. Gear face, ribs and lower bolts registered across three viewpoints. Visible foundry mark ends in 905."
+    },
+    {
+      "id": "pattern",
+      "type": "diagram",
+      "url": "https://www.teambuick.com/reference/images/SBCbell.png",
+      "locator": "Traditional Chevrolet bell pattern. Inches, top relative to dowel line. Separate alternate upper-row marks. Only a hypothesis for the LS interface."
+    },
+    {
+      "id": "layout",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/conversions-swaps/633707-ls1-block-bellhousing-pattern-dimensions-needed-adapter.html",
+      "locator": "LS1Tech discussion of LS1 pattern differences. Shoulder replaced by crown and two additional pan locations."
+    },
+    {
+      "id": "bh",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/manual-transmission/1275553-stock-ls1-t56-bellhousing-height.html",
+      "locator": "LS1Tech report of 5.5 in from one removed F-body LS1 T56 housing. No calibrated setup."
+    },
+    {
+      "id": "bolts",
+      "type": "catalog",
+      "url": "https://www.hawksmotorsports.com/camaro-firebird-lt1-ls1-t56-transmission-to-bellhousing-bolts-set-of-8-new/",
+      "locator": "Hawks set of eight T56-to-bellhousing fasteners. Count only."
+    },
+    {
+      "id": "dowel",
+      "type": "catalog",
+      "url": "https://www.michiganmotorsports.com/engine-block-and-rotating-assembly/bellhousing-dowel-pin-pair-for-ls1-sbc-bbc-ls-genuine-gm-12720455-11605268-qty2-engine-block-transmission-dowel/",
+      "locator": "GM service dowel cross-reference and dimensions. 0.621 in nominal pin, not a fit specification."
+    },
+    {
+      "id": "gmkit",
+      "type": "manual",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=53",
+      "locator": "Chevrolet 2002 Camaro Restoration Kit, manual mirror. Printed pp. 45–47 list V8 service limits and p. 52 describes the main caps and block."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "holes",
+      "feature": "Transmission bolts",
+      "value": 8,
+      "unit": "count",
+      "status": "documented",
+      "sources": [
+        "bolts",
+        "t56"
+      ],
+      "critical": true,
+      "note": "Eight holes on the back face. The smaller adjacent two are treated as locating bores."
+    },
+    {
+      "id": "depth",
+      "feature": "Clutch housing face separation",
+      "value": 5.5,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "bh",
+        "t56",
+        "depthcheck"
+      ],
+      "critical": true,
+      "note": "Reported depth drives the three-view solve. Another report gives 140 mm, 0.3 mm more. Measure between parallel machined planes."
+    },
+    {
+      "id": "dowel",
+      "feature": "Dowel nominal diameter",
+      "value": 0.621,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "dowel"
+      ],
+      "critical": true,
+      "note": "GM service pin size. Same diameter used symbolically at both sockets. No clearance class established."
+    },
+    {
+      "id": "dowelY",
+      "feature": "Dowel height above crank",
+      "value": 2.32,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "Hypothesis from the conventional Chevrolet pattern."
+    },
+    {
+      "id": "dowelX",
+      "feature": "Dowel offset from vertical centerline",
+      "value": 7.69,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "Same hypothesis, either side."
+    },
+    {
+      "id": "upperZ",
+      "feature": "Crown bolt above dowel",
+      "value": 6.9,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "layout",
+        "t56"
+      ],
+      "critical": true,
+      "note": "LS crown replaces one traditional shoulder. Confirm on an LS1 block."
+    },
+    {
+      "id": "leftX",
+      "feature": "Remaining shoulder horizontal offset",
+      "value": 4.1,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "From the common-pattern drawing. Adopted on the left side."
+    },
+    {
+      "id": "leftZ",
+      "feature": "Remaining shoulder height above dowel",
+      "value": 4.7,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "Verify coordinate and handedness against the actual casting."
+    },
+    {
+      "id": "sides",
+      "feature": "Side bolt column spacing",
+      "value": 15.49,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "Use half this span each side. Independent of the dowel spacing."
+    },
+    {
+      "id": "rows",
+      "feature": "Side row spacing from dowel line",
+      "value": 1.88,
+      "unit": "in",
+      "status": "estimated",
+      "sources": [
+        "pattern",
+        "t56"
+      ],
+      "critical": true,
+      "note": "The 1.88 in upper row gives lower reprojection residuals than the 1.68 in alternate."
+    },
+    {
+      "id": "panX",
+      "feature": "Pan ear offset either side",
+      "value": 108.5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": true,
+      "note": "Rounded photographic solution assuming a symmetric pair."
+    },
+    {
+      "id": "panZ",
+      "feature": "Pan ear below crank",
+      "value": 174,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": true,
+      "note": "See independent pan record for its coordinates in the same frame."
+    },
+    {
+      "id": "wall",
+      "feature": "Clutch shell radial thickness",
+      "value": 8,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": false,
+      "note": "Radial subtraction in the flank loft. Does not constrain minimum thickness."
+    },
+    {
+      "id": "crease",
+      "feature": "Nominal crest above circular shell at first station",
+      "value": 29,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": false,
+      "note": "Photo-based blend. Loft closes toward the rear face. Shape inside the upper fastener relief depends on both the tool and the outer casting."
+    },
+    {
+      "id": "starter",
+      "feature": "RH starter bulge above circular shell at first station",
+      "value": 36.5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": true,
+      "note": "Approximate radial swell before machining. No starter mounting or pinion travel assessment."
+    },
+    {
+      "id": "lugs",
+      "feature": "Square side lugs, axial end from front face",
+      "value": 29,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "t56"
+      ],
+      "critical": false,
+      "note": "Side features visible in photos 3 to 5. Purpose and precise extent unknown."
+    },
+    {
+      "id": "pilot",
+      "feature": "Input shaft register and pilot engagement",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Clutch stack, register and shaft survey required."
+    },
+    {
+      "id": "index",
+      "feature": "Clocking relative to T56 front case",
+      "value": null,
+      "unit": "deg",
+      "status": "unknown",
+      "sources": [],
+      "critical": true,
+      "note": "Confirm gear-face pilot diameters and in-plane orientation independently."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Physical stock comparison",
+      "outcome": "unresolved",
+      "note": "Verify the stated revision, mounting planes, hole axes and installed position on an identified original assembly. No measured chassis transform."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "No factory alignment, input shaft, bearing retainer, clutch envelope, dowel clearance, thread depth or installed hardware claim. Hole coordinates are nominal reconstruction parameters in datums.py."
+}

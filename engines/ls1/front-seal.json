@@ -1,0 +1,109 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "market": "US",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Engine front cover seal",
+    "number": "12585673",
+    "manufacturer": "GM",
+    "side": "front",
+    "revision": "Service replacement for 12561244 and 12550565. Original build revision unknown."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local millimetres. Origin at the center of one axial face. +X left, +Z up, +Y through the thickness. The reference face has outward normal -Y. Installed orientation and position are unknown.",
+  "scope": "Independent annular reference for GM 12585673. Use the catalog diameters and thickness to check the service seal envelope only.",
+  "evidence": [
+    {
+      "id": "gm",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-engine-front-cover-seal-12585673",
+      "locator": "GM Genuine Parts 12585673, metric fields for outside diameter, inside diameter and thickness."
+    },
+    {
+      "id": "assembly",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/engine/engine_assembly_front_cover_cooling.html",
+      "locator": "2002 Chevrolet Camaro, Front Cover & Cooling, 12585673. Front crankshaft oil seal included in assembly 308."
+    },
+    {
+      "id": "service",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-seal-12585673.html",
+      "locator": "GM 12585673, Replaces and Vehicle Fitment rows. Includes 1998–2002 Camaro with the 5.7 L V8."
+    },
+    {
+      "id": "photo",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-seal-12585673.html",
+      "locator": "GM 12585673, product photos 1 and 2. Visual reference only. No dimensions or installation direction inferred."
+    },
+    {
+      "id": "application",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/transmission_manual/manual_transmission.html",
+      "locator": "2002 Camaro manual transmission, F(LS1,MM6) option rows. Establishes the engine and transmission pairing."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "outside",
+      "feature": "Seal outside diameter",
+      "value": 71.7,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["gm"],
+      "note": "The front cover bore and interference allowance remain unknown.",
+      "critical": true
+    },
+    {
+      "id": "inside",
+      "feature": "Seal inside diameter",
+      "value": 54.1,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["gm"],
+      "note": "The mating diameter and installed lip contact band remain unknown.",
+      "critical": true
+    },
+    {
+      "id": "thickness",
+      "feature": "Seal axial thickness",
+      "value": 8.46,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["gm"],
+      "note": "Distance between the reference faces along local +Y.",
+      "critical": true
+    },
+    {
+      "id": "axialPosition",
+      "feature": "Installed front seal axial position",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Need the location of the seal face relative to the front cover mounting plane.",
+      "critical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Stock LS1 front seal installation",
+      "outcome": "unresolved",
+      "note": "Check front cover bore and shoulder, balancer hub surface, seal orientation and seating depth on the stock LS1."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "The annulus omits the lip profile and internal construction. Tolerances, compression and installed fit remain unknown. The service listing does not establish the factory seal revision."
+}
