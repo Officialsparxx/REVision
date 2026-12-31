@@ -36,4 +36,4 @@ Run `python tests/download_packages.py` and `node tests/model-downloads.mjs` for
 
 ## Optional Grand Prix study
 
-With a compatible [local 1997 GTP sedan study](grand-prix-assembly.md), **Download full sized version** reconstructs its native ZIP, including the separate normals stream. This option requires an explicit input at build time. No model is fetched. The Windows installer and the published catalog remain unchanged.
+With a compatible [local 1997 GTP sedan study](grand-prix-viewer.md), **Download full sized version** reconstructs its native ZIP, including the separate normals stream. This option requires an explicit input at build time. No model is fetched. The Windows installer and the published catalog remain unchanged.

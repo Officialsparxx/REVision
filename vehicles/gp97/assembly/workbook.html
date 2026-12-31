@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Grand Prix GTP · Section inspector · REVision</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <strong class="logo"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M0 27 13 1h8L8 27zm13 0L26 1h10L23 27z"/></svg>RE<span>Vision</span></strong>
+  <span class="run">Section inspector</span>
+  <div class="switch" id="units" role="group" aria-label="Display units"><button id="metric" aria-pressed="true">mm</button><button id="imperial" aria-pressed="false">in</button></div>
+  <a href="REVision-Grand-Prix.html#grand-prix" class="open" id="open3d">Open 3D <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+  <div class="nameplate">
+    <div><div class="kicker">1997 &nbsp; / &nbsp; Pontiac &nbsp; / &nbsp; US sedan</div>
+      <h1>Grand Prix <em>GTP</em></h1>
+    </div>
+    <div class="spec"><strong>B4S &nbsp;·&nbsp; L67 &nbsp;·&nbsp; 4T65-E HD &nbsp;·&nbsp; FWD</strong>
+      <p>Visual study. Measurements describe this model. Panel shapes, component locations and fit remain estimates.</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Section presets" id="presets"></nav>
+  <section class="inspector" aria-label="Model cross sections">
+    <div class="plot">
+      <div class="station">
+        <div><span id="axis" class="code"></span><h2 id="title">Opening section…</h2></div>
+        <div class="stack">
+          <button type="button" id="previous" title="Previous section" aria-label="Previous section">←</button>
+          <select id="station" aria-label="Choose a section"></select>
+          <button type="button" id="next" title="Next section" aria-label="Next section">→</button>
+        </div>
+      </div>
+      <div class="board" id="paper">
+        <canvas id="drawing" tabindex="0" aria-label="Section drawing. Drag to pan, scroll to zoom, and select a line to inspect a part."></canvas>
+        <div class="scales" id="bearing"></div>
+        <div id="hint" hidden></div><div id="message" role="status" hidden></div>
+        <div class="tools">
+          <button id="less" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="more" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="fit">Fit</button>
+          <button id="ruler" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 15 13-13 7 7L9 22zM6 11l3 3m0-6 2 2m1-5 3 3"/></svg>Measure</button>
+        </div>
+      </div>
+      <div class="plotfoot"><span id="scale"></span><span id="position">Drag to pan · Scroll to zoom</span><button id="redo">Reset</button></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside>
+      <div id="locator">
+        <svg id="profile" viewBox="-185 -30 5360 1600" role="img" aria-label="Section location in the car"></svg>
+        <div id="track"></div>
+      </div>
+      <div class="side">
+        <label class="kicker" for="part">Inspect a component</label>
+        <select id="part"></select>
+        <div class="pair"><button id="solo" aria-pressed="false">Isolate</button><button id="focus">Fit part</button><button id="clear">Show car</button></div>
+        <label class="kicker guided" for="sample">Measure a feature</label>
+        <select id="sample"><option value="">Choose a reading</option></select>
+        <div id="picked" aria-live="polite">
+          <p id="group"></p><h3 id="item"></h3><p id="scope"></p>
+          <div class="data" id="size"></div>
+          <p id="limits"></p>
+        </div>
+      </div>
+      <div class="measure" id="measure" hidden>
+        <div class="line"><strong>Section ruler</strong><button id="undo">Clear</button></div>
+        <output id="value"></output>
+        <p id="note"></p>
+        <div id="anchors"></div>
+        <button id="save">Save measurement</button>
+      </div>
+    </aside>
+  </section>
+  <p id="summary" role="status"></p>
+  <section class="methods">
+    <div><div class="kicker">01 &nbsp; / &nbsp; Surface readings</div>
+      <h2>Roof and glass</h2>
+      <p>These are absolute horizontal differences from the dark edge in the 1997 US brochure, page 4. The rim-based camera stays fixed. The full outline also includes the curved pane and dark band.</p>
+      <table id="photo"><thead><tr><th>Image trace</th><th>Rows</th><th>Mean</th><th>Peak</th></tr></thead><tbody></tbody></table>
+      <p class="muted">The photo informed the shape. A page fold, reflections and unknown lens settings limit accuracy. Independent views disagree, particularly at the front door glass.</p>
+      <button class="action" id="glass">Inspect windshield header ↗</button>
+    </div>
+    <div><div class="kicker">02 &nbsp; / &nbsp; Hub planes</div>
+      <h2>Front axle</h2>
+      <p>Cut along the outboard wheel axis through the pilot and upper stud. The left and right cuts both show the outboard direction to the right.</p>
+      <table><tbody id="setup"></tbody></table>
+      <p class="muted">16-inch service settings. The hub follows a replacement bearing. Wheel offset, pilot projection, flange depths and static tire shape are estimated. The steel wheel nuts are omitted.</p>
+      <button class="action" id="left">Inspect left ↗</button><button class="action" id="right">Inspect right ↗</button>
+    </div>
+    <div><div class="kicker">03 &nbsp; / &nbsp; Powertrain</div>
+      <h2>Right output seal</h2>
+      <p>The polygonal lip crosses the journal by up to roughly 0.0007 mm at the sampled stations. The curved STEP reference has about 0.010 mm of radial space. The drawing retains the angular lip.</p>
+      <p class="muted">This difference is consistent with faceting. Actual seal deformation and interference are unknown. The L67 and transaxle are partial studies. Plumbing and wiring include schematic routes.</p>
+      <button class="action" id="lip">Inspect seal section ↗</button>
+    </div>
+  </section>
+  <details>
+    <summary>How to read and measure the cuts</summary>
+    <p>The midpoint between front wheel centers is the origin. X increases to the driver's left, Y toward the rear and Z upward. The nominal ground is 330.8 mm below the front axle. Left and right hub cuts use their own rotated axes. Saved points always use the car's X, Y and Z in millimetres.</p>
+    <p>Select a line or choose a part. The inspector goes to a matching cut if needed. Only the current component is added when inspecting an optional part. The service wipers replace the 20-inch pair for that selection. Early backings, simple liners and the separate engine harness are comparison shapes.</p>
+    <p>Choose a feature to load a repeatable pair of points or use Measure to pick two points in the same plane. Save the original coordinates, assembly revision, zero-based source rows, polygons and triangle halves as JSON. Dimensions in the component panel span the entire part. A gap in one section says nothing about clearance elsewhere.</p>
+    <p>Original native triangles and first-diagonal quad halves supply these lines. A vertex touch, a coplanar face or a zero-area face produces no line. The two hub views are local cuts. Their views and the 3D export use the same installed positions. Display precision is independent of measurement uncertainty.</p>
+    <p>Keyboard controls work with the drawing focused. Use arrow keys to pan, + and − to zoom, F to fit, M to toggle the ruler and Escape to return to inspection.</p>
+  </details>
+  <footer><span id="revision"></span>
+    <a href="Grand-Prix-1997-GTP-Assembly-Native.zip" download>Native ZIP ↓</a>
+    <a href="1997-Grand-Prix-GTP.glb" download>Assembled GLB ↓</a>
+    <a href="Evidence.html">Evidence and limits ↗</a>
+  </footer>
+</main>
+<script id="index" type="application/json">/* MANIFEST */</script>
+<script type="module">/* SCRIPT */</script>
+</body></html>

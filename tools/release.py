@@ -111,7 +111,7 @@ This edition starts with dimensions and includes optional emergency placeholders
         "docs/accuracy.md",
         "docs/desktop.md",
         "docs/model-downloads.md",
-        "docs/grand-prix-assembly.md",
+        "docs/grand-prix-viewer.md",
         "docs/native-geometry.md",
         "docs/project-decisions.md",
         "docs/riviera-cabin.md",

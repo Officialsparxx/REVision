@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>1997 Pontiac Grand Prix GTP · REVision inspection</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand"><i></i>RE<span>Vision</span></span>
+  <span class="edition">Exterior study &nbsp; / &nbsp; 1997 &nbsp; / &nbsp; US</span>
+  <div class="toggle" role="group" aria-label="Display units">
+    <button id="mm" aria-pressed="true">mm</button><button id="inch" aria-pressed="false">in</button>
+  </div>
+  <a class="open" href="REVision-Grand-Prix.html#grand-prix">Open REVision 3D <span aria-hidden="true">↗</span></a>
+</header>
+<div class="heading">
+  <div>
+    <h1><span>1997</span> Pontiac Grand Prix <i>GTP</i></h1>
+    <p class="spec">US four-door sedan <b>·</b> B4S <b>·</b> L67 <b>·</b> 4T65-E HD <b>·</b> Front-wheel drive</p>
+  </div>
+  <p class="scope">Visual reconstruction of the exterior. Cabin, engine bay and underbody omitted. Glass positions, roof width and physical fit remain unverified.</p>
+</div>
+<section aria-labelledby="inspectTitle">
+  <div class="bar">
+    <h2 id="inspectTitle">Section explorer</h2>
+    <div class="choices">
+      <label for="part">Inspect</label><select id="part"></select>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="board">
+    <div class="profile panel">
+      <div class="row"><h3>Left profile</h3><span class="sub">Y aft &nbsp; / &nbsp; Z up</span></div>
+      <svg id="profile" viewBox="0 0 850 323" role="img" aria-label="Assembled sedan side envelope, axle locations and selected station"></svg>
+      <div class="row legend"><span>Front <b>←</b></span><span><i class="key orange"></i> Section plane</span><span><i class="key cyan"></i> Glass</span><span>Rear <b>→</b></span></div>
+      <div class="transport">
+        <button id="prev" aria-label="Previous section">←</button>
+        <label class="stationLabel"><span class="sub" id="index"></span><select id="plane" aria-label="Section location"></select></label>
+        <button id="next" aria-label="Next section">→</button>
+      </div>
+      <input id="position" type="range" aria-label="Move section along vehicle" min="0" step="1">
+    </div>
+    <div class="cut panel">
+      <div class="row cutTools">
+        <h3 id="crossTitle">Section · looking aft</h3>
+        <button id="ruler" aria-controls="reading" aria-pressed="false">Ruler</button>
+        <button id="zoom" aria-pressed="false">Zoom to part</button>
+      </div>
+      <svg id="cross" role="img" aria-label="Section traces viewed from the front of the vehicle"></svg>
+      <div class="row"><output id="cutRead" class="readout"></output><span id="cutCount" class="sub"></span></div>
+      <p class="hint" id="cutHint">Click a line to inspect its part. Dashed outlines mark estimated backings.</p>
+      <button id="return" hidden>Return to selected part</button>
+    </div>
+  </div>
+  <div class="panel" id="reading" hidden>
+    <div class="row rulerTools">
+      <h3>Section ruler</h3>
+      <label id="restrict"><input type="checkbox" id="snap" checked> Selected part only</label>
+      <button id="lateral">X extremes</button>
+      <button id="vertical">Z extremes</button>
+      <button id="clear">Clear</button>
+      <button id="record" disabled>Save reading ↓</button>
+    </div>
+    <output id="result" aria-live="polite"></output>
+    <p id="referenceReadout" hidden></p>
+    <div class="sub" id="pixelSize"></div>
+    <p id="pointA" class="readout"></p>
+    <p id="pointB" class="readout"></p>
+    <p>Pick two points on section lines, or use the extremes to mark a full span. A third pick starts a new reading. The distance can cross empty space. Use ΔX and ΔZ for axis spans. Extra digits show mesh differences only. Vehicle dimensions and tolerances require separate evidence.</p>
+  </div>
+  <div class="partData panel">
+    <div class="partText">
+      <div class="row"><h3 id="partLabel"></h3><button id="save" title="Save the selected measurements in millimetres">Save JSON ↓</button></div>
+      <p id="quantity"></p>
+      <p id="status"></p>
+    </div>
+    <table class="numbers" id="bounds"><caption>Assembled coordinates from the midpoint of the front hubs</caption>
+      <thead><tr><th>Axis</th><th>Minimum</th><th>Maximum</th><th>Span</th></tr></thead><tbody></tbody>
+    </table>
+  </div>
+  <details>
+    <summary>How to read these sections</summary>
+    <p>The side profile is a diagram. Select a station or tap the profile to find the closest cut. The cross-section shows the selected plane looking aft. The driver’s side is on your right. The origin is midway between the front hubs. The road is 330.8 mm below the origin, based on the source drawing.</p>
+    <p>The cross-sections use the assembled triangles. The ruler reads their original 64-bit intersections. Its saved readings use millimetres and identify each zero-based material row and face in the native package. Picking is limited by screen resolution.</p>
+    <p>The side diagram is for navigation. It combines a sparse body envelope, simplified panel edges, a spoiler envelope and the construction curves for handles and trim. Each wheel shows the same front wheel design. The ruler never uses those lines.</p>
+    <p>The table reports the bounds of the native vertices. A span can include empty space. Select a component to see its extent along each axis, including all its finishes. The default view has 20-inch blades. The alternative 22-inch pair replaces them when selected. The inside mirror and heater grid appear only on request.</p>
+  </details>
+</section>
+<section aria-labelledby="referenceTitle">
+  <div class="bar"><h2 id="referenceTitle">Dimension checks</h2><span class="sub" id="unitHint"></span></div>
+  <div class="pair">
+    <div class="panel study">
+      <div class="row"><h3>Overall dimensions</h3><span class="tag">Used for scale</span></div>
+      <table id="scale"><thead><tr><th>Dimension</th><th>GM</th><th>Model</th><th>Δ</th></tr></thead><tbody></tbody></table>
+      <p>The shell follows the 1998 Canadian side drawing. The US manual lists a slightly narrower body. Wheelbase and track locate the wheels. Agreement here checks the build.</p>
+      <a href="https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1997/pontiac/grand_prix/1997_pontiac_grand_prix_owners.pdf#page=343">1997 US owner’s manual ↗</a>
+    </div>
+    <div class="panel study">
+      <div class="row"><h3>Glass and roof</h3><span class="tag warn">Open questions</span></div>
+      <table id="glass"><thead><tr><th>Section</th><th>CVS</th><th>Model</th><th>Δ</th></tr></thead><tbody></tbody></table>
+      <p id="glassNote"></p>
+      <div class="row traceTools">
+        <button id="traceA" aria-controls="surrounds">A · Cowl</button>
+        <button id="traceB" aria-controls="surrounds">B · Deck</button>
+        <button id="traceC">C · Glass</button>
+        <button id="traceD">D · Sill</button>
+        <button id="traceE">E · Roof</button>
+      </div>
+      <p>A and B follow the centerline. C and D use vertical heights. E spans the roof moldings. Select a check to see its section.</p>
+      <p>CVS row 490 groups SE, GT and GTD sedans. GTP coverage is uncertain. The source rounds to whole centimetres.</p>
+      <a href="https://carsp.ca/en/news-and-resources/safety-sources/canadian-vehicle-specifications/">Canadian vehicle specifications ↗</a>
+    </div>
+  </div>
+  <details id="surrounds">
+    <summary>Where the glass ends · compare bumper distances</summary>
+    <div class="row glassChoices">
+      <h3 id="edgeTitle"></h3>
+      <div class="toggle" role="group" aria-label="Centerline detail">
+        <button id="edgeA" aria-pressed="false">A · Front</button>
+        <button id="edgeB" aria-pressed="true">B · Rear</button>
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <svg id="edgePlot" viewBox="0 0 640 293" role="img" aria-label="Glass, band, seal and adjoining panels in the center plane"></svg>
+        <div class="row legend glassLegend">
+          <span><i class="key cyan"></i> Glass</span>
+          <span><i class="key orange"></i> Dark band</span>
+          <span><i class="key seal"></i> Seal or trim</span>
+          <span><i class="key dashed"></i> CVS station</span>
+        </div>
+        <output id="edgeRead" class="readout" aria-live="polite"></output>
+        <p id="edgeExplanation"></p>
+      </div>
+      <div>
+        <table id="edgePoints"><caption id="edgeCaption"></caption>
+          <thead><tr><th>Pick an edge</th><th>Distance</th><th>Δ vs CVS</th></tr></thead><tbody></tbody>
+        </table>
+        <p id="edgeNote"></p>
+        <button id="saveEdges">Save both sections · JSON ↓</button>
+      </div>
+    </div>
+    <p>Tap the plot to select the nearest marked vertex or choose a row. A return is the folded edge of the panel. A crest is the high point near that edge. Distances run parallel to the car from the painted bumper center.</p>
+    <p id="compilations"></p>
+    <a href="https://open.canada.ca/data/dataset/913f8940-036a-45f2-a5f2-19bde76c1252/resource/15dd7a58-f8c1-4ff0-84bf-200198ea17fb/download/guide_to_the_canadian_vehicle_specifications_databaseen.pdf">Canadian measurement guide · sections 3, 4.6 and 4.7 ↗</a>
+  </details>
+  <details id="glazing">
+    <summary>Measure the windshield and rear glass along and across the car</summary>
+    <div class="row glassChoices">
+      <h3>Pane section at X = 0</h3>
+      <div class="toggle" role="group" aria-label="Centerline glass">
+        <button id="frontPane" aria-pressed="true">Windshield</button>
+        <button id="rearPane" aria-pressed="false">Rear glass</button>
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <svg id="panePlot" viewBox="0 0 640 305" role="img" aria-label="Glass and black border centerline from front to rear against the Canadian reference station"></svg>
+        <div class="row legend glassLegend">
+          <span><i class="key cyan"></i> Glass</span><span><i class="key orange"></i> Dark band</span>
+          <span><i class="key dashed"></i> CVS station</span>
+        </div>
+        <p id="projection"></p>
+        <label for="paneSection" id="paneLocation"></label>
+        <input id="paneSection" type="range" min="0" max="4" step="1" value="2">
+        <svg id="paneWidth" viewBox="0 0 640 165" role="img" aria-label="Lateral section of the exposed glass with a straight chord between its edges"></svg>
+        <p id="paneArc"></p>
+        <p>The white tick on the first chart marks the cut. Its position follows the center arc from the front edge. The lower chart shows a section perpendicular to the center chord at equal scale on both axes.</p>
+      </div>
+      <div>
+        <table id="paneData"><thead><tr><th>Reading</th><th id="readingUnits"></th></tr></thead><tbody></tbody></table>
+        <p id="partNumbers"></p>
+        <p>Catalog sizes describe replacement panes. The model omits glass hidden under trim. Coach Glass measures along both curves through the center. The NAGS method is unconfirmed. Even the choice of section changes the width.</p>
+        <a href="https://www.scribd.com/document/668415912/Catalogo-Nags-1990-1999-Stob">NAGS 1999, p. 135 ↗</a>
+        <a href="https://www.citsa.com.mx/admin/NAGS/Catalogo_NAGS_2000-2005_%28STOB%29.pdf#page=120">NAGS 2005, pp. 120–121 ↗</a>
+        <a href="https://cdn.website-editor.net/e453b89d304b4e0da83b85de49360c62/files/uploaded/PONTIAC..pdf#page=9">Pontiac parts catalog, p. 9 ↗</a>
+        <a href="https://coachglass.com/how-to-measure-a-windshield/">Coach Glass method ↗</a>
+      </div>
+    </div>
+  </details>
+</section>
+<section aria-labelledby="photoTitle">
+  <div class="bar"><h2 id="photoTitle">1997 brochure comparison</h2><a href="https://xr793.com/wp-content/uploads/2017/02/1997-Pontiac-Grand-Prix.pdf#page=4">US brochure, page 4 ↗</a></div>
+  <div class="panel photo">
+    <div>
+      <div class="row legend"><span><i class="key orange"></i> Projected model</span><span><i class="dot"></i> Photo readings</span></div>
+      <svg id="plot" viewBox="0 0 780 260" role="img" aria-label="31 upper body contour readings and magnified differences"></svg>
+      <input type="range" min="0" max="30" id="column" aria-label="Photograph column">
+      <output id="pixelRead" class="readout"></output>
+    </div>
+    <div>
+      <h3>Upper silhouette</h3>
+      <div class="stats"><div><strong id="median"></strong> Median absolute error</div><div><strong id="max"></strong> Largest difference</div></div>
+      <p>Camera alignment used only the hubs and rims. Bars below the line put the model lower on the page. A fold, lens distortion and cropping can shift the apparent outline.</p>
+      <p id="yaw"></p>
+      <p>Pixel differences cannot determine the error in millimetres.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Left glass edges at 15 image columns</summary>
+    <table id="panes"><thead><tr><th>Pane</th><th>Top</th><th>Base</th><th>Height</th></tr></thead><tbody></tbody></table>
+    <p>Mean signed differences in image pixels. Negative edge values indicate a higher position. Positive height indicates a taller clear opening. The fixed pane has just two samples. Dark seals and reflections make its edge harder to read.</p>
+  </details>
+  <details>
+    <summary>Windshield and rear glass contours at 35 image rows</summary>
+    <table id="edgeTest"><thead><tr><th>Edge</th><th>Rows</th><th>Mean</th><th>Largest</th></tr></thead><tbody></tbody></table>
+    <p>Horizontal distances between the rightmost projected seal and the dark edge in the photograph. A shallow curve amplifies differences measured horizontally. The outermost windshield point agrees closely, but the surrounding curve diverges.</p>
+  </details>
+  <details id="overhead">
+    <summary>Overhead drawing on page 13 · 11 lateral stations</summary>
+    <div class="pair">
+      <div>
+        <div class="row legend glassLegend"><span><i class="key cyan"></i> Drawing</span><span><i class="key orange"></i> Model</span></div>
+        <svg id="plan" viewBox="0 0 640 245" role="img" aria-label="Top view comparing the painted hood, roof and trunk edges at eleven distances from the centerline"></svg>
+        <input id="planRow" type="range" min="0" max="10" step="1" value="0" aria-label="Distance from the centerline">
+        <output id="planRead" class="readout" for="planRow"></output>
+      </div>
+      <div>
+        <table id="planTable"><thead><tr><th>Paint edge</th><th>Drawing</th><th>Model</th><th>Δ</th></tr></thead><tbody></tbody></table>
+        <p id="planNote"></p>
+        <p>The cutaway is an illustration. Its red boundaries informed the roof trim, so this comparison cannot verify that trim. The hood and trunk edges are different landmarks from the Canadian glass measurements.</p>
+        <a href="https://xr793.com/wp-content/uploads/2017/02/1997-Pontiac-Grand-Prix.pdf#page=13">Overhead cutaway, page 13 ↗</a>
+        <button id="savePlan">Save all stations · JSON</button>
+      </div>
+    </div>
+  </details>
+</section>
+<section aria-labelledby="hubTitle" id="hubPanel" hidden>
+  <div class="bar">
+    <h2 id="hubTitle">Front hub and rotor</h2>
+    <div class="choices">
+      <label for="hubSide">Wheel</label>
+      <select id="hubSide"><option value="L">Left</option><option value="R">Right</option></select>
+    </div>
+  </div>
+  <div class="panel photo">
+    <div>
+      <div class="row legend"><span><i class="key cyan"></i> Hub flange</span><span><i class="key orange"></i> Rotor web</span></div>
+      <svg id="stack" viewBox="0 0 640 206" role="img" aria-label="Axial distances outward from the wheel center plane at the selected hub section"></svg>
+      <input id="sample" type="range" min="0" step="1" value="0" aria-label="Axial section around the hub">
+      <output id="sampleRead" class="readout" for="sample"></output>
+    </div>
+    <div>
+      <h3 class="warn">Mounting surfaces unresolved</h3>
+      <div class="stats"><div><strong id="overlap"></strong> Model overlap</div><div><strong id="tested"></strong> Samples with overlap</div></div>
+      <p>Both references use the same wheel center. The provisional flange occupies the same space as the estimated rotor web. REVision keeps the two studies separate.</p>
+      <p id="centering"></p>
+      <p>The diagram uses the unposed display meshes. The cradle uses a 0.1 mm grid. Physical fit requires measured parts and mounting faces.</p>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="filesTitle">
+  <div class="bar"><h2 id="filesTitle">Local files and evidence</h2></div>
+  <div class="panel files">
+    <div><h3>Original-resolution study</h3><p id="native"></p>
+      <a href="Grand-Prix-1997-GTP-Sedan-Native.zip" download>Native package ↓</a> <a href="1997-Grand-Prix-GTP-sedan.glb" download>Assembled GLB ↓</a></div>
+    <div><h3>Wheel and brake references</h3><p>Both rotors and the black wheel nut cover are editable references. The cover has a smooth opening. Profiles and positions are estimated.</p>
+      <a href="CAD-02/GP97-front-rotor-visual-reference.step" download>Front rotor ↓</a>
+      <a href="CAD-02/GP97-rear-rotor-visual-reference.step" download>Rear rotor ↓</a>
+      <a href="Cap-01/GP97-wheel-nut-cover-visual-reference.step" download>Cover ↓</a></div>
+    <div><h3>Inspection record</h3><p>The report contains the camera settings, numerical comparisons, native part bounds and export checks. The reference photographs remain at their source.</p>
+      <a href="Inspection.json" download>Report ↓</a> <a href="Intersections.json" download>Intersections ↓</a>
+      <a href="../../../docs/grand-prix.md">Modeling notes ↗</a></div>
+  </div>
+</section>
+<footer><span>REVision &nbsp; / &nbsp; Local visual study</span><span id="revision"></span></footer>
+</main>
+<script id="data" type="application/json">/* CONTENT */</script>
+<script>/* LOGIC */</script>
+</body>
+</html>
