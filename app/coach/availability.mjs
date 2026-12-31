@@ -63,12 +63,56 @@ function grandPrixSedan(fleet, car, variant, option) {
   );
 }
 
+// A local exterior review names one catalog application. Even cars with the
+// same profile and tire need their own review before a study can be shared.
+export function reviewTarget(fleet, table) {
+  if (!table?.target) return null;
+  const t = table.target;
+  const matches = [];
+  for (const car of fleet) {
+    if (
+      car.record ||
+      car.make !== t.make ||
+      car.model !== t.model ||
+      car.year !== t.year ||
+      car.origin !== t.origin
+    )
+      continue;
+    for (const variant of car.variants) {
+      if (
+        variant.trim === t.trim &&
+        variant.engine === t.engine &&
+        variant.transmission === t.transmission &&
+        variant.body === t.body &&
+        variant.exterior?.bodies?.[t.body] === t.profile &&
+        variant.exterior?.wheel?.code === t.tire
+      )
+        matches.push({ car, variant });
+    }
+  }
+  if (matches.length !== 1) return null;
+  const match = matches[0];
+  return match.variant.asset || match.variant.exteriorStudy ? null : match;
+}
+
 // The library and Garage must agree on the best supported geometry. A swap
 // host is not, by itself, evidence that a complete vehicle is available.
-export function availability(fleet, car, variant, option) {
+export function availability(fleet, car, variant, option, table = null) {
   const detail = detailedBody(fleet, car, variant, option);
   const cradle = variant.asset === 'w97' && hasAssembly(car, variant);
   const grandPrix = grandPrixSedan(fleet, car, variant, option);
+  if (
+    table?.target &&
+    !grandPrix &&
+    !detail &&
+    !cradle &&
+    option?.id === table.target.profile &&
+    option.body === table.target.body
+  ) {
+    const target = reviewTarget(fleet, table);
+    if (target?.car === car && target.variant === variant)
+      return { detail, grandPrix, cradle, review: table, placeholder: false, label: 'Exterior study' };
+  }
   const placeholder = !!option && !detail && !grandPrix;
   const label = grandPrix
     ? variant.exteriorStudy === grandPrixAssemblyId
@@ -86,10 +130,10 @@ export function availability(fleet, car, variant, option) {
 
 // A placeholder can only be requested explicitly for this selection. A new
 // selection, a missing rig or a failed load must never trigger one implicitly.
-export function garageMode({ detail, grandPrix, cradle, placeholder }, request) {
+export function garageMode({ detail, grandPrix, review, cradle, placeholder }, request) {
   if (request === 'dimensions') return 'dimensions';
   if (request === 'frame' && cradle) return 'frame';
-  if (detail || grandPrix) return request === 'study' ? 'study' : 'model';
+  if (detail || grandPrix || review) return request === 'study' ? 'study' : 'model';
   if (request === 'placeholder' && placeholder) return 'placeholder';
   return cradle ? 'frame' : 'dimensions';
 }

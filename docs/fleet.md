@@ -7,6 +7,10 @@
 3. Expand Buick and Pontiac H-body coverage. The 1992 LeSabre Custom and Limited are the first community request. Keep them distinct from the 1997 facelift and 2000 redesign.
 4. Continue with well documented 3800 applications. Check the model, year, market, engine and body before carrying over dimensions.
 
+## Buick Regal
+
+The first local exterior study covers the US 1997½ Regal GS, a four-door L67 application. It has low confidence and is available in a separate Garage review build. Public coverage and model downloads are unchanged. Keep the LS and other years separate until their visible differences and dimensions have been checked. The authoring workspace includes the evidence and checks in `docs/regal.md`.
+
 ## Later requests
 
 - **2004–05 Chevrolet Impala SS rear bumper.** Deferred to a later pass. Identify the requested cover, lower trim and any aftermarket kit first. Separate factory attachment evidence from appearance references. There is no replacement part file for this request yet.

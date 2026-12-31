@@ -46,6 +46,14 @@ Only an explicitly supplied [local study](grand-prix-assembly.md) enables these 
 
 In an isolated checkout, only one of 572 body choices qualified for either input. The two native ZIPs round-tripped through the Garage action. Assembled GLB geometry matched the independent exports. Check the study, displayed offsets and confidence separately. Wiper alternatives, grouped roof and glass dimensions, estimated hub depth, interior structure and mechanical fit still need application-specific evidence. Captures and exports must not inherit a scale check from another car.
 
+### Regal GS exterior comparison
+
+A dedicated Garage review build can attach a single native exterior to one application. Match market, year, model, trim, body, engine, transmission, profile and tire. Reject ambiguous targets and existing stock assets. Keep the authoring files and model payload out of default builds and downloads.
+
+Revision 2.1 covers the US 1997½ Buick Regal GS sedan. Its brochure and manual agree on a 109 in wheelbase but differ on length by 1.7 in. The study uses the GS brochure. All 25 layer exports and the assembled model retained the original positions and triangle indices. Offline checks covered photo alignment, switching cars, missing data and retry. Surfaces, loaded height, wheel offset, hidden structure and engine placement still need measurements.
+
+[Issue #3](https://github.com/Officialsparxx/REVision/issues/3) describes a separate 1998 GS study. Both studies use the front hub midpoint and the same drawing axes. Keep the original datums and compare each body against the same fresh evidence before choosing a shared master. The 1997 study has no application to the LS or any other year pending review.
+
 ### Distribution planning
 
 The owner requested **Download full sized version** for the selected model. [Model downloads](model-downloads.md) use an explicit per-body package ID. Both US 1997 Riviera trims share the same stock package with L67 and L36 alternatives. Other years can display a clearly named reference only when the shared exterior is actually in use. Cut, GT Wide, personal work, Swap Bench and the research index stay out of this ZIP. Hardware keeps the STEP solid and GLB remains a separate visible-layer export.

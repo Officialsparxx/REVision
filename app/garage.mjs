@@ -43,7 +43,8 @@ import {cabinRevision,cabinSelection,chooseStack,hasTape,interiorViews,supportsC
 import {cabinControls} from './cabin-controls.mjs';
 import {selectStorage} from './coach/console-storage.mjs';
 import {changeReading,hasMediaControls} from './coach/delco.mjs';
-import {availability, garageMode} from './coach/availability.mjs';
+import {availability, garageMode, reviewTarget} from './coach/availability.mjs';
+import {exportReview, finishes, isolateReview, reviewConfig, reviewFrame, reviewModel} from './coach/exterior-review.mjs';
 import {grandPrixView, gpOptions, gpPaint, reassembleGrandPrix} from './coach/grand-prix.mjs';
 import {grandPrixControls} from './grand-prix-controls.mjs';
 import {profileUses,yearRanges} from './coach/profiles.mjs';
@@ -81,11 +82,13 @@ const reference95 = link.get('reference') === '1995-Tape' ? 'tape' : link.get('r
 const validView = Object.hasOwn(interiorViews({cabin95:reference95},info.geometry.stock), initialCabin);
 const supportsReference = reference95 === 'tape' ? supportsTape95 : supportsCD95;
 const initialCar = reference95 && validView && fleet.find(c => c.variants.some(v => supportsReference(info.geometry.stock,c,v)));
+const reviewStart = reviewTarget(fleet, info.geometry.review);
 const startGP = info.geometry.gp97 && (!info.geometry.stock || link.has('grand-prix')) &&
   fleet.find(c=>c.variants.some(v=>v.exteriorStudy===info.geometry.gp97.packId));
-let car = initialCar || startGP || fleet[0],
+let car = initialCar || startGP || reviewStart?.car || fleet[0],
   variant = initialCar ? car.variants.find(v => supportsReference(info.geometry.stock,car,v))
-    : startGP ? car.variants.find(v=>v.exteriorStudy) : car.variants[0],
+    : startGP ? car.variants.find(v=>v.exteriorStudy) : reviewStart?.variant || car.variants[0],
+  reviewState = reviewConfig(),
   mode = 'model',
   form = !initialCar && startGP ? 'Sedan' : '',
   gp = gpOptions(info.geometry.gp97),
@@ -125,6 +128,7 @@ function pick(c,v=c.variants[0],choice) {
   if(!sameModel) form='';
   gp=gpOptions(info.geometry.gp97);
   coach={paint:sameModel?coach.paint:c.make==='Pontiac'?2:3,spread:0,hidden:new Set()};
+  reviewState = reviewConfig();
   car = c;
   variant = v;
   delete body.frontPlate;
@@ -132,7 +136,7 @@ function pick(c,v=c.variants[0],choice) {
   if (!supportsCD95(info.geometry.stock,car,variant)) chooseStack(body,false);
   delete body.consolePose;
   if(choice)form=choice.body;
-  const {detail}=availability(fleet,car,variant,bodyOptions().option);
+  const {detail,review}=availability(fleet,car,variant,bodyOptions().option,info.geometry.review);
   configureBody(body,info.geometry,car,variant,detail);
   if(detail){
     if(!previousDetail){
@@ -147,7 +151,7 @@ function pick(c,v=c.variants[0],choice) {
     if(!previousDetail || (!keepDetails && body.isolated))isolateBody(body,detail.shared,'all');
     else reconcileBody(body,detail.shared);
   }
-  mode=detail&&keepDetails?'study':choice?.placeholder?'placeholder':'model';
+  mode=(detail||review)&&keepDetails?'study':choice?.placeholder?'placeholder':'model';
   reference=choice?.index??0;
   tx = 'original';
   rerender();
@@ -240,10 +244,11 @@ function layers(active, map) {
   const flags = Object.entries(map).map(([id, label]) =>
     check(label, !active.hidden.has(id), (on) => {
       if(active===body){body.isolated=null;delete body.cabinView;}
+      if(active===reviewState)reviewState.isolated=null;
       if (on) active.hidden.delete(id);
       else active.hidden.add(id);
       // Keep the presets and the wheel / brake action in sync with manual selections.
-      if(active===body&&mode==='study')rerender();
+      if((active===body||active===reviewState)&&mode==='study')rerender();
       else if(active===coach && ['softTop','sideGlass','frontLeft','frontRight','rearLeft','rearRight'].includes(id))rerender();
       else stage.update(true);
     })
@@ -255,6 +260,7 @@ function layers(active, map) {
       'Show all layers',
       () => {
         if(active===body){body.isolated=null;delete body.cabinView;}
+        if(active===reviewState)reviewState.isolated=null;
         active.hidden.clear();
         rerender();
       },
@@ -286,7 +292,7 @@ function paint(config=body, choices=paintOptions) {
   });
   return group;
 }
-function runningGear({wheel}){
+function runningGear({wheel},review){
   const tire=tireSize(wheel.code);
   const sources=new Set(wheel.refs);
   const lines=[
@@ -311,12 +317,13 @@ function runningGear({wheel}){
   }
   return details('Wheels and brakes',list(lines),
    small('One representative tire option. The diameter comes from the size code. Actual tire shape, wheel offset and clearance require separate checks.'),
+   review?small('The visible wheel has nine openings and a dark backing. The brake references below are separate catalog examples.') :
    small(wheel.brakes?'Hide a wheel to see its brake. Only listed brake dimensions constrain the shape. Calipers, castings and mounting depths are illustrative.':'Hardware shown behind the wheels is illustrative. Brake dimensions have not been assigned.'),
    wheel.note?small(wheel.note):null,
    wheel.brakeNote?small(wheel.brakeNote):null,
    links([...sources].map(k=>info.fleet.sources[k])));
 }
-function information(group,option) {
+function information(group,option,review) {
   const v = variant,
     ref = group[reference] || group[0],
     d = ref?.dims || {};
@@ -340,7 +347,7 @@ function information(group,option) {
       ['Catalog codes', v.ident],
     ]),
     v.note ? small(v.note) : null,
-    option?runningGear(option):null,
+    option?runningGear(option,review):null,
     option?rotorReferences(car):null,
     rideButton(car,option,ref),
     transmissionButton(car,v),
@@ -538,20 +545,53 @@ function exterior(detail, assembly, interior) {
   if (showBody) panel.classList.add('bodyControls');
   return panel;
 }
-function partPicker(detail) {
- const items=Object.entries(availableLayers(body,detail.shared));
- const visible=items.filter(([id])=>!body.hidden.has(id));
+function layerPicker(cfg,names,choose) {
+ const items=Object.entries(names);
+ const visible=items.filter(([id])=>!cfg.hidden.has(id));
  const value=visible.length===items.length?'all':visible.length===1?visible[0][0]:'selection';
  const options=[['all','Complete assembly'],...items];
  if(value==='selection')options.push(['selection',visible.length+' visible groups']);
  return label('Isolate part',select('Isolate part',options,value,id=>{
    if(id==='selection')return;
-   isolateBody(body,detail.shared,id);
-   if(id==='inside'&&info.geometry.stock.cabin===cabinRevision)body.cabinView='cockpit';
+   choose(id);
    rerender();
  }));
 }
-function profileInfo(opt,detail,sedan){
+function partPicker(detail) {
+ return layerPicker(body,availableLayers(body,detail.shared),id=>{
+   isolateBody(body,detail.shared,id);
+   if(id==='inside'&&info.geometry.stock.cabin===cabinRevision)body.cabinView='cockpit';
+ });
+}
+function reviewControls(table,option,assembly) {
+ const cfg=reviewState;
+ const reset=button('Reassemble',()=>{cfg.spread=0;rerender();},'inline','reset');
+ const save=button('Export visible parts · GLB',()=>{
+   try{
+     const blob=exportReview(stage.visibleAssembly('review'),cfg,table);
+     const name=['REVision',car.year,car.make,car.model,variant.trim,'exterior-study',cfg.isolated].filter(Boolean).join('-');
+     download(name+'.glb',blob,'model/gltf-binary');
+   }catch(error){explain(error);}
+ });
+ const studying=mode==='study';
+ const panel=section(
+   div('spread',title(studying?'Body study':'Exterior',3,'layers'),reset),
+   small('Stock appearance study · Estimated surfaces. Cabin and powertrain omitted. Fit remains unverified.'),
+   assembly.amount,
+   studying?layerPicker(cfg,table.layers,id=>isolateReview(cfg,table,id)):null,
+   details(el('span','summaryName',ico('eye'),'Visible layers'),layers(cfg,table.layers)),
+   studying?details(el('span','summaryName',ico('download'),'Use in Blender'),save,
+     small('Visible surfaces in assembled positions, in metres. The origin is midway between the front hubs.')):null,
+   studying?photoButton(car,variant,option,null,null,{camera:reviewFrame(table),status:'Exterior study'}):null,
+   details('Model and sources',small(table.configuration+'.'),small(table.reference.note),
+     list(Object.entries(table.nominalMM).map(([k,v])=>[dimNames[k],length(v,2)])),
+     small('Wheel offset is unknown. Loaded height and seams are estimates. Changing the diagram leaves the model unchanged.'),
+     links([info.fleet.sources[table.reference.source],...table.sources.map(([label,key])=>[label,info.fleet.sources[key][1]])]))
+ );
+ panel.classList.add('bodyControls');
+ return panel;
+}
+function profileInfo(opt,detail,sedan,review){
  if(!opt)return null;
  const uses=profileUses(fleet,opt.id);
  const years=yearRanges(uses.map(row=>row.car.year));
@@ -559,6 +599,7 @@ function profileInfo(opt,detail,sedan){
  return details(uses.length>1?'Shared body · '+years:'Body profile · '+years,
    small(opt.spec.name+' · '+uses.length+' selection'+(uses.length===1?'':'s')),
    sedan?small('Only the US 1997 GTP sedan uses this ' + info.geometry.gp97.status.toLowerCase() + '. The shared profile below describes schematic views.'):
+   review?small('The exterior study applies only to this year and trim. The shared profile below is a separate proportion guide.'):
    detail?small('The detailed 1997 Riviera retains its original project coordinates. Year-specific tables are kept separately.'):
      small('Only an emergency placeholder is available for the exterior. Its panels and part positions are estimates.'),
    base?small('Shares controls with '+info.profiles[base.from].name+'. '+base.reason):null,
@@ -698,8 +739,8 @@ export function startGarage(go,retainDetailedView=false) {
     ref = group[reference] || group[0];
   const d = ref?.dims || {},
     diagram = canShowDimensions(d);
-  const models = availability(fleet,car,variant,option);
-  const { detail, cradle, grandPrix: sedan, placeholder } = models;
+  const models = availability(fleet,car,variant,option,info.geometry.review);
+  const { detail, cradle, grandPrix: sedan, review, placeholder } = models;
   configureBody(body,info.geometry,car,variant,detail);
   if (initialCabin) {
     if (detail && info.geometry.stock.cabin === cabinRevision && validView && (!reference95 || initialCar)) {
@@ -719,7 +760,7 @@ export function startGarage(go,retainDetailedView=false) {
   }
   mode = garageMode(models, mode);
   const useBody = mode === 'placeholder';
-  const useStudy = !!(detail || cradle || sedan) && mode !== 'dimensions' && !useBody;
+  const useStudy = !!(detail || cradle || sedan || review) && mode !== 'dimensions' && !useBody;
   const level = useBody ? 'Emergency placeholder' : mode === 'frame' ? 'Front cradle study' : useStudy ? models.label
     : diagram ? 'Dimensions only' : 'Catalog only';
   $('eyebrow').replaceChildren(
@@ -741,20 +782,21 @@ export function startGarage(go,retainDetailedView=false) {
   dock.replaceChildren();
   const downloadControl = vehicleDownload(car, variant, option?.body || variant.body, detail, useStudy || useBody);
   const panel = [pickers(choices, option, downloadControl)];
-  if (detail || cradle || sedan) {
+  if (detail || cradle || sedan || review) {
     const modes = segment(
       'Display mode',
       [
-        ...(detail || sedan ? [['model', 'Car', 'cube'], ['study', 'Body study']] : []),
+        ...(detail || sedan || review ? [['model', 'Car', 'cube'], ['study', 'Body study']] : []),
         ...(cradle ? [['frame', 'Front frame', 'cube']] : []),
         ...(diagram ? [['dimensions', 'Dimensions', 'ruler']] : []),
       ],
       mode,
       (v) => {
-        const restore=detail&&v==='model'&&body.isolated;
-        if(restore)isolateBody(body,detail.shared,'all');
+        const restore=v==='model'&&(review?reviewState.isolated:detail&&body.isolated);
+        if(restore&&review)isolateReview(reviewState,review,'all');
+        else if(restore)isolateBody(body,detail.shared,'all');
         if(sedan && v==='model')reassembleGrandPrix(gp);
-        const keep=!restore&&!!detail&&mode!=='dimensions'&&v!=='dimensions'&&stage.showing('riviera');
+        const keep=!restore&&!!(detail||review)&&mode!=='dimensions'&&v!=='dimensions'&&stage.showing(review?'review':'riviera');
         mode = v;
         preservePanel($('inspector'),()=>startGarage(undefined,keep));
       }
@@ -797,6 +839,11 @@ export function startGarage(go,retainDetailedView=false) {
       startView:gp.only.startsWith('study.')?initial:null,
     }),cockpit?['interior','instruments',...stage.carViews]:stage.bodyViews);
     if(supported)panel.push(benchControls());
+  }else if (useStudy && review) {
+    const assembly = assemblyControls(reviewState, 82, 'Assembly', 'Separate exterior parts');
+    panel.push(reviewControls(review,option,assembly));
+    dock.append(assembly.toggle,paint(reviewState,finishes(review)));
+    if(!retainDetailedView)stage.show('review',['review'],lib=>reviewModel(lib,reviewState,review),stage.bodyViews);
   }else if (useStudy) {
     const assembly = detail ? null : assemblyControls(frame, 85, 'Cradle view', 'Separate systems');
     const inside = detail && cabinSelection(body);
@@ -831,7 +878,7 @@ export function startGarage(go,retainDetailedView=false) {
     panel.push(
       section(
         title('Dimension guide', 3, 'ruler'),
-        measureButton(car,variant,detail?null:option,ref,sedan?info.geometry.gp97:null),
+        measureButton(car,variant,detail||review?null:option,ref,sedan?info.geometry.gp97:null),
         profilePicker(group, ref),
         note(
           plot!==d?'The front overhang is derived from the two Canadian overhangs and the selected wheelbase and length. The remaining lines use the selected table.':
@@ -851,8 +898,8 @@ export function startGarage(go,retainDetailedView=false) {
     panel.push(
       section(status('Catalog only', true), txt('No vehicle geometry is assigned to this configuration.'))
     );
-  if(option)panel.push(section(profileInfo(option,detail,sedan)));
-  panel.push(information(group,option));
+  if(option)panel.push(section(profileInfo(option,detail,sedan,review)));
+  panel.push(information(group,option,review));
   if (supported && detail)
     panel.push(
       section(

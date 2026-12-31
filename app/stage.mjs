@@ -93,7 +93,7 @@ function initialize() {
   const canvas = document.createElement('canvas');
   // Native assemblies can exceed 20 million visible triangles. Request the
   // faster adapter when available without changing the selected geometry.
-  const powerPreference = info.geometry.stock?.nativeSurfaces ? 'high-performance' : 'low-power';
+  const powerPreference = info.geometry.stock?.nativeSurfaces || info.geometry.review?.nativeSurfaces ? 'high-performance' : 'low-power';
   const options = { alpha: true, antialias: true, powerPreference };
   const context = canvas.getContext('webgl2', options);
   if (!context)
@@ -627,6 +627,7 @@ async function exportView() {
   if (captureLogo.complete && captureLogo.naturalWidth)
     ctx.drawImage(captureLogo, pad, h - (footer + logoHeight) / 2, logoHeight * 5.08, logoHeight);
   const remark =
+    active.id === 'review' ? 'Exterior study · Estimated surfaces. No verified fit or clearance.' :
     active.id === 'diagram'
       ? 'Reference dimensions only. Layout offsets are illustrative.'
       : active.id === 'exterior'
@@ -792,7 +793,7 @@ export function projectPair(id, frames, bounds, angle, w, h) {
 }
 
 export function projectExterior(pose, target) {
-  const detailed = showing('riviera') || showing('gp97');
+  const detailed = showing('riviera') || showing('gp97') || showing('review');
   if (!detailed && (!active?.root || active.id !== 'exterior' || lost))
     throw Error('Reopen the 3D body before aligning a photo.');
   const lens = new T.PerspectiveCamera(pose.vfov, pose.aspect, 0.03, 300);
