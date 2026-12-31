@@ -48,7 +48,7 @@ export const carViews = ['quarter', 'front', 'side', 'other', 'aft', 'rear', 'ab
 export const bodyViews = [...carViews, 'hoodDetail', 'trunkDetail'];
 export const interiorViews = ['interior', ...carViews];
 export const partViews = ['detail', 'above', 'front', 'side', 'other', 'rear', 'below', 'axon'];
-const viewDir = (key) => vec(...directions[key].slice(1)).normalize();
+const viewDir = (key) => vec(...(active?.poses?.[key] ? directions.interior : directions[key]).slice(1)).normalize();
 const unitY = vec(0, 1, 0);
 let active,
   library,
@@ -238,7 +238,7 @@ export async function show(id, files, build, viewSet = carViews, preferred = vie
     $('loading').hidden = true;
     populate(
       $('view'),
-      viewSet.map((k) => [k, directions[k][0]]),
+      viewSet.map((k) => [k, active.poses?.[k]?.label || directions[k][0]]),
       active.startView || (active.interior || !viewSet.includes(previous) ? preferred : previous)
     );
     resize();
@@ -338,6 +338,8 @@ function fitInterior(pose) {
 function fit(dir) {
   if (!active || !width || !height) return;
   manualFraming = false;
+  const pose = active.poses?.[$('view').value];
+  if (pose) return fitInterior(pose);
   if (active.interior && $('view').value === 'interior') return fitInterior(active.interior);
   if (active.instruments && $('view').value === 'instruments') return fitInterior(active.instruments);
   if (camera.isPerspectiveCamera) {
@@ -627,7 +629,7 @@ async function exportView() {
   if (captureLogo.complete && captureLogo.naturalWidth)
     ctx.drawImage(captureLogo, pad, h - (footer + logoHeight) / 2, logoHeight * 5.08, logoHeight);
   const remark =
-    active.id === 'review' ? 'Exterior study · Estimated surfaces. No verified fit or clearance.' :
+    active.id === 'review' ? (active.reviewLabel || 'Exterior study') + ' · Estimated surfaces. No verified fit or clearance.' :
     active.id === 'diagram'
       ? 'Reference dimensions only. Layout offsets are illustrative.'
       : active.id === 'exterior'

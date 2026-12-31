@@ -1,0 +1,105 @@
+{
+  "method": "Manual landmarks, approximate pixels from top left. Wheel centers and outer rim limits [center x, center y, left, top, right, bottom] register each camera under a soft horizon assumption. Arch marks refer to the high cut edge inside the flare. Points are independent comparisons within each camera fit. Rim lips, pose, slope, tire deflection and lens distortion are uncertain. LS views informed revisions. The LTZ image is held out from body tuning.",
+  "images": [
+    {
+      "source": "ls",
+      "locator": "Gallery photo 3, right side, large view",
+      "size": [1440, 960],
+      "code": "1LS",
+      "side": "R",
+      "front": [1187, 608, 1120, 542, 1260, 678],
+      "rear": [315, 624, 243, 557, 383, 694],
+      "points": {
+        "roof": [null, 254],
+        "glassFront": [1027, 422],
+        "glassRear": [329, 379],
+        "glassHigh": [null, 271],
+        "lampRear": [1277, 434],
+        "lampFront": [123, 394],
+        "pullFront": [738, 463],
+        "pullRear": [428, 446],
+        "doorTop": [646, 273],
+        "fuel": [200, 458],
+        "archFront": [null, 488],
+        "archRear": [null, 502],
+        "fin": [null, 251],
+        "nose": [
+          1425,
+          null
+        ],
+        "tail": [
+          17,
+          null
+        ]
+      },
+      "focalPx": [1500, 1250, 2150],
+      "horizon": 265
+    },
+    {
+      "source": "ls",
+      "locator": "Gallery photo 9, left side, large view",
+      "size": [1440, 960],
+      "code": "1LS",
+      "side": "L",
+      "front": [225, 600, 155, 533, 291, 668],
+      "rear": [1103, 633, 1031, 565, 1176, 705],
+      "points": {
+        "roof": [null, 248],
+        "glassFront": [382, 416],
+        "glassRear": [1092, 382],
+        "glassHigh": [null, 269],
+        "lampRear": [141, 427],
+        "lampFront": [1309, 402],
+        "pullFront": [667, 461],
+        "pullRear": [984, 450],
+        "doorTop": [769, 270],
+        "archFront": [null, 481],
+        "archRear": [null, 509],
+        "fin": [null, 249],
+        "nose": [
+          16,
+          null
+        ],
+        "tail": [
+          1427,
+          null
+        ]
+      },
+      "focalPx": [1500, 1250, 2150],
+      "horizon": 265
+    },
+    {
+      "source": "check",
+      "locator": "Right side, LTZ 2.0T listing, apparent five-spoke 19-inch reference. Package unverified.",
+      "size": [1008, 756],
+      "code": "2LZ-EE",
+      "side": "R",
+      "front": [822, 461, 766, 408, 885, 518],
+      "rear": [225, 477, 167, 426, 278, 533],
+      "focalPx": [1040, 820, 1500],
+      "horizon": 203,
+      "points": {
+        "roof": [null, 224],
+        "glassFront": [708, 334],
+        "glassRear": [226, 314],
+        "glassHigh": [null, 237],
+        "lampRear": [883, 336],
+        "lampFront": [88, 328],
+        "pullFront": [506, 366],
+        "pullRear": [296, 360],
+        "doorTop": [442, 239],
+        "fuel": [141, 371],
+        "archFront": [null, 378],
+        "archRear": [null, 399],
+        "nose": [
+          977,
+          null
+        ],
+        "tail": [
+          30,
+          null
+        ]
+      }
+    }
+  ]
+}

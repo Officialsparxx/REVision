@@ -1091,6 +1091,37 @@ details[open] > summary::after {
 .swatches [aria-pressed='false'] svg {
   visibility: hidden;
 }
+/* Keep long trim-specific palettes and the assembly controls below the camera bar. */
+@container viewport (max-width: 479px) {
+  #display #dock:has(.reviewFinishes) {
+    bottom: 10px;
+    gap: 7px;
+  }
+  #dock:has(.reviewFinishes) .display {
+    display: grid;
+    gap: 2px;
+  }
+  #dock:has(.reviewFinishes) .display button {
+    min-height: 25px;
+    padding: 3px 10px;
+  }
+  #dock .reviewFinishes {
+    display: grid;
+    grid-template-columns: repeat(4, 24px);
+    gap: 7px 12px;
+    padding: 0 7px 0 13px;
+  }
+  #dock .reviewFinishes:has(button:nth-child(9)) {
+    grid-template-columns: repeat(5, 24px);
+  }
+  #dock .reviewFinishes:not(:has(button:nth-child(7))) {
+    grid-template-columns: repeat(3, 24px);
+  }
+  #dock .reviewFinishes button {
+    height: 24px;
+    width: 24px;
+  }
+}
 .help {
   position: absolute;
   display: flex;

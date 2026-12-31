@@ -342,8 +342,8 @@ def reviewed_stock(path):
     return models, blobs, tables, result
 
 
-def add_exterior_review(fleet, table, payload):
-    """Bind one authored, static visual study to one selection in a local review build."""
+def bind_review(fleet, table):
+    """Bind each authored alternative to exactly one non-stock selection."""
     target = table["target"]
     matches = [
         (c, v) for c in fleet["cars"] for v in c["variants"]
@@ -355,13 +355,70 @@ def add_exterior_review(fleet, table, payload):
     if (len(matches) != 1 or matches[0][1].get("asset") or matches[0][1].get("exteriorStudy")
             or table.get("requires")):
         raise ValueError("Expected one exact exterior review application without a stock model")
-    entries = table["entries"]
     report = table.get("assessment", {})
     if not all(report.get(k) for k in ("scope", "accuracy", "confidence", "basis", "limits")):
         raise ValueError("Missing exterior study accuracy and confidence assessment")
     if (table["layers"].keys() != table.get("separation", {}).keys()
             or table["layers"].keys() != table.get("layerNotes", {}).keys()):
         raise ValueError("The review layers, offsets and evidence notes must agree")
+    spec = table["reference"]
+    if spec["trims"] != [target["trim"]] or spec["source"] not in fleet["sources"]:
+        raise ValueError("Check the visual study dimension source")
+    if any(key not in fleet["sources"] for _, key in table["sources"]):
+        raise ValueError("Missing exterior study reference")
+    car, variant = matches[0]
+    car["dimensionSets"].insert(0, spec)
+    return variant
+
+
+def bind_review_family(fleet, profiles, table, catalog):
+    """An explicit local diagram and its applications cannot replace a catalog car."""
+    car, profile, key = catalog["car"], catalog["profile"], catalog["id"]
+    apps = table["applications"]
+    if (not apps or key in profiles or not profile.get("diagramOnly") or profile.get("detailFrom")
+            or profile.get("reuse") or car.get("record") or table.get("target")
+            or any(all(c[k] == car[k] for k in ("year", "make", "model", "origin")) for c in fleet["cars"])):
+        raise ValueError("Expected a new local exterior with an independent diagram")
+    # Copy the local dimension list. A second build must see the same input.
+    fleet["cars"].append(dict(car, dimensionSets=list(car["dimensionSets"])))
+    profiles[key] = profile
+    variants = car["variants"]
+    if (len(apps) != len(variants) or len({a["code"] for a in apps}) != len(apps)
+            or len({a["target"]["trim"] for a in apps}) != len(apps)):
+        raise ValueError("Every exterior alternative needs a unique catalog selection")
+    owners, covered = {}, set()
+    for entry in table["entries"]:
+        group = entry["group"]
+        finishes = entry.get("finishes", {entry["choice"]: entry["mat"]})
+        if (finishes.get(entry["choice"]) != entry["mat"]
+                or any(v not in table["palette"] or not v.startswith("review.") for v in finishes.values())):
+            raise ValueError("Check the exterior finish alternatives")
+        assignment = (entry["slot"], frozenset(finishes))
+        if not all(assignment) or owners.setdefault(group, assignment) != assignment:
+            raise ValueError("Ambiguous ownership of an exterior component")
+    for app in apps:
+        if (table.keys() & app.keys()) - {"vehicle"}:
+            raise ValueError("An application cannot override shared study data")
+        variant = bind_review(fleet, table | app)
+        exterior = variant["exterior"]
+        t, choices, wheel = app["target"], app["equipment"], exterior["wheel"]
+        if (variant not in variants or t["profile"] != key or variant.get("host")
+                or t["face"] != wheel["face"] or t["pcd"] != wheel["pcd"]
+                or choices != exterior["equipment"] or t["face"] != choices.get("wheels")):
+            raise ValueError("Check exterior equipment against the local catalog")
+        rows = [e for e in table["entries"] if choices.get(e["slot"]) in owners[e["group"]][1]]
+        if (len(rows) != app["selectedRows"] or sum(e["t"] for e in rows) != app["selectedFaces"]
+                or {e["slot"] for e in rows} != choices.keys()
+                or {e["group"].split("|")[2] for e in rows} != table["layers"].keys()):
+            raise ValueError("Incomplete exterior selection")
+        covered.update(e["group"] for e in rows)
+    if covered != owners.keys():
+        raise ValueError("Unassigned exterior surfaces")
+
+
+def add_exterior_review(fleet, table, payload, *, profiles=None, catalog=None):
+    """Check the complete native package once, including inactive rows."""
+    entries = table["entries"]
     if (not entries or table["units"] != "mm" or table["quality"] != "visual study"
             or table["axes"] != "X left, Y up, Z forward" or table["origin"] != "Midpoint of the front hubs"
             or table["nativeSurfaces"] != native_summary(entries)
@@ -376,17 +433,16 @@ def add_exterior_review(fleet, table, payload):
     if (table["bytes"] != sum(row_bytes(e) for e in entries) or len(gzip.decompress(payload)) != table["bytes"]
             or sha256(payload).hexdigest() != table["geometrySha256"]):
         raise ValueError("Exterior study geometry and metadata differ")
-    # The extra dimension set stays local to the study and to this trim.
-    spec = table["reference"]
-    if spec["trims"] != [target["trim"]] or spec["source"] not in fleet["sources"]:
-        raise ValueError("Check the visual study dimension source")
     for key, source in table.get("extraSources", {}).items():
         if key in fleet["sources"] or len(source) != 3 or not source[1].startswith("https://"):
             raise ValueError("Duplicate or invalid local review source")
         fleet["sources"][key] = source
-    if any(key not in fleet["sources"] for _, key in table["sources"]):
-        raise ValueError("Missing exterior study reference")
-    matches[0][0]["dimensionSets"].insert(0, spec)
+    if "applications" in table or catalog is not None:
+        if profiles is None or catalog is None or not table.get("applications"):
+            raise ValueError("A review family requires explicit local catalog data")
+        bind_review_family(fleet, profiles, table, catalog)
+    else:
+        bind_review(fleet, table)
 
 
 def generate(edition, bench, modules, archive=None, community_models=None, engine_study=None, stock_zip=None,
@@ -464,8 +520,10 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
             if "chassis" in bodies:
                 variant["note"] += " The provisional cradle is displayed separately. Clearance remains unresolved."
     if exterior_review is not None:
-        bodies["review"], assets["review"] = exterior_review
-        add_exterior_review(fleet, bodies["review"], assets["review"])
+        table, assets["review"] = exterior_review
+        bodies["review"] = dict(table)
+        catalog = bodies["review"].pop("localCatalog", None)
+        add_exterior_review(fleet, bodies["review"], assets["review"], profiles=profiles, catalog=catalog)
     if archive:
         registry = read(archive)
         check_private(registry)

@@ -1,0 +1,766 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2014,
+    "make": "Chevrolet",
+    "model": "Malibu",
+    "market": "US",
+    "trim": "LS 1LS · four-door sedan · FWD",
+    "engine": "2.5L LKW",
+    "transmission": "6T40 MNH"
+  },
+  "part": {
+    "name": "Eighth-generation facelift body and cabin study",
+    "number": "unknown",
+    "manufacturer": "Chevrolet",
+    "revision": "2014 US LS base appearance, as-built revision unknown",
+    "side": "both, filler on vehicle right"
+  },
+  "purpose": "styling",
+  "method": "parametric",
+  "datum": "Origin at the midpoint between front hub centers. X left, Y aft, Z up in mm. Road at estimated Z = −320 mm. Straight wheels, closed panels. Display separation excluded.",
+  "scope": "US exterior and estimated visible cabin. One stock-appearance shell. Trim overrides in applications.py. No motion, physical clearance or fabrication claims.",
+  "evidence": [
+    {
+      "id": "book",
+      "type": "diagram",
+      "url": "https://xr793.com/wp-content/uploads/2017/07/2014-Chevrolet-Malibu.pdf#page=13",
+      "locator": "Chevrolet US, September 2013. PDF pp. 5–7 LTZ cabin photos, p. 13 dimensions and LTZ obliques, p. 14 wheels and colors, p. 15 fabrics, pp. 16–17 equipment and packages. Photos include options. Colors are estimates. No 1LT premium color packages represented. Retail colors on 1FL and 2SA are illustrations."
+    },
+    {
+      "id": "press",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/3d43aace14a79b4d6c9d827e71840268791d32af1f4930b551499b19afc37233.pdf#page=6",
+      "locator": "Chevrolet Communications, 2014 Malibu, Specifications, General, Transmissions, Wheels / Tires and Dimensions. Six regular retail groups. The 2.5L transmission name conflicts with the later service bulletin. Use the bulletin."
+    },
+    {
+      "id": "cv",
+      "type": "catalog",
+      "url": "https://carsp.ca/en/news-and-resources/safety-sources/canadian-vehicle-specifications/",
+      "locator": "Transport Canada CVS 2026.1, SP2014 record 178, spe2014.csv line 179 including header, 4DR SEDAN LS/LT/LTZ. See also spe2015.csv lines 203–204 (MYR 14, including turbo). Guide §§4.6–4.12. Canadian group in cm. Transfer of its stations to US cars is an estimate. No Eco identified."
+    },
+    {
+      "id": "ls",
+      "type": "photo",
+      "url": "https://www.victorymotorsofcolorado.com/inventory/2014-chevrolet-malibu-ls/612900",
+      "locator": "Victory Motors of Colorado, gray 2014 LS. Gallery 1, 2, 5–7 and 10–12 for fascia curvature, lamps, right fuel flap and glazing. Ignore the optional bodyside strips, dealer marks, front bracket and any replacement trim. Side views 3 and 9 for projection comparisons. Camera intrinsics, damage and load unknown."
+    },
+    {
+      "id": "studio",
+      "type": "photo",
+      "url": "https://www.carsdirect.com/chevrolet/malibu/2014/pictures",
+      "locator": "CarsDirect 2014 LS, white front three-quarter USC40CHC111A021001_2 and silver rear three-quarter CDC_CC_B3B7B8_2014CHE011a. Reflector lamps, blank lower corners and rear lens inserts. Images show optional moldings and parking equipment."
+    },
+    {
+      "id": "profile",
+      "type": "photo",
+      "url": "https://www.groovecar.com/media/stock/images/color/2014/chevrolet/malibu/lt-4dr-sedan-w-1lt/2014-chevrolet-malibu-lt-4dr-sedan-w-1lt-atlantis-blue-metallic-side-large.jpg",
+      "locator": "EVOX Images via GrooveCar, 2014 US 1LT Atlantis Blue side. Hubs near (265,584) and (977,581) px on 1280 × 960. Estimated perspective. Side creases, glass, door cuts, pulls and lamp ends only."
+    },
+    {
+      "id": "trims",
+      "type": "catalog",
+      "url": "https://www.cars.com/research/chevrolet-malibu-2014/trims/",
+      "locator": "US model styles with engine, drive and transmission type. Includes limited ECO 2SA. Use the named styles, not the page headline count."
+    },
+    {
+      "id": "road",
+      "type": "report",
+      "url": "https://www.edmunds.com/chevrolet/malibu/2014/review/",
+      "locator": "Review and Trim levels. Small 2.4L eAssist run distinguished from Eco-badged 2.5L cars. Fog lamps and 17-inch wheels on the 2.4L. Sunroof on 2LZ."
+    },
+    {
+      "id": "eco",
+      "type": "catalog",
+      "url": "https://www.thecarconnection.com/specifications/chevrolet_malibu_2014",
+      "locator": "ECO w/2SA, 2.4L LUK, MHH. Exterior dimensions, P225/55R17. Lists 17 × 8.5 in. Catalog listings alone do not establish wheel width on an individual eAssist car."
+    },
+    {
+      "id": "withdrawn",
+      "type": "report",
+      "url": "https://www.greencarreports.com/news/1087614_2014-chevrolet-malibu-eco-mild-hybrid-canceled-base-model-equals-it-in-mpg",
+      "locator": "October 2013 cancellation report for eAssist. Production boundaries remain open. This does not reclassify the regular 2.5L cars."
+    },
+    {
+      "id": "service",
+      "type": "manual",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2015/SB-10057277-2361.pdf#page=1",
+      "locator": "GM service bulletin, p. 1, model and equipment lines explicitly give 2014 Malibu LKW with MNH, 6T40. Supersedes reliance on the press table's 6T45 description for this study."
+    },
+    {
+      "id": "gear",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2014-chevrolet-malibu/transmission_automatic/automatic_transmission_assembly.html",
+      "locator": "2014 assembly listing, body 69. GC/GD LTG with M7W, GB/GC/GD MNH with FXK, GC MHH with FXJ. Service codes identify combinations only."
+    },
+    {
+      "id": "rims",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2014-chevrolet-malibu/brakes_rear_axle_propeller_shaft_wheels_tires/wheels_wheel_covers.html",
+      "locator": "2014 wheels list R1H 9598666, R1U 9598668, Q48 23123754, PZJ 23123760 and Q68 9598210. Catalog candidates and service descriptions only. Exclude 16 × 6.5 alternatives and compact spares. Exact revisions and replacements unresolved."
+    },
+    {
+      "id": "faces",
+      "type": "catalog",
+      "url": "https://www.originalwheels.com/chevrolet-wheels/malibu2014rims.php",
+      "locator": "2014 rim images and size rows 5558, 5559A/B, 5560, 5561 and 5562. Five positions on 120 mm. Compare the faces with Chevrolet p. 14. No hub, nut or seat geometry inferred."
+    },
+    {
+      "id": "series",
+      "type": "manufacturer",
+      "url": "https://gsi.ext.gm.com/dealerworld/vincards/pdf/vincard14%20car%2008-13-13%20r1.4.pdf#page=21",
+      "locator": "GM 2014 car VIN card, 13 August 2013, revision 1.4 p. 21. Malibu positions 4–5 distinguish LS Fleet 1A, LS 1B, LT 1C/1E, Eco 1F, LT Turbo 1G and LTZ 1H/1J. Position 8 identifies three engines. Exclude 19 export. No individual VIN retained."
+    },
+    {
+      "id": "fleet",
+      "type": "manufacturer",
+      "url": "https://xr793.com/wp-content/uploads/2020/03/2014-GM-Fleet-Car-Truck-Guide.pdf#page=34",
+      "locator": "GM 2014 Car & Truck Guide pp. 34–35. 1FL basis, 2.5L, 6-speed automatic, projector halogens, power mirrors, 16-inch aluminum, P215/60R16 and sedan codes 1GB69, 1GC69, 1GD69. Earlier 191.3 in length conflicts with the 191.5 in retail and press specifications. The guide shows a 2013 image, excluded as a drawing reference."
+    },
+    {
+      "id": "fleetBuild",
+      "type": "catalog",
+      "url": "https://s3.amazonaws.com/cdn.autoipacket.com/data/137/1987/2047967876/vehbuildspecs/2047967876.20230707.010742-VBS-01.pdf#page=1",
+      "locator": "One public 2014 Malibu LS 1GB69 equipment record. 1FL, LKW, MNH, T4A halogen, D22, QW0 16-inch aluminum. No service equivalence inferred with R1H. A projector is shown per the fleet guide and the five-spoke face is only a visual reference."
+    },
+    {
+      "id": "incentives",
+      "type": "catalog",
+      "url": "https://www.automotive-fleet.com/articles/2014-my-fleet-incentives",
+      "locator": "Automotive Fleet, 2014-MY Fleet Incentives. Chevrolet Malibu rows identify 2SA, 1FL with and without AG1/P77, and the six retail codes. No option combinations inferred."
+    },
+    {
+      "id": "check",
+      "type": "photo",
+      "url": "https://www.a-1autoinc.com/uploads/2/2/7/8/2278695/20260306-135251-resized_orig.jpg",
+      "locator": "A-1 Auto Inc, 2014 Chevrolet Malibu LTZ 2.0T indexed listing, white passenger side at 1008 × 756. Original sales page now returns 404. Photo accessible directly at review. Compare shared features with the 19-inch illustration. Exact package, tire size, market and repair history unconfirmed. A weak held-out comparison only."
+    },
+    {
+      "id": "ecoPlate",
+      "type": "manufacturer",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10133101-9999.pdf#page=1",
+      "locator": "Chevrolet PI1134, December 2013, model year 2014. Page 1 locates LKW ECO on the left and HP6 eAssist on the right. Some LKW vehicles left the factory without it. Page 2 overlay and service number 22951191 apply only to LKW. Arrow endpoints are interpreted from the image."
+    },
+    {
+      "id": "plateParts",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2014-chevrolet-malibu/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/moldings_body_lower.html",
+      "locator": "2014 Malibu, rear end panel and tailgate. Model plate 22842005, LS 23169902, LT candidate 22842006 (catalog expands LT to LIGHT), LTZ 22842007. Rear bowtie 84042159, Turbo 23167074, Eco service listing 84674415. Installed part numbers and revisions unknown."
+    },
+    {
+      "id": "plateService",
+      "type": "catalog",
+      "url": "https://www.tascaparts.com/oem-parts/gm-plate-driver-s-side-lh-84674415",
+      "locator": "GM 84674415 replaces 22951191 and 95224242. The service cross-list does not prove original shape, size or application side. Ignore package dimensions."
+    },
+    {
+      "id": "manual",
+      "type": "manual",
+      "url": "https://assets.gm.com/manuals/chevrolet/2014_chevrolet_malibu_owners.pdf#page=8",
+      "locator": "2014 Malibu Owner Manual, North America, 6081487, 11/19/13. Instrument panel 1-2, seats section 3, storage section 4, cluster and stalks section 5 (pp. 5-8 and 5-9 instrument differences), base CD face 7-3, single and dual climate panels 8-1 and 8-4, shift mode 9-29. Examples with optional equipment. Physical proportions and functions require separate verification."
+    },
+    {
+      "id": "lsCabin",
+      "type": "photo",
+      "url": "https://www.victorymotorsofcolorado.com/inventory/2014-chevrolet-malibu-ls/612900",
+      "locator": "Gray US LS gallery, photos 15–21, 23, 25 and 27. Dash, wheel, stop/start tachometer, cloth seat profiles, handbrake, staggered cups, door cards and rear armrest. Exclude the aftermarket Pioneer radio, adapter, keys, accessories and labels. No physical dimensions inferred."
+    },
+    {
+      "id": "lsSpecs",
+      "type": "catalog",
+      "url": "https://www.edmunds.com/chevrolet/malibu/2014/st-200484299/features-specs/",
+      "locator": "2014 LS seat dimensions in inches. Shoulder and hip widths guide cabin sections only. Effective head and leg room are not surface-to-surface distances. Compare GM fleet table p. 35."
+    },
+    {
+      "id": "wheelGrip",
+      "type": "catalog",
+      "url": "https://www.carspecs.org/steering-wheel-size/chevrolet/malibu/",
+      "locator": "2014 model row. 14 1/2 in steering wheel, 4 in grip circumference. The adjacent 2015 entry gives a different grip. Trim, cross section and factory tolerances unspecified. Use for visual reference only."
+    },
+    {
+      "id": "ecoCabin",
+      "type": "catalog",
+      "url": "https://www.caranddriver.com/chevrolet/malibu/specs/2014/chevrolet_malibu_chevrolet-malibu-eco_2014",
+      "locator": "2014 Malibu ECO sedan 2.4 L, exterior, entertainment, interior and standard equipment. Premium cloth, 7 in screen, leather-wrapped steering wheel, dual automatic climate, 17 in five-spoke wheels, P225/55R17. Exact wheel pattern and gauge graphics unconfirmed."
+    },
+    {
+      "id": "calc",
+      "type": "calculation",
+      "url": "",
+      "locator": "Inches × 25.4, cm × 10. Use the selected US wheelbase and length. Split the closure difference equally across the two Canadian overhangs. The study estimates the same axle stations on ECO."
+    },
+    {
+      "id": "guide",
+      "type": "manual",
+      "url": "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2014/chevrolet/malibu/GTK_2014_Malibu_22898657_A.pdf#page=10",
+      "locator": "Chevrolet 2014 Malibu Getting to Know Your Vehicle 22898657 A, pp. 2–3, 7, 10. Instrument panel, grip, pedals, wheel pods and center stack. MyLink face and storage release, 7-inch diagonal on LT, LTZ and ECO. Options shown."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "length",
+      "feature": "Bumper to bumper",
+      "value": 191.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "width",
+      "feature": "Width excluding mirrors",
+      "value": 73,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "height",
+      "feature": "Ground to nominal roof crown",
+      "value": 57.6,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "wheelbase",
+      "feature": "Front to rear hub axis",
+      "value": 107.8,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "frontTrack",
+      "feature": "Front track",
+      "value": 62.2,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "rearTrack",
+      "feature": "Rear track",
+      "value": 62,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "book",
+        "press"
+      ],
+      "note": "US brochure p. 13. Retain printed inch precision. The height convention for the antenna is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "A",
+      "feature": "Windshield shadow line from front",
+      "value": 131,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "B",
+      "feature": "Center base of backlight from rear",
+      "value": 63,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "C",
+      "feature": "Maximum side glass opening height",
+      "value": 37,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "D",
+      "feature": "Side glass base to rocker at C",
+      "value": 80,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "E",
+      "feature": "Roof rail or seam spacing",
+      "value": 114,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "F",
+      "feature": "Front overhang",
+      "value": 99,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "G",
+      "feature": "Rear overhang",
+      "value": 114,
+      "unit": "cm",
+      "status": "documented",
+      "sources": [
+        "cv"
+      ],
+      "note": "Canadian group only, whole cm. Endpoints per CVS guide. US transfer estimated.",
+      "critical": true
+    },
+    {
+      "id": "frontOverhang",
+      "feature": "Installed front axle from nose",
+      "value": 987.99,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "book",
+        "cv",
+        "calc"
+      ],
+      "note": "990 + ((191.5 − 107.8) × 25.4 − 990 − 1140) / 2. The conversion does not add precision.",
+      "critical": true
+    },
+    {
+      "id": "rearOverhang",
+      "feature": "Rear axle to tail",
+      "value": 1137.99,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "book",
+        "cv",
+        "calc"
+      ],
+      "note": "1140 + ((191.5 − 107.8) × 25.4 − 990 − 1140) / 2.",
+      "critical": true
+    },
+    {
+      "id": "hubHeight",
+      "feature": "Static center height above road",
+      "value": 320,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "profile",
+        "ls"
+      ],
+      "note": "About 82 px on a 712 px hub span. Rounded shared drawing height. Tire load and inflation are unknown.",
+      "critical": true
+    },
+    {
+      "id": "capFace",
+      "feature": "Apparent center mark outboard of wheel midplane",
+      "value": 85,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "profile",
+        "faces"
+      ],
+      "note": "Visual registration point for a front or rear wheel. This is not an offset or a hub face.",
+      "critical": true
+    },
+    {
+      "id": "ecoInboard",
+      "feature": "ECO service emblem inboard distance on 2.5L",
+      "value": 38,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "ecoPlate"
+      ],
+      "note": "PI1134 dimension 1, LKW only. Interpret from the left deck opening at the height of the lower outside corner to the rectangular field. The seam and projection in this study are estimates.",
+      "critical": false
+    },
+    {
+      "id": "ecoAbove",
+      "feature": "ECO service emblem vertical distance on 2.5L",
+      "value": 10,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "ecoPlate"
+      ],
+      "note": "PI1134 dimension 2, LKW only. From the apparent horizontal break on the lid to the field bottom. Model break height is estimated, original adhesive position unresolved.",
+      "critical": false
+    },
+    {
+      "id": "ecoBreak",
+      "feature": "Lower deck styling break height above road",
+      "value": 820,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "ls",
+        "ecoPlate"
+      ],
+      "note": "Rounded drawing station on the modeled return. The source does not specify this height.",
+      "critical": false
+    },
+    {
+      "id": "wheelCount",
+      "feature": "Lug locations per wheel",
+      "value": 5,
+      "unit": "count",
+      "status": "documented",
+      "sources": [
+        "faces",
+        "rims"
+      ],
+      "note": "Positions only. Actual nut geometry omitted.",
+      "critical": true
+    },
+    {
+      "id": "boltCircle",
+      "feature": "Wheel lug pitch diameter",
+      "value": 120,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "faces",
+        "rims"
+      ],
+      "note": "Used for the visual recess axes only. No bores or seats.",
+      "critical": true
+    },
+    {
+      "id": "rim",
+      "feature": "Nominal rim diameter",
+      "value": 16,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "press",
+        "book",
+        "rims"
+      ],
+      "note": "Base LS. P215/60R16. See the separate application table for other equipment.",
+      "critical": true
+    },
+    {
+      "id": "rimWidth",
+      "feature": "Nominal rim width",
+      "value": 7.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "press",
+        "book",
+        "rims"
+      ],
+      "note": "Base LS. P215/60R16. See the separate application table for other equipment.",
+      "critical": true
+    },
+    {
+      "id": "tire",
+      "feature": "Nominal section width",
+      "value": 215,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "press",
+        "book",
+        "rims"
+      ],
+      "note": "Base LS. P215/60R16. See the separate application table for other equipment.",
+      "critical": true
+    },
+    {
+      "id": "radius",
+      "feature": "Nominal unloaded radius",
+      "value": 332.2,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "press",
+        "calc"
+      ],
+      "note": "16 × 25.4 / 2 + 215 × 0.60 for LS. Free diameter does not locate the road.",
+      "critical": true
+    },
+    {
+      "id": "skin",
+      "feature": "Deviation of outer sheet metal",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Need surveyed body sections.",
+      "critical": true
+    },
+    {
+      "id": "structure",
+      "feature": "Attachment and hinge coordinates",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Unmodeled. Do not use seam widths for cutting.",
+      "critical": true
+    },
+    {
+      "id": "clearance",
+      "feature": "Available running clearance",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "No steering, suspension or drivetrain study.",
+      "critical": true
+    },
+    {
+      "id": "seat",
+      "feature": "Wheel mating face and seat locations",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "No interface or bearing geometry.",
+      "critical": true
+    },
+    {
+      "id": "glass",
+      "feature": "Glazing thickness",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Light transmission is estimated for display. The glazing has no measured thickness.",
+      "critical": true
+    },
+    {
+      "id": "frontShoulder",
+      "feature": "front shoulder room",
+      "value": 57.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS width. Transferred to an estimated door-card section. No H-point survey or trim-specific section.",
+      "critical": false
+    },
+    {
+      "id": "rearShoulder",
+      "feature": "rear shoulder room",
+      "value": 57.1,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS width. Transferred to an estimated door-card section. No H-point survey or trim-specific section.",
+      "critical": false
+    },
+    {
+      "id": "frontHip",
+      "feature": "front hip room",
+      "value": 55,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs"
+      ],
+      "note": "Catalog LS width. Transferred to an estimated door-card section. No H-point survey or trim-specific section.",
+      "critical": false
+    },
+    {
+      "id": "rearHip",
+      "feature": "rear hip room",
+      "value": 54.3,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs"
+      ],
+      "note": "Catalog LS width. Transferred to an estimated door-card section. No H-point survey or trim-specific section.",
+      "critical": false
+    },
+    {
+      "id": "frontHead",
+      "feature": "front head room",
+      "value": 39,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS passenger space. Exact measurement procedure and seating position unresolved. Do not use to infer the H-point.",
+      "critical": false
+    },
+    {
+      "id": "rearHead",
+      "feature": "rear head room",
+      "value": 37.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS passenger space. Exact measurement procedure and seating position unresolved. Do not use to infer the H-point.",
+      "critical": false
+    },
+    {
+      "id": "frontLeg",
+      "feature": "front leg room",
+      "value": 42.1,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS passenger space. Exact measurement procedure and seating position unresolved. Do not use to infer the H-point.",
+      "critical": false
+    },
+    {
+      "id": "rearLeg",
+      "feature": "rear leg room",
+      "value": 36.8,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "lsSpecs",
+        "fleet"
+      ],
+      "note": "Catalog LS passenger space. Exact measurement procedure and seating position unresolved. Do not use to infer the H-point.",
+      "critical": false
+    },
+    {
+      "id": "handwheel",
+      "feature": "Steering wheel nominal outside diameter",
+      "value": 14.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "wheelGrip"
+      ],
+      "note": "Model year reference only. No trim-specific distinction.",
+      "critical": false
+    },
+    {
+      "id": "handGrip",
+      "feature": "Steering wheel nominal grip circumference",
+      "value": 4,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "wheelGrip"
+      ],
+      "note": "A circular section uses circumference divided by pi. Real cross section and padding unknown.",
+      "critical": false
+    },
+    {
+      "id": "hPoint",
+      "feature": "Seat reference and rail locations",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Cushions and backs are static visual surfaces. No seat travel or occupancy test.",
+      "critical": true
+    },
+    {
+      "id": "restraint",
+      "feature": "Restraint and airbag geometry",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Belt webbing and covers are illustrative. No mechanism, deployment or human clearance represented.",
+      "critical": true
+    },
+    {
+      "id": "steeringAxis",
+      "feature": "Steering column and pedal hard points",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Only visible trim estimated. No shaft interface, bolt locations or pedal pivots.",
+      "critical": true
+    },
+    {
+      "id": "myLink",
+      "feature": "MyLink display diagonal, where equipped",
+      "value": 7,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "guide",
+        "book"
+      ],
+      "note": "Optional study of touch system only. Aspect, glass curvature and housing dimensions unknown. LS with CD excluded.",
+      "critical": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "Stock surfaces and interfaces",
+      "outcome": "unresolved",
+      "note": "Model scale and image projections are reproducible checks. No independent scan, assembly survey or functional test."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Open visual surfaces. Cabin layout, exterior contours, optical details, glass, loaded stance, badges and finishes are estimates. No powertrain, suspension, fasteners, hidden structure, working controls, occupant or physical fit checks."
+}
