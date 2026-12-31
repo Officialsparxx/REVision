@@ -61,6 +61,10 @@ class Field:
 
     def __call__(self, u, v):
         at = np.stack([(u - self.origin[0]) / self.step, (v - self.origin[1]) / self.step])
+        # Reject a failed surface solve before converting its coordinates to
+        # grid indices. Keep the nearest-edge extrapolation for valid queries.
+        if not np.all(np.abs(at) < 2**30):
+            raise ValueError("Invalid Grand Prix surface coordinates")
         return map_coordinates(self.values, at, order=1, mode="nearest")
 
 

@@ -1,7 +1,7 @@
 import {availability} from './coach/availability.mjs';
 import {button,small,div,el,select,segment,slider,input,download,note,dialog,links,details,label,closeDialog,info,length,units,number,title,row} from './ui.mjs';
 import {vehicleIndex,filterVehicles,snapshot,compareVehicles,comparisonCsv,defaultComparison} from './fleet.mjs';
-import {comparisonPlot,thumbnail} from './coach/elevation.mjs';
+import {comparisonPlot,studyElevation,thumbnail} from './coach/elevation.mjs';
 import {table} from './measure-dialog.mjs';
 
 const vehicleTitle=(v)=>[v.car.year,v.car.make,v.car.model].join(' ');
@@ -9,6 +9,12 @@ const variantLine=v=>[v.variant.trim,v.body,v.variant.engine].join(' · ');
 const refLink=o=>info.fleet.sources[o.ref.source];
 const csvBase=o=>o.car.record?'project':[o.car.year,o.car.model,o.variant.trim,o.body].join('-').replace(/[^A-Za-z0-9]+/g,'-');
 const state={};
+function sideModel(item){
+ const {car,variant,opt,model}=item;
+ if(info.geometry.gp97 && availability(info.fleet.cars,car,variant,opt).grandPrix)
+   return studyElevation(model,info.geometry.gp97);
+ return model;
+}
 function findRow(rows,item){
  return rows.find(e=>e.car===item?.car&&e.variant===item.variant&&e.body===item.body);
 }
@@ -50,7 +56,8 @@ function browse(rows,active,visit){
  const cards=new Map();
  const models=new Map(rows.map(item=>[item,availability(info.fleet.cars,item.car,item.variant,item.opt)]));
  function priority(item){
-   const {detail,cradle}=models.get(item);
+   const {detail,grandPrix,cradle}=models.get(item);
+   if(grandPrix)return 0;
    if(detail)return detail.shared?1:0;
    return cradle?2:3;
  }
@@ -78,13 +85,18 @@ function browse(rows,active,visit){
       const badge=first===last?String(first):first+'–'+(Math.floor(first/100)===Math.floor(last/100)?String(last).slice(-2):last);
       const model=representative.car.make+' '+representative.car.model;
       card.setAttribute('aria-label',model+' '+badge+' '+representative.body);
-      card.setAttribute('aria-description',quality(representative));
+      // Other years share this profile. Identify the one sedan study on the
+      // group card without assigning its geometry to every listed choice.
+      const caption=models.get(representative).grandPrix
+        ? '1997 GTP sedan · '+quality(representative)
+        : quality(representative);
+      card.setAttribute('aria-description',caption);
       if(priority(representative)<3)card.classList.add('hasStudy');
-      if(!cards.has(representative))cards.set(representative,thumbnail(snapshot(representative).model));
+      if(!cards.has(representative))cards.set(representative,thumbnail(sideModel(snapshot(representative))));
       const thumb=cards.get(representative);
       card.replaceChildren(div('tileYears',el('span','',badge),el('span','',representative.body)),
          thumb?thumb.cloneNode(true):div('tileProject','Project'),
-         el('strong','',model),el('span','small',quality(representative)+' · '+(n===1?representative.variant.trim:n+' choices')));
+         el('strong','',model),el('span','small',caption+' · '+(n===1?representative.variant.trim:n+' choices')));
       result.push(card);
    }
    container.replaceChildren(...result);
@@ -107,7 +119,7 @@ function browse(rows,active,visit){
     function paint(){
       const item=block[Number(index.value)],d=snapshot(item),dim=d.ref.dims;
       const heading=item.variant.transmission;
-      const view=thumbnail(d.model);
+      const view=thumbnail(sideModel(d));
       panel.replaceChildren(div('datum',view||small('Personal project'),view?small('Outline accuracy · Schematic · Low confidence'):null,title(vehicleTitle(item),3),small(quality(item)+' · '+variantLine(item)),
         small(heading+(dim.wheelbase?' · '+length(dim.wheelbase,1)+' wheelbase':''))),
         item.car.aliases?.length?small('Related market name · '+item.car.aliases.join(', ')):'',
@@ -156,8 +168,10 @@ function compareDialog(rows,a,visit,initial){
  const legend=div('comparisonLegend');
  function draw(){
    const pair=snapshot(b,bIndex);
-   const plot=comparisonPlot([a.model,pair.model],view,datum,opacity/100);
-   const hint=view==='side'?'Equal-scale placeholder outlines on a common ground line. The detailed meshes are not being measured here.':'Equal scale · body width boxes and track centers. Unpublished tracks are omitted.';
+   const models=view==='side'?[sideModel(a),sideModel(pair)]:[a.model,pair.model];
+   const plot=comparisonPlot(models,view,datum,opacity/100);
+   const hint=models.some(m=>m.study)?'The 1997 GTP sedan outline uses the local study. Other profiles are schematic. The table compares published figures.':
+     view==='side'?'Equal-scale placeholder outlines on a common ground line. The detailed meshes are not being measured here.':'Equal scale · body width boxes and track centers. Unpublished tracks are omitted.';
    const rating=view==='side'?'Outline accuracy · Schematic · Low confidence. ':
      'Accuracy · Diagram · '+(a.car.record||pair.car.record?'Confidence unrated':'Moderate confidence in table values')+'. ';
    viewBox.replaceChildren(plot||note('These records lack a required measurement. Try aligning at the nose or select another table.'),small((plot?rating:'')+hint));

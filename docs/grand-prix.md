@@ -1,6 +1,6 @@
 # Grand Prix exterior study
 
-The editable code in [vehicles/gp97](../vehicles/gp97/parts.py) explores the 1997 US Pontiac Grand Prix GTP sedan. It is a work in progress. Garage still uses the separate provisional front cradle where available. The study has no automatic connection to the viewer, the installed Riviera package or a swap calculation.
+The editable code in [vehicles/gp97](../vehicles/gp97/parts.py) explores the 1997 US Pontiac Grand Prix GTP sedan. It is a work in progress. Default downloads keep the separate provisional front cradle where available. If you have a compatible native study, follow the [local viewer guide](grand-prix-assembly.md). The reader is independent of this authoring code, the installed Riviera package and swap calculations.
 
 ## Inputs and uncertainty
 
@@ -13,3 +13,5 @@ The editable code in [vehicles/gp97](../vehicles/gp97/parts.py) explores the 199
 The Python modules use NumPy, SciPy and Shapely. [Shape](../vehicles/gp97/shape.py) builds the underlying surface. [Mesh](../vehicles/gp97/mesh.py) cuts and joins panels. [Wheels](../vehicles/gp97/wheels.py) builds visual wheel, tire and brake references. The `assembled` function in `parts.py` returns meshes grouped by part and material. Sampling density affects the mesh. It does not increase the accuracy of an estimated curve.
 
 Before integrating this study, verify the exact application, document differences to the source car, compare held-out dimensions, check the registration with the cradle and retain separate identities for the two studies. Follow the [modeling](modeling.md) and [validation](validation.md) guides. No physical fit or mechanical compatibility has been established.
+
+Run `python tests/grand_prix_surface.py` with the authoring dependencies to check signed distance, finite off-edge sampling and rejection of invalid positions. The separate [viewer input checks](grand-prix-assembly.md) need no scientific Python stack.

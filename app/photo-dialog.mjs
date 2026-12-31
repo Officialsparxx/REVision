@@ -16,8 +16,8 @@ function control(name,model,key,low,high,step,unit,redraw,restorers){
  return div('angleControl',el('label','',div('spread',name,readout),input));
 }
 
-export function photoPanel(car,variant,option,ref,preset=null,style=null){
- const f=style?rivieraFrame(style):makeFrame(option.spec,renderDimensions(ref),option.wheel,option.measurement);
+export function photoPanel(car,variant,option,ref,preset=null,style=null,study=null){
+ const f=study?study.camera:style?rivieraFrame(style):makeFrame(option.spec,renderDimensions(ref),option.wheel,option.measurement);
  const controls={hfov:preset?.hfov??42,pitch:preset?.pitch??5,yaw:preset?.yaw??0,opacity:50};
  const file=el('input');
  file.type='file';file.accept='image/jpeg,image/png,image/webp';
@@ -32,7 +32,7 @@ export function photoPanel(car,variant,option,ref,preset=null,style=null){
  const picture=el('canvas'),model=el('canvas');
  const points=[];
  let prompt='',closed=false,drag=null,mode='blend',request=0,token=0,dirty=true,fit=null,markers=true;
- const identity=[car.year,car.make,car.model,'·',variant.trim,'·',option.body,'·',style?'1997 reference · '+style:'Placeholder'].join(' ');
+ const identity=[car.year,car.make,car.model,'·',variant.trim,'·',option.body,'·',study?study.status:style?'1997 reference · '+style:'Placeholder'].join(' ');
  const stage=div('photoFrame',small(identity),small(summary(currentAccuracy(true))),pane,text);
  function reset(){
    prompt='';drag=null;points.length=0;fit=null;dirty=true;
@@ -200,6 +200,6 @@ export function photoPanel(car,variant,option,ref,preset=null,style=null){
  },{once:true});
 }
 
-export function photoButton(car,variant,option,ref,style=null){
-  return button('Check against a photo',()=>photoPanel(car,variant,option,ref,null,style),'minor');
+export function photoButton(car,variant,option,ref,style=null,study=null){
+  return button('Check against a photo',()=>photoPanel(car,variant,option,ref,null,style,study),'minor');
 }

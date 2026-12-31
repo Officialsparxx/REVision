@@ -1939,6 +1939,13 @@ dialog .grid2 {
   text-align: left;
 }
 @media (max-width: 460px) {
+  #dialogContent .datum .pairList dt {
+    flex-shrink: 1;
+  }
+  #dialogContent .datum .pairList dd {
+    flex-shrink: 0;
+    max-width: 48%;
+  }
   .measureGrid {
     font-size: 12px;
   }
@@ -2546,6 +2553,20 @@ dialog:has(.checksPanel) {
   }
   .help {
     display: none;
+  }
+}
+@container viewport (max-width: 390px) {
+  #dock:has(.gpFinishes) {
+    flex-direction: column;
+  }
+  #dock .gpFinishes {
+    padding: 5px 10px;
+    border-left: 0;
+    gap: 12px;
+  }
+  #dock .gpFinishes button {
+    width: 24px;
+    height: 24px;
   }
 }
 @container viewport (max-width: 365px) {

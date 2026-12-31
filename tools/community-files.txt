@@ -22,6 +22,9 @@ app/coach/delco.mjs
 app/coach/detail-export.mjs
 app/coach/detail-motion.mjs
 app/coach/detail-parts.mjs
+app/coach/grand-prix-photo.mjs
+app/coach/grand-prix-systems.mjs
+app/coach/grand-prix.mjs
 app/coach/riviera-cabin.mjs
 app/coach/elevation.mjs
 app/coach/export.mjs
@@ -62,6 +65,7 @@ app/fleet-dialog.mjs
 app/fleet-references.mjs
 app/fleet.mjs
 app/garage.mjs
+app/grand-prix-controls.mjs
 app/hardware.mjs
 app/index.html
 app/installed-model.mjs
@@ -104,6 +108,7 @@ docs/community-build.md
 docs/desktop.md
 docs/evidence.md
 docs/fleet.md
+docs/grand-prix-assembly.md
 docs/modeling.md
 docs/model-downloads.md
 docs/native-geometry.md
@@ -183,6 +188,8 @@ tests/evidence.mjs
 tests/export-study.mjs
 tests/fleet.mjs
 tests/garage.py
+tests/grand-prix.mjs
+tests/grand_prix_inputs.py
 tests/hardware.py
 tests/labels.mjs
 tests/layout.mjs
@@ -206,6 +213,8 @@ tools/build_stock.py
 tools/bundle.cjs
 tools/check.mjs
 tools/community-files.txt
+tools/grand_prix.py
+tools/grand_prix_systems.py
 tools/model_downloads.py
 tools/native_geometry.py
 tools/package.py

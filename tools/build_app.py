@@ -16,9 +16,10 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 
-from package import hardware_files
+from grand_prix import read_grand_prix, select_variant
 from model_downloads import release_downloads, stock_download
 from native_geometry import native_summary, row_bytes
+from package import hardware_files
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
@@ -342,8 +343,12 @@ def reviewed_stock(path):
 
 
 def generate(edition, bench, modules, archive=None, community_models=None, engine_study=None, stock_zip=None,
-             *, desktop=None, offline_stock=None):
+             *, desktop=None, offline_stock=None, grand_prix=None, grand_prix_cradle=None):
     community = community_models is not None
+    if grand_prix is not None and (community or desktop is not None or offline_stock is not None):
+        raise ValueError("The Grand Prix model is a local study only")
+    if grand_prix_cradle is not None and (grand_prix is None or bench):
+        raise ValueError("Use the separate cradle input only with a standalone Grand Prix study")
     if offline_stock is not None and (desktop is not None or bench or archive or community or engine_study or stock_zip):
         raise ValueError("The offline stock viewer requires only its two public inputs")
     if desktop is not None and (bench or archive or community or engine_study or stock_zip):
@@ -385,6 +390,27 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         assets["bench"] = gzip_bytes(source)
     else:
         bodies = {}
+    if grand_prix is not None:
+        variant = select_variant(fleet)
+        bodies["gp97"], more, package = read_grand_prix(grand_prix, check_private)
+        assets.update(more)
+        variant["exteriorStudy"] = bodies["gp97"]["packId"]
+        key = variant["exteriorStudy"]
+        assignments = variant.setdefault("modelDownloads", {})
+        if key in downloads or "Sedan" in assignments:
+            raise ValueError("Review the existing Grand Prix download assignment before using the local study")
+        downloads[key] = package
+        assignments["Sedan"] = key
+        if grand_prix_cradle is not None:
+            bodies["chassis"] = data(grand_prix_cradle / "chassis.json")
+            assets["chassis"] = (grand_prix_cradle / "chassis.gz").read_bytes()
+            check_community_model("chassis", bodies["chassis"], assets["chassis"])
+            variant["asset"] = "w97"
+        if not bench:
+            study = bodies["gp97"]["status"].lower()
+            variant["note"] = f"B4S package on a GT. The {study} covers only the US sedan."
+            if "chassis" in bodies:
+                variant["note"] += " The provisional cradle is displayed separately. Clearance remains unresolved."
     if archive:
         registry = read(archive)
         check_private(registry)
@@ -422,6 +448,8 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
     name = "Desktop" if desktop is not None else "Community" if community else "Private" if bench else "Core"
     if offline_stock is not None:
         name = "Stock"
+    if grand_prix is not None:
+        name = "Local Grand Prix study" if not bench else "Private with Grand Prix study"
     page = (
         read(APP / "index.html")
         .replace("@@LOGO@@", read(APP / "revision.svg"))
@@ -489,9 +517,11 @@ def main():
     parser.add_argument("--private-index", type=Path, help="Optional private text-only research archive")
     parser.add_argument("--engine-study", type=Path, help="Explicit local 3800 comparison folder, private only")
     parser.add_argument("--stock-download", type=Path, help="Checked native Riviera model ZIP, private only")
+    parser.add_argument("--grand-prix", type=Path, help="Explicit local US 1997 GTP sedan exterior or assembly directory")
+    parser.add_argument("--grand-prix-cradle", type=Path, help="Separate pinned chassis directory for a standalone study")
     a = parser.parse_args()
     result = generate(a.assets, a.bench, a.modules, a.private_index, a.community_models, a.engine_study,
-                      stock_zip=a.stock_download)
+                      stock_zip=a.stock_download, grand_prix=a.grand_prix, grand_prix_cradle=a.grand_prix_cradle)
     deliver(a.output, *result)
 
 
