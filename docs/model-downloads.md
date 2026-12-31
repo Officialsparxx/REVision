@@ -33,3 +33,7 @@ The private build accepts `--stock-download PATH_TO_REVIEWED_ZIP` with the match
 The expected ZIP contains, in order, `geometry/stock.json`, `geometry/stock.gz`, `geometry/series.json`, `geometry/series.gz`, `integrity.json` and `README.txt`. Store the gzip members uncompressed at the ZIP layer. The builder checks the tables, input digests, ZIP entries and exact reconstruction. It embeds only the intervening ZIP bytes alongside the model payloads already in the page. On request the app assembles these bytes without loading a mesh and verifies the whole ZIP with Web Crypto before saving. A mismatch stops the save.
 
 Run `python tests/download_packages.py` and `node tests/model-downloads.mjs` for the small offline checks. For an actual native build pass the HTML and expected ZIP paths to the Node check, in that order. The check exercises the inspector action using a minimal document and compares the resulting Blob to the original ZIP. Use the shared workstation limits where applicable. A browser check is a separate step.
+
+## Optional Grand Prix study
+
+With a compatible [local 1997 GTP sedan study](grand-prix-assembly.md), **Download full sized version** reconstructs its native ZIP, including the separate normals stream. This option requires an explicit input at build time. No model is fetched. The Windows installer and the published catalog remain unchanged.

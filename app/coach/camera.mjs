@@ -20,8 +20,18 @@ export function rivieraFrame(style){
    cap:wide?[69.65,84.62]:[101.15,101.18],
  };
 }
-export function anchorPoints(frame,side,stand=frame.cap||frame.tire.section*.385+8){
+export function anchorPoints(frame,side,stand){
  if(![1,-1].includes(side))throw new CameraFitError('Choose a side.');
+ // An aligned wheel may move its cap in all three axes. These are left-side
+ // points in the same nose and ground frame. An explicit stand takes priority.
+ if(stand===undefined&&frame.capCenters!==undefined){
+   const points=frame.capCenters;
+   if(!Array.isArray(points)||points.length!==2||
+     !points.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&p[0]>0))
+     throw new CameraFitError('Check installed wheel centers.');
+   return points.map(([x,y,z])=>[side*x,y,z]);
+ }
+ if(stand===undefined)stand=frame.cap||frame.tire.section*.385+8;
  const offsets=Array.isArray(stand)?stand:[stand,stand];
  if(offsets.length!==2)throw new CameraFitError('Check wheel center offsets.');
  for(const offset of offsets)limit(offset,0,260);

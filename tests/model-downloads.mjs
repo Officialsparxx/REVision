@@ -5,6 +5,7 @@ import { resolveObjectURL } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pairId } from '../app/engines/assembly.mjs';
+import { grandPrixId, grandPrixAssemblyId } from '../app/coach/availability.mjs';
 
 const [pagePath, zipPath] = process.argv.slice(2);
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -68,7 +69,8 @@ if (pagePath) {
   for (const key of parts) elements.set('data-' + key, { textContent: Buffer.from(key).toString('base64') });
 }
 const { info } = await import('../app/ui.mjs');
-const { vehicleDownload, engineDownload, stockZip } = await import('../app/model-downloads.mjs');
+const { vehicleDownload, engineDownload, grandPrixZip, stockZip } =
+  await import('../app/model-downloads.mjs');
 const car = info.fleet.cars.find((c) => c.year === 1997 && c.model === 'Riviera');
 const [first, second] = car.variants;
 const item = info.modelDownloads[pairId];
@@ -120,6 +122,37 @@ if (pagePath) {
   await assert.rejects(stockZip(item), /file check/);
   delete info.geometry.series.nativeSurfaces;
   await assert.rejects(stockZip(item), /original-resolution/);
+}
+
+// The two optional sedan packages use separate geometry and normal streams.
+// They cannot be interchanged with one another or with the stock ZIP.
+if (!pagePath) {
+  const pontiac = info.fleet.cars.find(
+    (c) => c.year === 1997 && c.origin === 'US' && c.model === 'Grand Prix'
+  );
+  const gtp = pontiac.variants.find((v) => v.trim === 'GTP');
+  const keys = ['zip-gp97', 'gp97', 'zip-gp97Normals', 'gp97Normals', 'zip-gp97End'];
+  const payload = Buffer.from(keys.join(''));
+  for (const packId of [grandPrixId, grandPrixAssemblyId]) {
+    for (const key of keys) elements.set('data-' + key, { textContent: Buffer.from(key).toString('base64') });
+    const file = { label: 'GTP', filename: packId + '.zip', bytes: payload.length, sha256: hash(payload) };
+    info.geometry.gp97 = { packId, entries: [{}], nativeSurfaces: { rows: 1 } };
+    info.modelDownloads[packId] = file;
+    gtp.modelDownloads = { Sedan: packId };
+    assert.equal(panel(pontiac, gtp, 'Coupe', null, false), null);
+    await assert.rejects(grandPrixZip(item), /unavailable/);
+    await assert.rejects(grandPrixZip({ ...file }), /unavailable/);
+    globalThis.setTimeout = (...args) => later(...args).unref();
+    try {
+      await panel(pontiac, gtp, 'Sedan').children[0].click();
+    } finally {
+      globalThis.setTimeout = later;
+    }
+    assert.equal(saved.name, file.filename);
+    assert.deepEqual(Buffer.from(await saved.blob.arrayBuffer()), payload);
+    elements.set('data-gp97Normals', { textContent: Buffer.from('gp97normals').toString('base64') });
+    await assert.rejects(grandPrixZip(file), /file check/);
+  }
 }
 
 delete info.modelDownloads[pairId];

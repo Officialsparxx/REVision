@@ -164,6 +164,7 @@ export function makeAssetStore(scene=null){
     tint: 0.48,
     smoke: 0.38,
     dialglass: 0.18,
+    gpLens: 0.17,
   };
   function material(key) {
     if (materials.has(key)) return materials.get(key);
@@ -271,13 +272,22 @@ export function makeAssetStore(scene=null){
     for (let k = 0; k < points.length; k++) positions[k] = points[k] * 0.001;
     return positions;
   }
-  function decodeOriginal(i, meta, buffer) {
+  function decodeOriginal(i, meta, buffer, authored, place) {
     const { points, faces, ao, end } = readNative(buffer, i, meta);
     const frameSize = 3 * meta.n;
     const rest = points.subarray(0, frameSize);
+    // This is an installation datum applied to a freshly decoded row.
+    // Never use the scene transform, camera position or exploded pose.
+    const zeroArea = place?.(meta, rest) ?? 0;
     const corner = meta.shading === 'corner';
-    const { normals, triangles } = nativeSurface(rest, faces, meta.corners, corner);
+    // Independent section boundaries have matching authored normals. Recomputing
+    // them from half a neighborhood would leave a lighting seam at every cut.
+    const { normals, triangles } = authored
+      ? { normals: new Float32Array(authored), triangles: faces }
+      : nativeSurface(rest, faces, meta.corners, corner);
     const index = cleanSurface(rest, triangles);
+    if (authored && index.length !== faces.length) throw Error('Incomplete authored surface.');
+    if (place && index.length + 3 * zeroArea !== triangles.length) throw Error('Incomplete assembly surface.');
     let poses;
     if (meta.positionFrames > 1) {
       if (meta.group !== 'all|01Y|other') throw Error('Unknown surface animation.');
@@ -289,16 +299,20 @@ export function makeAssetStore(scene=null){
         poses.normal.push(new T.BufferAttribute(surface.normals, 3));
       }
     }
-    return { positions: metres(rest), normals, index, ao, end, poses };
+    // Measure in native units before conversion. Retain only six extrema per
+    // row for original-resolution assets with separately authored normals.
+    const sourceBounds = authored || place ? new T.Box3().setFromArray(rest) : null;
+    return { positions: metres(rest), normals, index, ao, end, poses, sourceBounds };
   }
-  function decode(i, meta, buffer) {
+  function decode(i, meta, buffer, authored, place) {
     if (i + geometryRowBytes(meta) > buffer.byteLength) throw Error('Truncated geometry row.');
-    const { positions, normals, index, ao, end, poses } =
-      meta.encoding === undefined ? decodeGrid(i, meta, buffer) : decodeOriginal(i, meta, buffer);
+    const { positions, normals, index, ao, end, poses, sourceBounds } =
+      meta.encoding === undefined ? decodeGrid(i, meta, buffer) : decodeOriginal(i, meta, buffer, authored, place);
     if(!index.length)return end;
     const geo = new T.BufferGeometry();
     if (poses) geo.morphAttributes = poses;
     if (meta.encoding) geo.userData.sourceEncoding = meta.encoding;
+    if (sourceBounds) geo.userData.sourceBounds = sourceBounds;
     geo.setAttribute('position', new T.BufferAttribute(positions, 3));
     geo.setAttribute('normal', new T.BufferAttribute(normals, 3));
     geo.setAttribute('visibility', new T.BufferAttribute(ao.slice(), 1, true));
@@ -322,13 +336,36 @@ export function makeAssetStore(scene=null){
   }
   return {
     families,
-    read(meta, buffer) {
+    read(meta, buffer, authoredNormals = null, layout = null) {
       validateCabin(meta);
       if (meta.bytes !== buffer.byteLength) throw Error('Unexpected size of geometry buffer.');
       if (meta.cabin) settings.cabin=cabinTextures(meta);
       Object.assign(settings.palette, meta.palette);
-      let offset = 0;
-      for (const row of meta.entries) offset = decode(offset, row, buffer);
+      let offset = 0, normalOffset = 0;
+      const prefix = layout ? layout.authoredRows : meta.entries.length;
+      if (layout && (!authoredNormals || typeof layout.place !== 'function' ||
+          !Number.isSafeInteger(prefix) || prefix < 1 || prefix > meta.entries.length ||
+          meta.entries.some(row => !row.encoding || row.positionFrames)))
+        throw Error('Invalid static assembly layout.');
+      if (authoredNormals) {
+        const count = meta.entries.slice(0, prefix).reduce((sum, row) => sum + row.n, 0);
+        if (!(authoredNormals instanceof Float64Array) ||
+            authoredNormals.length !== 3 * count ||
+            (!layout && count !== meta.nativeSurfaces?.vertices) ||
+            meta.entries.slice(0, prefix).some(row => !row.encoding || row.corners !== 3 || row.positionFrames))
+          throw Error('Invalid authored normal layout.');
+        for (let i = 0; i < authoredNormals.length; i += 3) {
+          const x = authoredNormals[i], y = authoredNormals[i+1], z = authoredNormals[i+2];
+          if (!(Math.abs(x*x + y*y + z*z - 1) < 0.005)) throw Error('Invalid authored normal.');
+        }
+      }
+      for (const [i, row] of meta.entries.entries()) {
+        const end = i < prefix ? normalOffset + 3 * row.n : normalOffset;
+        const authored = i < prefix ? authoredNormals?.subarray(normalOffset, end) : null;
+        offset = decode(offset, row, buffer, authored, layout?.place);
+        normalOffset = end;
+      }
+      if (authoredNormals && normalOffset !== authoredNormals.length) throw Error('Inconsistent normal count.');
       if (offset !== meta.bytes) throw Error('Geometry table does not match the file.');
       if (meta.cabin) {
         validateCabin(meta, families);
@@ -356,8 +393,8 @@ export function makeAssetStore(scene=null){
       if (settings.storage) applyStorage(settings.consoleParts, cfg, settings.storage);
       else if (cfg.consolePose) throw Error('No console inspection data in this model.');
     },
-    setPaint(index) {
-      const [, , rgb, metal, rough] = paintOptions[index];
+    setPaint(index, options = paintOptions) {
+      const [, , rgb, metal, rough] = options[index];
       for (const key of ['paint', 'satin']) {
         const m = materials.get(key);
         if (m) {

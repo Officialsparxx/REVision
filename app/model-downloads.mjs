@@ -1,4 +1,5 @@
 import { binary, button, div, download, el, explain, ico, info, number, small } from './ui.mjs';
+import { grandPrixPack } from './coach/availability.mjs';
 import { allNative } from './native-geometry.mjs';
 import { pairId } from './engines/assembly.mjs';
 import { modelLibrary } from './installed-model.mjs';
@@ -48,15 +49,34 @@ export async function stockZip(item) {
   const { stock, series } = info.geometry;
   if (stock?.packId !== pairId || series?.packId !== pairId || !allNative(stock) || !allNative(series))
     throw Error('This edition needs the matching original-resolution stock and engine data.');
-  const data = new Blob(['zip-stock', 'stock', 'zip-series', 'series', 'zip-end'].map(binary), {
-    type: 'application/zip',
-  });
-  if (data.size !== item.bytes) throw Error('The embedded stock package is incomplete.');
+  return checkedZip(item, ['zip-stock', 'stock', 'zip-series', 'series', 'zip-end'], 'stock');
+}
+
+export async function grandPrixZip(item) {
+  const table = info.geometry.gp97;
+  if (
+    !grandPrixPack(table?.packId) ||
+    !allNative(table) ||
+    item !== info.modelDownloads?.[table.packId] ||
+    item?.url
+  )
+    throw Error('The original-resolution Grand Prix study is unavailable.');
+  return checkedZip(
+    item,
+    ['zip-gp97', 'gp97', 'zip-gp97Normals', 'gp97Normals', 'zip-gp97End'],
+    'Grand Prix'
+  );
+}
+
+async function checkedZip(item, keys, name) {
+  const data = new Blob(keys.map(binary), { type: 'application/zip' });
+  if (data.size !== item.bytes) throw Error('The embedded ' + name + ' package is incomplete.');
   if (!globalThis.crypto?.subtle)
-    throw Error('Open the offline app in a recent browser to verify the stock package.');
+    throw Error('Open the offline app in a recent browser to verify the ' + name + ' package.');
   const digest = await crypto.subtle.digest('SHA-256', await data.arrayBuffer());
   const hash = [...new Uint8Array(digest)].map((n) => n.toString(16).padStart(2, '0')).join('');
-  if (hash !== item.sha256) throw Error('The stock package failed its file check. Reopen a clean copy.');
+  if (hash !== item.sha256)
+    throw Error('The ' + name + ' package failed its file check. Reopen a clean copy.');
   return data;
 }
 
@@ -85,7 +105,9 @@ function control(item, reference = false) {
         action.setAttribute('aria-busy', 'true');
         action.textContent = 'Checking file…';
         try {
-          download(item.filename, await stockZip(item), 'application/zip');
+          const key = info.geometry.gp97?.packId;
+          const load = grandPrixPack(key) && item === info.modelDownloads?.[key] ? grandPrixZip : stockZip;
+          download(item.filename, await load(item), 'application/zip');
         } catch (err) {
           explain(err);
         } finally {

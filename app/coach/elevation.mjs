@@ -56,6 +56,29 @@ function span(svg,x0,x1,y,txt,color){
   for(const p of [x0,x1])line(svg,p,y-4,p,y+4,color);
   svg.append(sv('text',{x:(x0+x1)/2,y:y-5,fill:color,'text-anchor':'middle'},txt));
 }
+// A schematic from section crossings of the authored shell. Never rescale
+// its proportions to match a different, rounded catalog dimension table.
+function studyContour(svg,study,x,z,scale,ink,filled){
+  study.diagram.forEach((ring,i)=>svg.append(sv('polygon',{
+    points:ring.map(([y,h])=>x(y)+','+z(h)).join(' '),stroke:ink,
+    fill:!filled?'none':i===0?'var(--tint)':i<4?'var(--field)':'var(--panel)',
+    'stroke-width':i===0?1.8:1.3,'stroke-linejoin':'round',
+  })));
+  const f=study.camera;
+  for(const center of [f.front,f.rear]){
+    for(const radius of [203.2,24])svg.append(sv('circle',{
+      cx:x(center),cy:z(f.radius),r:radius*scale,stroke:ink,'stroke-width':1.25,fill:'none',
+    }));
+  }
+}
+
+export function studyElevation(model,study){
+  const {camera:f,inspection:q}=study;
+  return {...model,frame:null,study,front:f.front,
+    dimensions:{...model.dimensions,length:f.l,height:q.height,wheelbase:f.rear-f.front},
+    checks:{...q,y:q.station+f.front,high:q.base+q.C}};
+}
+
 export function stationPlot(model){
   const {dimensions:d,measurement,front,frame,checks}=model;
   if(!d.length||!d.height||!measurement)return null;
@@ -65,6 +88,7 @@ export function stationPlot(model){
   const svg=canvas('A and B locate the glazing. F and G run from the bumpers to the axles.',239);
   line(svg,12,200,548,200,axis);
   if(frame)contour(svg,frame,x,z,scale,ink,true);
+  else if(model.study)studyContour(svg,model.study,x,z,scale,ink,true);
   else svg.append(sv('rect',{x:x(0),y:z(d.height),width:d.length*scale,height:d.height*scale,
     stroke:axis,'stroke-width':1.5,fill:'var(--pale)','stroke-dasharray':'6 3'}));
   const {A,B,F,G}=measurement.cm;
@@ -86,7 +110,7 @@ export function stationPlot(model){
     line(svg,x(a),26,x(a),227,axis,'3 5',1);
   }
   if(front!=null&&d.wheelbase){
-    for(const p of [front,front+d.wheelbase])line(svg,x(p),z(frame?.radius??0),x(p),227,ink,'3 4',1.2);
+    for(const p of [front,model.study?.camera.rear??front+d.wheelbase])line(svg,x(p),z(frame?.radius??model.study?.camera.radius??0),x(p),227,ink,'3 4',1.2);
   }
   for(const [v,y,label] of [[F,0,'F'],[G,d.length,'G']]){
     if(!v)continue;
@@ -155,7 +179,8 @@ export function comparisonPlot(models,mode,anchor,opacity=.5){
     const g=sv('g',{opacity:Math.min(1,amount*1.9)});
     svg.append(g);
     const d=m.dimensions;
-    if(!plan&&m.frame)contour(g,m.frame,x,z,scale,color,false);
+    if(!plan&&m.study)studyContour(g,m.study,x,z,scale,color,false);
+    else if(!plan&&m.frame)contour(g,m.frame,x,z,scale,color,false);
     else{
       const box={x:x(0),y:z(plan?d.width/2:d.height),width:scale*d.length,height:scale*(plan?d.width:d.height),stroke:color,'stroke-width':1.8,fill:'none',rx:3};
       if(!plan||j)box['stroke-dasharray']='6 4';
@@ -179,7 +204,8 @@ export function thumbnail(model){
  if(!d.length||!d.height)return null;
  const scale=Math.min(518/d.length,169/d.height);
  const x=y=>280+(y-d.length/2)*scale,z=h=>187-h*scale;
- if(f)contour(svg,f,x,z,scale,'var(--ink)',true);
+ if(model.study)studyContour(svg,model.study,x,z,scale,'var(--ink)',true);
+ else if(f)contour(svg,f,x,z,scale,'var(--ink)',true);
  else svg.append(sv('rect',{x:x(0),y:z(d.height),width:scale*d.length,height:scale*d.height,stroke:'var(--sub)','stroke-width':2,fill:'none','stroke-dasharray':'10 6'}));
  return svg;
 }

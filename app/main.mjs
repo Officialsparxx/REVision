@@ -94,11 +94,12 @@ addEngineTab();
 for (const b of $('nav').children) b.onclick = () => switchTo(b.dataset.page);
 $('about').onclick = () => {
   const count = info.fleet.cars.reduce((n, c) => n + c.variants.length, 0);
-  const studies = info.fleet.cars.flatMap((c) => c.variants).filter((v) => v.asset).length;
+  const studies = info.fleet.cars.flatMap((c) => c.variants).filter((v) => v.asset || v.exteriorStudy).length;
   let edition = studies ? 'Community preview' : 'Core preview';
   if (info.desktopModel) edition = 'Windows preview';
   else if (info.geometry.mod) edition = 'Full private study';
   else if (info.geometry.series) edition = 'Stock preview';
+  if (info.geometry.gp97) edition = info.geometry.stock ? 'Private with Grand Prix study' : 'Local Grand Prix study';
   dialog(
     brand.name + '   /   ' + brand.build,
     brandLockup(),
@@ -125,9 +126,13 @@ $('about').onclick = () => {
         ? localModels.state.ready
           ? 'The stock Riviera is installed. Garage uses the matching engine for each 1997 trim. Other supported years share the exterior only.'
           : 'Choose the 1997 Buick Riviera to install the detailed body, cabin and both 3800 engine options.'
-        : studies
-        ? 'Garage opens the detailed 1997 Riviera, a shared 1997 exterior for supported Rivieras, or the preliminary 1997 Grand Prix GTP cradle where applicable. Try Open hood and Open trunk on the Riviera. Reassemble returns both panels and separated parts to their original positions.'
-        : 'Core opens dimension diagrams. Use REVision for Windows to install the detailed Riviera.'
+        : info.geometry.gp97
+          ? info.geometry.gp97.assembly
+            ? 'Choose the US 1997 Grand Prix GTP sedan. Body study isolates the cockpit, hubs, L67 engine bay and underbody. The assembly includes estimated surfaces and schematic routes.'
+            : 'Select Pontiac, Grand Prix, 1997, GTP and Sedan for the visual exterior study. Body study isolates individual parts and exports assembled surfaces. The cabin, underbody and mounting geometry remain unresolved.'
+          : studies
+            ? 'Garage opens the detailed 1997 Riviera, a shared 1997 exterior for supported Rivieras, or the preliminary 1997 Grand Prix GTP cradle where applicable. Try Open hood and Open trunk on the Riviera. Reassemble returns both panels and separated parts to their original positions.'
+            : 'Core opens dimension diagrams. Use REVision for Windows to install the detailed Riviera.'
     ),
     small(
       'For cars without a detailed exterior, choose Show emergency placeholder in Dimensions to see an estimated body. Changing vehicles clears that choice.'

@@ -236,11 +236,20 @@ export function binary(key) {
   for (let i = 0; i < raw.length; i++) raw[i] = s.charCodeAt(i);
   return raw;
 }
-export async function inflate(key) {
+export async function inflate(key, expectedSha256 = null) {
   if (typeof DecompressionStream === 'undefined')
     throw Error('Open this file in a recent browser with gzip decompression support.');
   const installed = info.desktopModel && (key === 'stock' || key === 'series');
-  const stream = installed ? (await modelResource(key + '.gz')).body : new Blob([binary(key)]).stream();
+  const payload = installed ? null : binary(key);
+  if (expectedSha256 !== null) {
+    if (!payload || !globalThis.crypto?.subtle)
+      throw Error('Open the local HTML in a recent browser to verify the embedded model.');
+    const digest = await crypto.subtle.digest('SHA-256', payload);
+    const hash = [...new Uint8Array(digest)].map((v) => v.toString(16).padStart(2, '0')).join('');
+    if (hash !== expectedSha256)
+      throw Error('The embedded ' + key + ' file does not match its model. Reopen a complete copy.');
+  }
+  const stream = installed ? (await modelResource(key + '.gz')).body : new Blob([payload]).stream();
   return new Response(stream.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 export async function textAsset(key) {

@@ -2,6 +2,7 @@ import * as T from 'three';
 import { placeLabels } from './labels.mjs';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeLibrary } from './library.mjs';
+import { readGrandPrix } from './coach/grand-prix.mjs';
 import { captureLogo, themeColor as color } from './appearance.mjs';
 import { createOrientation } from './orientation.mjs';
 import { summary, unrated, viewAccuracy } from './accuracy.mjs';
@@ -29,6 +30,7 @@ export { xyz } from './coordinates.mjs';
 const directions = {
   quarter: ['Front quarter', 0.74, 0.27, 1],
   interior: ['Perspective', 0, 0, -1],
+  instruments: ['Gauges', 0, 0, -1],
   front: ['Front', 0, 0, 1],
   side: ['Side', 1, 0, 0],
   other: ['Opposite side', -1, 0, 0],
@@ -193,7 +195,12 @@ export function placeholder(...kids) {
 }
 async function resource(key) {
   if (!resources.has(key)) {
-    const task = inflate(key).then((bytes) => {
+    const gp = key === 'gp97' ? info.geometry.gp97 : null;
+    const task = inflate(key, key === 'gp97' ? (gp?.geometrySha256 ?? '') : null).then((bytes) => {
+      if (key === 'gp97')
+        return inflate('gp97Normals', gp?.normalSha256 ?? '').then((normals) =>
+          readGrandPrix(gp, bytes, normals)
+        );
       if (key === 'hardware') {
         if (bytes.byteLength !== info.hardware.bytes) throw Error('Hardware preview length is inconsistent.');
         return bytes;
@@ -232,7 +239,7 @@ export async function show(id, files, build, viewSet = carViews, preferred = vie
     populate(
       $('view'),
       viewSet.map((k) => [k, directions[k][0]]),
-      active.interior || !viewSet.includes(previous) ? preferred : previous
+      active.startView || (active.interior || !viewSet.includes(previous) ? preferred : previous)
     );
     resize();
     update(true);
@@ -332,6 +339,7 @@ function fit(dir) {
   if (!active || !width || !height) return;
   manualFraming = false;
   if (active.interior && $('view').value === 'interior') return fitInterior(active.interior);
+  if (active.instruments && $('view').value === 'instruments') return fitInterior(active.instruments);
   if (camera.isPerspectiveCamera) {
     const eye = camera.position;
     camera = new T.OrthographicCamera();
@@ -623,6 +631,10 @@ async function exportView() {
       ? 'Reference dimensions only. Layout offsets are illustrative.'
       : active.id === 'exterior'
         ? 'Placeholder geometry · Approximate shapes and part positions. Do not use for fit.'
+        : active.id === 'gp97'
+          ? active.lock?.()
+            ? info.geometry.gp97.status + ' · Exploded view. Parts are displaced.'
+            : info.geometry.gp97.status + ' · Estimated surfaces. Fit remains unverified.'
         : active.id === 'layout'
           ? active.lock?.()
             ? 'Exploded display · Positions are shifted. Do not use them for fit.'
@@ -732,7 +744,13 @@ function arrangeTags() {
 // vehicle to the photo dialog. The local photograph stays in a 2D canvas.
 export function visibleAssembly(id) {
   if (!showing(id)) throw Error('Wait for the selected assembly to finish loading.');
-  return library.families.values();
+  return (active.families || library.families).values();
+}
+
+// The Grand Prix is a self-contained store. A user-requested geometry check
+// or GLB save can share the same decode even on a system without WebGL.
+export function grandPrixStudy() {
+  return resource('gp97');
 }
 
 // Capture independent views with the same renderer and studio lighting.
@@ -774,7 +792,7 @@ export function projectPair(id, frames, bounds, angle, w, h) {
 }
 
 export function projectExterior(pose, target) {
-  const detailed = showing('riviera');
+  const detailed = showing('riviera') || showing('gp97');
   if (!detailed && (!active?.root || active.id !== 'exterior' || lost))
     throw Error('Reopen the 3D body before aligning a photo.');
   const lens = new T.PerspectiveCamera(pose.vfov, pose.aspect, 0.03, 300);

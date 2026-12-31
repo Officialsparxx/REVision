@@ -7,7 +7,7 @@ Read this before changing a shared model, the viewer, a build or the contributio
 - The owner sets the original-resolution Riviera as the quality standard across makes, years, cabins, engines and parts. Preserve the best supported authored surfaces and newer replacement assemblies. Reduce download size through reversible storage and selective installation. Any reduced representation must be separate, clearly labeled and explicitly chosen. Compare decoded coordinates and topology with the actual source, check the newer components independently and record any conversion for display or export. A lossless archive of an already simplified mesh does not recover its missing geometry.
 - Start with the highest-quality supported stock assembly. Use one master across Car, Body study, isolated parts, photo projection and exports. Keep comparison diagrams explicitly schematic. A missing asset or failed load must never trigger a rough substitute.
 - If no detailed exterior exists, default to the supported component study, dimensions or catalog entry. A rough body requires an explicit emergency choice. Clear that choice on vehicle, year, trim or body changes. Identify the placeholder in the picker, viewer, PNG and GLB.
-- The 1997 Riviera Supercharged is the detailed master. Matching 1995–99 applications may use the reference exterior under the profile rules. Exclude its powertrain on shared applications. The 1997 Grand Prix GTP has a provisional front cradle, not a complete body model. See [modeling](modeling.md) and [validation](validation.md).
+- The 1997 Riviera Supercharged is the detailed master. Matching 1995–99 applications may use the reference exterior under the profile rules. Exclude its powertrain on shared applications. Standard 1997 Grand Prix GTP builds retain their provisional front cradle where available. A separate local input supports the US sedan study. See [modeling](modeling.md) and [validation](validation.md).
 - Keep independent hood and trunk controls where the assembly has motion data. Use the authored pivots and linkage poses. Reassemble must restore the original coordinates. Check the closed, partially open, fully open and separated states. Block mesh measurements while moving parts are displaced. Keep assembled exports independent of the displayed pose.
 
 ## Sharing and personal work
@@ -39,6 +39,12 @@ When another chat changes a dependency, read its handoff before combining revisi
 Show a scoped [accuracy and confidence assessment](accuracy.md) with each model, including isolated parts, diagrams, emergency placeholders, photo alignment and captures. Include the assessment in study GLBs. Clear it during loads and failures. A new view without evidence starts unrated. Keep geometry, fit decisions and the original model downloads independent of the label.
 
 For the US 1997 Riviera, compare both wheelbases and both tracks from the assembled tire bounds to the owner manual and brochure at printed precision. Both sources agree at 113.8, 62.5 and 62.6 in. The height difference of 0.6 in remains open. Do not transfer those checks to another year, a modified body or hidden interfaces. Use `tests/accuracy.mjs` for wrong and missing geometry, and `tests/appearance.py` and `tests/garage.py` for transitions, captures and recovery. Independent body surface measurements and physical fit checks are still needed.
+
+### Optional Grand Prix sedan reader
+
+Only an explicitly supplied [local study](grand-prix-assembly.md) enables these controls. The US 1997 GTP sedan has two possible study inputs, the earlier exterior and the later assembly. Show the exact year and trim when grouping cars by their shared profile. Keep the provisional front frame separate. No new pack is assigned to the catalog or Windows installer.
+
+In an isolated checkout, only one of 572 body choices qualified for either input. The two native ZIPs round-tripped through the Garage action. Assembled GLB geometry matched the independent exports. Check the study, displayed offsets and confidence separately. Wiper alternatives, grouped roof and glass dimensions, estimated hub depth, interior structure and mechanical fit still need application-specific evidence. Captures and exports must not inherit a scale check from another car.
 
 ### Distribution planning
 
