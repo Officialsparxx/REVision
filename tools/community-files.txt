@@ -205,6 +205,8 @@ tests/riviera-cabin.mjs
 tests/routes.mjs
 tests/search.mjs
 tests/series_pack.py
+tests/shared-exterior.mjs
+tests/source-kit.mjs
 tests/sightlines.mjs
 tests/transmissions.mjs
 tests/vehicles.mjs
