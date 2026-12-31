@@ -3,6 +3,7 @@
 import { checkDriveline, transmissionLabel } from './driveline.mjs';
 
 export const pairId = 'riviera-1997-series-ii-r1';
+export const cutId = 'riviera-1997-cut-r1';
 export const engines = { L67: 'Supercharged', L36: 'Naturally aspirated' };
 export const systems = {
   induction: 'Intake and air metering',
@@ -168,8 +169,33 @@ export function installedEngine(car, variant) {
 
 export function configureBody(cfg, geometry, car, variant, detail) {
   const meta = geometry.series;
-  const engine = detail && meta && installedEngine(car, variant);
+  const engine = detail && installedEngine(car, variant);
   cfg.groups = detail && geometry.stock?.groups;
+  // The carrier belongs to the stock nose. A shared body can use it even
+  // when the selected application has no installed engine. Keep an opt-out
+  // on redraw. The vehicle picker clears it for a new selection.
+  const riviera =
+    detail &&
+    car?.make === 'Buick' &&
+    car.model === 'Riviera' &&
+    !car.record &&
+    car.origin === 'US' &&
+    car.year >= 1995 &&
+    car.year <= 1999 &&
+    car.variants?.includes(variant) &&
+    variant.body === 'Coupe' &&
+    variant.exterior?.bodies?.Coupe === 'rv95';
+  if (riviera && geometry.stock?.frontPlate === 'riviera-script-1') cfg.frontPlate ??= true;
+  else delete cfg.frontPlate;
+  // A standalone Cut package has no dependency on the combined local kits.
+  const { cut } = geometry;
+  if (
+    cut &&
+    (geometry.mod || cut.packId !== cutId || cut.basePackId !== pairId || geometry.stock?.packId !== pairId)
+  )
+    throw Error('Use the separate Cut study with its matching 1997 stock package.');
+  cfg.cutStudy = Boolean(cut && engine);
+  if (cut && (!cfg.cutStudy || cfg.style === 'wide')) cfg.style = 'stock';
   cfg.power =
     engine && meta?.components
       ? selectPower(meta, engine, { host: true, transmission: true, cover: true })
@@ -177,7 +203,15 @@ export function configureBody(cfg, geometry, car, variant, detail) {
 }
 
 export function bodyResources(cfg) {
-  return ['stock', ...(cfg.style === 'stock' ? [] : ['mod']), ...(cfg.power ? ['series'] : [])];
+  const kit = cfg.style === 'stock' ? [] : [cfg.cutStudy ? 'cut' : 'mod'];
+  return ['stock', ...kit, ...(cfg.power ? ['series'] : [])];
+}
+
+export function bodyStyles(cfg, geometry) {
+  const styles = [['stock', 'Stock']];
+  if (geometry.mod || cfg.cutStudy) styles.push(['cut', 'Cut']);
+  if (geometry.mod) styles.push(['wide', 'GT Wide']);
+  return styles;
 }
 
 export function partInfo(power, id, layer) {

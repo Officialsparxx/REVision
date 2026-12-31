@@ -4,20 +4,24 @@ REVision is an offline app for exploring how cars are put together. Compare two 
 
 Start with a car from **Chassis Atlas**, the built-in vehicle library, or create a record for your own car by year, make and model. You can get started without an account, programming experience or a 3D model of your car.
 
+**Questions or ideas?** Join the [REVision and WRAITH Facebook group](https://www.facebook.com/groups/1829332021622691) to ask about a model, compare notes and share your builds.
+
 ## Try it
 
-**[Download the offline browser viewer](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip) (53.93 MB)** for a first look. Extract the ZIP and open **REVision-Stock.html** in a current browser. The detailed 1997 Buick Riviera is included.
+**[Download REVision for Windows x64](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Windows-x64.zip) (2.85 MB)** to get the app without vehicle packs. Extract the entire ZIP and open **REVision.exe**. Browse the catalog, compare dimensions and use the hardware tools right away.
 
-**[Download REVision for Windows x64](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Windows-x64.zip) (2.85 MB)** to start with the catalog, dimensions and hardware. Extract the entire ZIP and open **REVision.exe**. You can install the Riviera separately from **Garage**.
+**[Choose a model](docs/library.md)** when you want detailed 3D. Windows downloads only the package you select in **Garage** and saves it for offline use. One Riviera package covers both 1997 trims.
+
+**[Get the browser viewer with the Riviera included](https://github.com/Officialsparxx/REVision/releases/download/v0.2.0-preview.1/REVision-Stock-Offline.zip) (53.93 MB)** if you want the car bundled. Extract the ZIP and open **REVision-Stock.html** in a current browser.
 
 The 3D view requires WebGL 2 and enough graphics memory for the selected model. The Windows preview is unsigned and requires .NET Framework 4.8 and Microsoft Edge WebView2. [Preview notes and checksums](https://github.com/Officialsparxx/REVision/releases/tag/v0.2.0-preview.1)
 
 <details>
 <summary>Install the 3D model on Windows, online or offline</summary>
 
-In **Garage**, choose the **1997 Buick Riviera** and select **Download full sized version**. One 50.76 MB package covers both trims. When **Installed on this PC** appears, you can reopen the car offline.
+In **Garage**, choose the **1997 Buick Riviera** and select **Download full sized version**. Both trims share one package. When **Installed on this PC** appears, you can reopen the car offline.
 
-For an offline installation, place the [stock Riviera ZIP](https://github.com/Officialsparxx/REVision/releases/download/riviera-1997-v1/Riviera-1997-Full.zip) beside **REVision.exe** without extracting it, then use the same button. The browser viewer can also save a copy of this ZIP.
+For an offline installation, place the [stock Riviera ZIP from the library](docs/library.md#available-models) beside **REVision.exe** without extracting it, then use the same button. The browser viewer can also save a copy of this ZIP.
 
 [Windows setup and storage](docs/desktop.md) · [Model download guide](docs/model-downloads.md)
 
@@ -27,7 +31,8 @@ For an offline installation, place the [stock Riviera ZIP](https://github.com/Of
 
 | Goal | Where to start |
 | --- | --- |
-| Explore a car in 3D | In **Garage**, select the **1997 Buick Riviera Supercharged**. Drag **Open hood** and switch to **Hood detail**. Try **Open trunk**, then **Reassemble** to close both panels. |
+| Explore a car in 3D | In **Garage**, select the **1997 Buick Riviera Supercharged**. Drag **Open hood** and switch to **Hood detail**. Try **Open trunk**, then **Reassemble** to close both panels. Builds from this source also have [door sliders](docs/riviera-cabin.md#opening-the-doors). |
+| Customize a Riviera | In builds from this source, open **Cabin parts** and preview a local STL in place of an original part. Use [Upholstery and inlays](docs/parts-layout.md#change-upholstery-and-inlays) for custom materials or select **1999** for the [Silver Arrow preview](docs/riviera-cabin.md#1999-silver-arrow). |
 | Compare two cars | Open **Garage → Compare cars**. Align the outlines at the front axle and compare length, width and wheelbase. Check **Dimension sources** for the original figures. |
 | Start a project for your car | Choose **Garage → Add or open → Create a vehicle**. Enter the measurements you know, record their sources and leave the rest blank. Choose **Save project** to keep a copy. |
 | Design a part | Open **Garage → Parts layout**. Use **Create a part** to draw a plate and add holes, or import an STL file. [Parts layout guide](docs/parts-layout.md) |
@@ -69,7 +74,7 @@ A single measurement or a correction with a source can help. In **Contribute**, 
 
 ## Build Core locally
 
-Core includes the catalog, dimension diagrams, part designer, hardware and evidence tools. You can build it from the repository alone. The detailed car requires separate model files.
+**Cloning this repo or using Code → Download ZIP leaves the vehicle packs on GitHub.** The source includes editable design code, the catalog and package metadata. Detailed model ZIPs are separate release assets. Building Core requires development dependencies, and you can use it without any vehicle downloads.
 
 <details>
 <summary>Build and test Core, Windows and the offline browser viewer</summary>
@@ -108,7 +113,8 @@ node tests/model-downloads.mjs build/stock/REVision-Stock.html Riviera-1997-Full
 - In builds made from this source, **Garage → 3800 guide** lists US vehicles by engine generation. The optional [3800 parts comparison](docs/3800-combinations.md) requires a matching private model. The guide works without it.
 - The [editable Riviera cabin components](https://github.com/Officialsparxx/REVision/blob/main/cabin/README.md) and the 1997 Grand Prix GTP [exterior](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix.md) and [assembly](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix-assembly.md) are independent Python studies. Some components are newer than the installed car. They leave the default assemblies unchanged.
 - The [LS1 casting study](https://github.com/Officialsparxx/REVision/blob/main/docs/ls1-assembly.md) builds a standalone 3D viewer and editable CAD for the US 2002 Camaro Z28 with the MM6 manual. It includes the block, clutch housing, engine mounts and a replacement oil pan. Physical fit remains unverified.
-- **Community review** includes the detailed stock 1997 Buick Riviera and a provisional 1997 Grand Prix GTP front cradle. Seven other matching Riviera configurations reuse the 1997 exterior without its engine or transmission. The [review build guide](docs/community-build.md) explains the input revisions and pending rights review.
+- **Stock and Cut review** adds an independently reconstructed short-bumper appearance to the offline stock viewer. It is a separate [local review build](docs/model-downloads.md#stock-and-cut-review). The published stock ZIP stays unchanged.
+- **Community review** includes the detailed stock 1997 Buick Riviera and a provisional 1997 Grand Prix GTP front cradle. Eight other matching Riviera configurations reuse the 1997 exterior without its engine or transmission in this build. The [review build guide](docs/community-build.md) explains the input revisions and pending rights review.
 - The full private study adds separate body kits, the transmission Swap Bench and a working research index. These assets are outside the public downloads.
 
 ### Build the Community review edition

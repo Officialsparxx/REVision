@@ -12,9 +12,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from build_app import (SERIES_PAIR, check_private, edition_fleet, generate, model_pin, public_downloads,
                        read_geometry, reviewed_stock)
 from model_downloads import release_downloads, stock_download
+from model_catalog import GUIDE, check_guide, listing, updated
 
 
 class Downloads(unittest.TestCase):
+    def test_user_catalog(self):
+        check_guide()
+        fleet = edition_fleet(False)
+        catalog = public_downloads(fleet)
+        source = GUIDE.read_text(encoding="utf8")
+        self.assertEqual(updated(source), source)
+        for item in catalog.values():
+            self.assertEqual(source.count(item["url"]), 1)
+            self.assertEqual(source.count(item["sha256"]), 1)
+            self.assertIn(f"{item['bytes']:,} bytes", source)
+        self.assertIn("no published model packages", listing(fleet, {}))
+        with self.assertRaisesRegex(ValueError, "one generated"):
+            updated(source + source)
+        item = dict(label="Example | [unsafe](link) <tag>", bytes=1024, sha256="b" * 64,
+                    url="https://github.com/example/car-models/releases/download/v1.0/model.zip")
+        text = listing(fleet, {SERIES_PAIR: item})
+        self.assertEqual(text.count(item["url"]), 1)
+        self.assertIn("Base L36", text)
+        self.assertIn("Supercharged L67", text)
+        self.assertNotIn("[unsafe]", text)
+        self.assertNotIn("<tag>", text)
+        self.assertNotIn("1995", text)
+        self.assertNotIn("Grand Prix", text)
+
     def test_public_boundaries(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -40,8 +40,17 @@ def check_support(page, container):
     expect(menu.locator("a").first).to_be_hidden()
 
 
+def check_community(page):
+    group = page.get_by_role("dialog").get_by_role("link", name="REVision and WRAITH Facebook group")
+    expect(group).to_be_visible()
+    expect(group).to_have_attribute("href", "https://www.facebook.com/groups/1829332021622691")
+    expect(group).to_have_attribute("target", "_blank")
+    expect(group).to_have_attribute("rel", "noopener noreferrer")
+
+
 def check_downloads(page):
     page.locator("#about").click()
+    check_community(page)
     check_support(page, "#dialog")
     with page.expect_download() as result:
         page.get_by_role("button", name="Save logo as SVG").click()

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {applicable} from '../app/vehicles.mjs';
+import {configureBody} from '../app/engines/assembly.mjs';
 import {availability, garageMode} from '../app/coach/availability.mjs';
 import {exteriorOptions} from '../app/coach/build.mjs';
 import {profileFor,profileUses,detailedBody,yearRanges} from '../app/coach/profiles.mjs';
@@ -33,7 +34,7 @@ assert.throws(()=>profileFor({...sample,a:sample.b},'a'));
 assert.equal(yearRanges([1993,1991,1998,1992,1991]),'1991–1993, 1998');
 
 const uses=profileUses(cars,'rv95');
-assert.equal(uses.length,8);
+assert.equal(uses.length,9);
 assert.equal(yearRanges(uses.map(({car})=>car.year)),'1995–1999');
 const match=(records,c,v)=>detailedBody(records,c,v,exteriorOptions(c,v,profiles)[0]);
 let masters=0;
@@ -42,6 +43,19 @@ for(const {car,variant} of uses){
  assert.equal(hit?.car.year,1997);
  assert.equal(hit?.variant.engine,'L67');
  assert.equal(hit.shared,!applicable(car,variant));
+ const cfg={style:'stock',hidden:new Set()};
+ const geo={stock:{frontPlate:'riviera-script-1'}};
+ const plate={zone:'stock.nose',piece:'plate',motion:'body'};
+ configureBody(cfg,geo,car,variant,hit);
+ assert.equal(cfg.frontPlate,true);
+ assert(showBody(plate,cfg,hit.shared));
+ cfg.frontPlate=false;
+ configureBody(cfg,geo,car,variant,hit);
+ assert(!showBody(plate,cfg,hit.shared));
+ configureBody(cfg,geo,car,variant,null);
+ assert.equal(cfg.frontPlate,undefined);
+ configureBody(cfg,geo,car,variant,hit);
+ assert(showBody(plate,cfg,hit.shared));
  if(!hit.shared)masters++;
 }
 assert.equal(masters,1);
@@ -84,7 +98,7 @@ for(const fleet of [cars,community,core]){
       if(models.cradle)assert.equal(mode,'frame');
     }
   }
-  assert.equal(counts.model,fleet===core?0:8);
+  assert.equal(counts.model,fleet===core?0:9);
   assert.equal(counts.frame,fleet===core?0:2);
   assert(counts.dimensions>200);
 }
@@ -115,4 +129,4 @@ isolateBody(cfg,false,'lip');
 cfg.spoiler=false;
 reconcileBody(cfg,false);
 assert(showBody(grille,cfg));
-console.log('One 1997 master, eight Riviera applications, explicit profile inheritance, isolation and host separation OK.');
+console.log('One 1997 master, nine Riviera applications, explicit profile inheritance, isolation and host separation OK.');

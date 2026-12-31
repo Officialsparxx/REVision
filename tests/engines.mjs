@@ -6,10 +6,12 @@ import { Group, Vector3 } from 'three';
 import { makeAssetStore } from '../app/library.mjs';
 import {
   pairId,
+  cutId,
   validateSeries,
   installedEngine,
   selectPower,
   bodyResources,
+  bodyStyles,
   configureBody,
 } from '../app/engines/assembly.mjs';
 import { initialStudy, inspect, changeEngine, referenceFile, findParts } from '../app/engines/inspection.mjs';
@@ -141,6 +143,71 @@ assert.ok(!availableLayers(cfg, true).engine);
 assert.ok(!showBody({ zone: 's2.both', motion: 'engine', piece: 'block' }, cfg, true));
 configureBody(cfg, { stock: {} }, riv, sc, { shared: false });
 assert.ok(showBody({ zone: 'all', motion: 'body', piece: 'engine' }, cfg, false));
+assert.equal(cfg.frontPlate, undefined);
+for (const variant of [sc, na]) {
+  const shared = variant === na;
+  const geometry = { stock: { ...stock, frontPlate: 'riviera-script-1' }, series: meta };
+  const body = { style: 'stock', hidden: new Set(), spread: 0 };
+  const [plate, nose] = ['plate', 'frontskin'].map((piece) => {
+    const group = new Group();
+    group.userData = { zone: 'stock.nose', motion: 'body', piece };
+    return group;
+  });
+  const update = () => {
+    configureBody(body, geometry, riv, variant, { shared });
+    poseBody([plate, nose], geometry.stock, body, shared);
+  };
+  update();
+  assert.ok(plate.visible && nose.visible && availableLayers(body, shared).plate);
+  body.spread = 80;
+  update();
+  assert.ok(nose.position.z > 0 && plate.position.equals(nose.position));
+  isolateBody(body, shared, 'plate');
+  update();
+  assert.ok(plate.visible && !nose.visible && plate.position.length() === 0);
+  isolateBody(body, shared, 'all');
+  for (const style of ['cut', 'wide']) {
+    body.style = style;
+    update();
+    assert.ok(!plate.visible && !availableLayers(body, shared).plate);
+  }
+  body.style = 'stock';
+  update();
+  assert.ok(plate.visible);
+  body.frontPlate = false;
+  update();
+  assert.ok(nose.visible && !plate.visible && !availableLayers(body, shared).plate);
+  configureBody(body, geometry, { ...riv, year: 1993 }, variant, { shared: true });
+  assert.equal(body.frontPlate, undefined);
+  update();
+  assert.ok(plate.visible);
+  configureBody(body, geometry, riv, variant, null);
+  assert.equal(body.frontPlate, undefined);
+  const options = (data) => bodyStyles(body, data).map(([id]) => id);
+  assert.deepEqual(options(geometry), ['stock']);
+  const cut = { packId: cutId, basePackId: pairId };
+  const preview = { ...geometry, cut };
+  const local = { ...geometry, mod: {} };
+  const select = (data) => configureBody(body, data, riv, variant, { shared });
+  select(preview);
+  assert.deepEqual(options(preview), ['stock', 'cut']);
+  assert.deepEqual(bodyResources(body), ['stock', 'series']);
+  body.style = 'cut';
+  body.spoiler = true;
+  select(preview);
+  assert.deepEqual(bodyResources(body), ['stock', 'cut', 'series']);
+  assert.ok(!availableLayers(body, shared).lip && !showBody(plate.userData, body, shared));
+  assert.throws(() => select({ ...local, cut }), /separate Cut/);
+  assert.throws(() => select({ ...preview, cut: { ...cut, basePackId: 'other' } }), /matching/);
+  configureBody(body, preview, { ...riv, year: 1996 }, variant, { shared: true });
+  assert.equal(body.style, 'stock');
+  assert.deepEqual(options(preview), ['stock']);
+  body.style = 'wide';
+  select(local);
+  assert.deepEqual(options(local), ['stock', 'cut', 'wide']);
+  assert.deepEqual(bodyResources(body), ['stock', 'mod', 'series']);
+  assert.ok(availableLayers(body, shared).lip);
+}
 console.log('Series II revisions, trim, equipment, scope, part search and route boundaries passed.');
 
 const header = async (blob) => {

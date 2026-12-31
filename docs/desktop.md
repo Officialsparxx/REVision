@@ -5,10 +5,10 @@ The Windows x64 preview uses one local application folder and a separate model l
 ## First use
 
 1. Extract the Windows ZIP. Keep the executable, DLLs and notices together. Run **REVision.exe** from the extracted folder. This preview is unsigned. Download it only from the [project releases](https://github.com/Officialsparxx/REVision/releases) and compare its SHA-256 with the value on the release page.
-2. In **Garage**, choose **Buick → Riviera → 1997**. Select **Download full sized version**. One package includes both engine options. A successful install opens the model and adds the Engine workspace.
+2. In **Garage**, open **Model library → Downloads** or choose **Buick → Riviera → 1997** in the vehicle menus. Select **Download full sized version**. Both trims share one package. When **Installed on this PC** appears, choose **Open car** for either trim. A successful install also adds the Engine workspace.
 3. Close and reopen the app. It checks the installed file locally. You can now use the model offline. A separate account or Git installation is unnecessary.
 
-For a manual transfer, save the [stock model ZIP](https://github.com/Officialsparxx/REVision/releases/download/riviera-1997-v1/Riviera-1997-Full.zip) beside **REVision.exe** and leave it zipped. Use the same button. A matching local copy takes priority over the network. After installation you can remove the transfer copy.
+For a manual transfer, save the stock ZIP from the [model library](library.md) beside **REVision.exe** and leave it zipped. Use the same button. A matching local copy takes priority over the network. After installation you can remove the transfer copy.
 
 The app uses Windows x64, .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The interactive 3D view requires WebGL 2 and enough graphics memory for the selected geometry. The L67 view has about 20.1 million triangles. The model is a reconstruction with estimated dimensions and unresolved fit questions.
 

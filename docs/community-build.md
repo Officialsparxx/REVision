@@ -9,6 +9,8 @@ Open **REVision-Community.html** to try the detailed stock models offline. The C
 | Provisional Grand Prix GTP front cradle | — | Yes | Yes |
 | Cut, GT Wide, Swap Bench and research archive | — | — | Yes |
 
+The [separate Stock and Cut review](model-downloads.md#stock-and-cut-review) uses a different build command and a verified Cut-only pair. This leaves Core, Community, the standard stock downloads and the private kit archive independent.
+
 The 1997 Riviera Supercharged is a visual reconstruction. Other supported 1995–99 configurations share its exterior under the year, body, tire and dimensional checks in the source. Their powertrains are omitted. The Grand Prix study covers the front cradle and steering. None of these studies establishes physical fit.
 
 ## Rebuild from the review kit

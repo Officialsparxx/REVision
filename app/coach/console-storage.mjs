@@ -12,6 +12,7 @@ export const storageLabels={
 };
 
 export function storageChoices(cfg){
+  if ((cfg.cabinSlots?.console?.mode ?? 'stock') !== 'stock') return [];
   return Object.keys(storageLabels).filter(id=> cfg.cabin95!=='tape'||!id.startsWith('tray'));
 }
 

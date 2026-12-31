@@ -1,8 +1,15 @@
 // Pose an inspectable part in assembled coordinates. The same BufferGeometry
 // feeds rendering, ray tests and export. Never accumulate floating-point turns.
-import { Matrix3, Matrix4, Vector3 } from 'three';
+import { Box3, Matrix3, Matrix4, Vector3 } from 'three';
 
 const original = new WeakMap();
+// A replacement can be installed while a storage lid is still open.
+export function restBounds(geometry) {
+  const saved = original.get(geometry);
+  if (saved?.active) return new Box3().setFromArray(saved.position);
+  return geometry.boundingBox ?? new Box3().setFromBufferAttribute(geometry.attributes.position);
+}
+
 export function poseCabinPart(geometry, tag, {pivotMM, offsetMM, axis, angle} = {}) {
   let saved = original.get(geometry);
   if (tag === (saved?.active ?? null)) return;

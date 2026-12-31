@@ -5,6 +5,8 @@ REVision    /    Local preview
 2. Double-click the HTML app. If asked, choose a current Chrome, Edge or Firefox browser.
 3. No sign-in, installer or Python environment is needed. The 3D view requires WebGL 2.
 
+For questions and discussion, open About and choose REVision and WRAITH Facebook group.
+
 APPEARANCE
 
 Use Theme (the half-shaded circle) to choose Ignition, Midnight, Studio or Heritage. The app remembers the theme when the browser allows local storage. Open About and choose Save logo as SVG to keep a copy in the current colors. Save view uses the same colors for the PNG.
@@ -15,7 +17,11 @@ GARAGE
 
 Choose Find a car. Try 92 LeSabre, 99 GP GTP, Regal GS or an ID such as 7BMB. Pick a body, year and trim. You can also navigate with the individual selectors. Choose Compare cars to overlay two profiles at the same scale or compare axle tracks. The CSV gives millimetres and leaves gaps for missing specifications.
 
-With the stock package installed or included, choose the 1997 Buick Riviera Supercharged. Drag Open hood and Open trunk independently. Choose Hood detail or Trunk detail to watch the motion at a fixed scale. Rear quarter shows the whole car. Reassemble closes both panels, removes separation and restores the ruler. The trunk follows its modeled linkage. Its flexible cable is shown only in the closed position.
+With the stock package installed or included, choose the 1997 Buick Riviera Supercharged. Open the hood, trunk or either door with the sliders. Choose Hood detail or Trunk detail to watch the motion at a fixed scale. Door travel is illustrative. Rear quarter shows the whole car. Reassemble closes the panels, removes separation and restores the ruler. The trunk follows its modeled linkage. Its flexible cable is shown only in the closed position.
+
+Choose 1999 for the Silver Arrow preview, or select Supercharged for the regular trim. Stock Rivieras show the front plate holder by default. Paint and interior follows the model year. Explore interior opens close-ups, including Driver headrest and Glove box and script.
+
+In Cabin parts, preview a local STL or hide a part. The console and shifter can change separately, as can the two door inserts. Upholstery and inlays accepts local PNG and JPEG textures. Changing selections or reloading clears local edits. Visible-parts GLB includes visible imports and applied textures. Check the contents before sharing. See docs/parts-layout.md.
 
 Car and Body study use the same detailed geometry. In Body study, isolate a group or choose Use in Blender to save the selected layers as an assembled GLB in metres. A photo check also uses the assembled body. Save view captures the current open or separated pose.
 

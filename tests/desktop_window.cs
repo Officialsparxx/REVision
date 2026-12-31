@@ -37,21 +37,55 @@ internal static class WindowCheck
             "=== 'Download full sized version' && !document.querySelector('[data-page=engine]')", "installer");
         if (await web.ExecuteScriptAsync("document.createElement('canvas').getContext('webgl2') === null") != "true")
             throw new Exception("WebGL must be disabled for this test");
-        Console.WriteLine("Fresh Garage opened, WebGL disabled. Clicking Download full sized version.");
-        await web.ExecuteScriptAsync("document.querySelector('.modelDownload button').click()");
+        Console.WriteLine("Fresh Garage opened, WebGL disabled. Checking Model library.");
+        const string openLibrary = "document.querySelector('#inspector .libraryLink').click()";
+        const string packaged = "document.querySelectorAll('#dialog[open] .libraryPackage').length === 1 && " +
+            "document.querySelectorAll('#dialog .libraryTrim').length === 2";
+        const string available = packaged + " && document.querySelector('.libraryStatus').textContent === 'Available to install'";
+        await web.ExecuteScriptAsync(openLibrary);
+        await WaitFor(available, "one downloadable package for two trims");
+        const string tabs = "document.querySelectorAll('.libraryView .seg button')";
+        await web.ExecuteScriptAsync(tabs + "[1].click()");
+        await WaitFor("document.querySelector('.carTile')?.textContent.includes('Riviera') && " +
+            "document.querySelector('.carTile').textContent.includes('Available to install')", "discoverable 3D study");
+        await web.ExecuteScriptAsync(tabs + "[2].click(); document.querySelector('.libraryTrim button').click()");
+        await WaitFor("document.querySelector('.librarySelection .modelDownload button:not(:disabled)')", "trim installer");
+        await web.ExecuteScriptAsync("document.querySelector('#dialogContent > button').click()");
+        await WaitFor(available, "return to Downloads");
+        if (installs != 0 || geometryReads != 0) throw new Exception("Browsing fetched geometry");
+        await web.ExecuteScriptAsync("document.querySelector('.libraryPackage .modelDownload button').click()");
         const string ready = "document.querySelector('.installedModel')?.textContent.includes('Installed on this PC')" +
             " && document.querySelector('[data-page=engine]') && document.querySelector('#subject').textContent.includes('Riviera')" +
             " && document.querySelector('#empty').textContent.includes('3D needs WebGL 2')";
         await WaitFor(ready, "the installed model and explicit graphics limitation");
+        const string installed = packaged + " && document.querySelector('.libraryStatus').textContent === 'Installed on this PC'" +
+            " && !document.querySelector('.libraryPackage .modelDownload button')";
+        await WaitFor(installed, "the open library updating in place");
+        await web.ExecuteScriptAsync("Array.from(document.querySelectorAll('.libraryTrim')).find(" +
+            "e => e.textContent.includes('L67')).querySelector('button').click()");
+        await WaitFor("!document.querySelector('dialog').open && document.querySelector('#subtitle').textContent.includes('L67')",
+            "the installed Supercharged trim");
+        const string plate = "Array.from(document.querySelectorAll('label.check')).find(" +
+            "e => e.textContent.trim() === 'Front display plate')?.querySelector('input')";
+        await WaitFor(plate + "?.checked", "the stock L67 display plate");
+        await web.ExecuteScriptAsync(plate + ".click()");
+        await WaitFor(plate + "?.checked === false", "the plate opt-out after redraw");
         await web.ExecuteScriptAsync("const t = document.querySelector('select[aria-label=Trim]'); " +
             "t.selectedIndex = 1; t.dispatchEvent(new Event('change'))");
         await WaitFor("document.querySelector('#subtitle').textContent.includes('L36') && " +
-            "document.querySelector('.installedModel')", "the second trim");
+            "document.querySelector('.installedModel') && " + plate + "?.checked", "the stock L36 display plate");
         await web.ExecuteScriptAsync("document.querySelector('[data-page=engine]').click()");
         await WaitFor("document.querySelector('#subject').textContent.includes('3800') && " +
             "document.querySelector('.installedModel')", "the Engine workspace");
         web.Reload();
         await WaitFor(ready, "startup from the installed library");
+        await WaitFor(plate + "?.checked", "the stock display plate after restart");
+        await web.ExecuteScriptAsync(openLibrary);
+        await WaitFor(installed, "both trims available locally after restart");
+        await web.ExecuteScriptAsync("Array.from(document.querySelectorAll('.libraryTrim')).find(" +
+            "e => e.textContent.includes('L36')).querySelector('button').click()");
+        await WaitFor("!document.querySelector('dialog').open && document.querySelector('#subtitle').textContent.includes('L36')",
+            "the installed Base trim from the package");
         if (installs != 1 || starts != 2 || geometryReads != 0)
             throw new Exception(String.Format("Install, status and mesh counts: {0}, {1}, {2}",
                 installs, starts, geometryReads));

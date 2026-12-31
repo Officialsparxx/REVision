@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {exteriorOptions} from '../app/coach/build.mjs';
+import {exteriorOptions, parts} from '../app/coach/build.mjs';
 import {exportStudy} from '../app/coach/export.mjs';
 import {braking} from '../app/coach/rolling.mjs';
 // The binary, texture-free path in the Three.js exporter needs just this
@@ -67,4 +67,21 @@ for(const [key] of separated.groups)assert.deepEqual(separated.center(key),full.
 await assert.rejects(convert(0,[...full.groups.keys()]),/one layer/);
 await assert.rejects(exportStudy({...car,record:{}},variant,opt,ref,{}),/built-in/);
 await assert.rejects(exportStudy(car,variant,opt,{},{}),/built-in/);
+const riviera = {};
+for(const id of ['rv88','rv89','rv95'])riviera[id]=await json('profiles/'+id);
+for(const year of [1988,1992,1999]){
+ const donor=fleet.cars.find(c=>c.year===year&&c.model==='Riviera');
+ const trim=donor.variants[0];
+ const [choice]=exteriorOptions(donor,trim,riviera);
+ const hidden=new Set(Object.keys(parts).filter(k=>k!=='frontHolder'));
+ const data=await exportStudy(donor,trim,choice,choice.sources[0],{paint:0,spread:95,hidden},fleet.sources);
+ const size=new DataView(data).getUint32(12,true);
+ const {nodes}=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,size)));
+ const carrier=nodes.find(n=>n.extras?.layer==='frontHolder');
+ assert.equal(carrier.extras.geometry,'placeholder');
+ const detail=nodes.find(n=>n.extras?.wheelbaseMM).extras;
+ assert.match(detail.frontHolder,/estimated/);
+ assert.match(detail.frontBlankSource,/txdmv/);
+ assert(!detail.plateSource);
+}
 console.log('GLB layer selection, source, scale, axes, zero exploded offsets and distinct brake diameters passed.');

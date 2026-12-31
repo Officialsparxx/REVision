@@ -58,10 +58,11 @@ for (const car of cars) {
     if (!detail) continue;
     const body = {};
     configureBody(body, reopened.geometry, car, variant, detail);
+    assert.equal(body.frontPlate, true);
     supported.push([car.year, body.power?.engine || null]);
   }
 }
-assert.equal(supported.length, 8);
+assert.equal(supported.length, 9);
 assert.deepEqual(supported.filter(([year]) => year === 1997).map(([, id]) => id).sort(), ['L36', 'L67']);
 assert.ok(supported.every(([year, engine]) => year === 1997 || !engine));
 for (const bad of [{ packId: 'wrong' }, { nativeSurfaces: null }, { referenceFrame: 'other-car' }]) {
@@ -74,4 +75,4 @@ for (const bad of [{ packId: 'wrong' }, { nativeSurfaces: null }, { referenceFra
   assert.deepEqual(subject.geometry, {});
   assert.ok(subject.fleet.cars.every((c) => c.variants.every((v) => !v.asset)));
 }
-console.log('Install, deferred activation, offline reopen, both engines, eight body references and errors passed.');
+console.log('Install, deferred activation, offline reopen, both engines, nine Riviera selections and errors passed.');

@@ -1,5 +1,7 @@
 import {availability} from './coach/availability.mjs';
-import {button,small,div,el,select,segment,slider,input,download,note,dialog,links,details,label,closeDialog,info,length,units,number,title,row} from './ui.mjs';
+import {groupModels,matchingPackages,modelIndex} from './model-library.mjs';
+import {localModels,packageControl,packageSize} from './model-downloads.mjs';
+import {$,button,small,div,el,select,segment,slider,input,download,note,dialog,links,details,label,closeDialog,info,length,units,number,title,row} from './ui.mjs';
 import {vehicleIndex,filterVehicles,snapshot,compareVehicles,comparisonCsv,defaultComparison} from './fleet.mjs';
 import {comparisonPlot,studyElevation,thumbnail} from './coach/elevation.mjs';
 import {table} from './measure-dialog.mjs';
@@ -27,7 +29,7 @@ function searchField(values,change,include=()=>true){
  function filter(){
    const shown=filterVehicles(values.filter(include),field.value);
    result.textContent=shown.length?shown.length+' matching configuration'+(shown.length===1?'':'s'):'No cars match yet. Try a model or two-digit year.';
-   change(shown);
+   change(shown,result);
  }
  field.oninput=filter;
  return {controls,field,filter};
@@ -36,106 +38,264 @@ function baseline(row,option,index){
  const seeded=option?{...row,opt:option}:row;
  return snapshot(seeded,index<row.refs.length?index:0);
 }
-export function fleetButtons(fleet,car,variant,opt,reference,open){
- const launch=compare=>{
-    const rows=vehicleIndex(fleet,info.profiles,info.fleet.units);
-    const first=findRow(rows,{car,variant,body:opt?.body||variant.body});
-    const active=first?.refs.length?baseline(first,opt,reference):null;
-    function visit(item){
-       closeDialog();
-       open(item);
+export function fleetButtons(fleet, car, variant, opt, reference, open) {
+  const launch = (view) => {
+    const rows = vehicleIndex(fleet, info.profiles, info.fleet.units);
+    const first = findRow(rows, { car, variant, body: opt?.body || variant.body });
+    const active = first?.refs.length ? baseline(first, opt, reference) : null;
+    function visit(item) {
+      closeDialog();
+      open(item);
     }
-    if(compare&&active)compareDialog(rows,active,visit);
-    else browse(rows,active,visit);
- };
- return [button('Find a car',()=>launch(false),'inline','search'),button('Compare cars',()=>launch(true),'minor','compare')];
+    if (view === 'compare' && active) compareDialog(rows, active, visit);
+    else browse(rows, active, visit, view === 'compare' ? 'all' : view);
+  };
+  return [
+    button('Find a car', () => launch('all'), 'inline', 'search'),
+    button('Compare cars', () => launch('compare'), 'minor', 'compare'),
+    button('Model library', () => launch('downloads'), 'inline libraryLink', 'download'),
+  ];
 }
 
-function browse(rows,active,visit){
- const container=div('fleetTiles');
- const cards=new Map();
- const models=new Map(rows.map(item=>[item,availability(info.fleet.cars,item.car,item.variant,item.opt,info.geometry.review)]));
- function priority(item){
-   const {detail,grandPrix,cradle,review}=models.get(item);
-   if(grandPrix)return 0;
-   if(detail)return detail.shared?1:0;
-   return cradle||review?2:3;
- }
- function quality(item){
-   const {label,placeholder,cradle,review}=models.get(item);
-   if(review)return item.car.year+' '+item.variant.trim+' · '+label;
-   return placeholder&&!cradle?'Dimensions · Optional placeholder':label;
- }
- let studiesOnly=false;
- function display(items){
-   const groups=new Map();
-   for(const item of items){
-     const key=item.opt?.id||item.car;
-     if(!groups.has(key))groups.set(key,[]);
-     groups.get(key).push(item);
-   }
-   const result=[];
-   const best=block=>block.reduce((a,b)=>priority(a)<=priority(b)?a:b);
-   const ordered=[...groups.values()].sort((a,b)=>priority(best(a))-priority(best(b)));
-   for(const block of ordered){
-      const preferred=findRow(block,active);
-      const representative=preferred&&priority(preferred)<=priority(best(block))?preferred:best(block);
-      const first=block[0].car.year,last=block.at(-1).car.year;
-      const n=block.length;
-      const card=button('',()=>choose(block,representative),'carTile');
-      const badge=first===last?String(first):first+'–'+(Math.floor(first/100)===Math.floor(last/100)?String(last).slice(-2):last);
-      const model=representative.car.make+' '+representative.car.model;
-      card.setAttribute('aria-label',model+' '+badge+' '+representative.body);
-      // Other years share this profile. Identify the one sedan study on the
-      // group card without assigning its geometry to every listed choice.
-      const caption=models.get(representative).grandPrix
-        ? '1997 GTP sedan · '+quality(representative)
-        : quality(representative);
-      card.setAttribute('aria-description',caption);
-      if(priority(representative)<3)card.classList.add('hasStudy');
-      if(!cards.has(representative))cards.set(representative,thumbnail(sideModel(snapshot(representative))));
-      const thumb=cards.get(representative);
-      card.replaceChildren(div('tileYears',el('span','',badge),el('span','',representative.body)),
-         thumb?thumb.cloneNode(true):div('tileProject','Project'),
-         el('strong','',model),el('span','small',caption+' · '+(n===1?representative.variant.trim:n+' choices')));
-      result.push(card);
-   }
-   container.replaceChildren(...result);
- }
- const search=searchField(rows,display,item=>!studiesOnly||priority(item)<3);
- const filter=rows.some(item=>priority(item)<3)?segment('Model availability',
-    [['all','All vehicles'],['studies','3D studies']], 'all', id=>{
-      studiesOnly=id==='studies';
+const outlineRating = 'Outline accuracy · Schematic · Low confidence.';
+
+function browse(rows, active, visit, view) {
+  const container = div('fleetTiles');
+  const guide = small('');
+  const cards = new Map();
+  let library = modelIndex(info, rows, localModels.state);
+  const model = (item) => library.models.get(item);
+  const quality = (item) => model(item).label;
+  const hasStudy = (item) => model(item).local || !!model(item).pack;
+  function drawing(item) {
+    if (!cards.has(item)) cards.set(item, item.refs.length ? thumbnail(sideModel(snapshot(item))) : null);
+    return cards.get(item)?.cloneNode(true) || div('tileProject', item.car.record ? 'Project' : 'Catalog');
+  }
+  function packageCard(pack) {
+    const first = pack.rows[0];
+    const sameCar = pack.rows.every((item) => item.car === first.car && item.body === first.body);
+    const status = el('span', 'libraryStatus', pack.status);
+    status.setAttribute('role', 'status');
+    if (pack.rows.every((item) => model(item).local)) status.classList.add('isReady');
+    const stock = pack.stock && sameCar;
+    const style = stock ? 'Stock ' + first.body.toLowerCase() : sameCar ? first.body : null;
+    const head = div(
+      'libraryHeader',
+      div('libraryArt', drawing(first), small('Schematic outline')),
+      div(
+        'libraryHeading',
+        status,
+        title(stock ? vehicleTitle(first) : pack.item.label, 3),
+        small([style, packageSize(pack.item.bytes) + ' ZIP'].filter(Boolean).join(' · '))
+      )
+    );
+    const choices = pack.rows.map((item) => {
+      const caption = [
+        sameCar ? null : vehicleTitle(item),
+        item.variant.trim,
+        sameCar ? null : item.body,
+        item.variant.engine,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      const local = model(item).local;
+      const action = button(
+        local ? 'Open car' : 'View details',
+        () => (local ? visit(item) : choose(pack.rows, item)),
+        'inline'
+      );
+      action.setAttribute('aria-label', action.textContent + ' · ' + item.title);
+      return div('libraryTrim', el('span', '', caption), action);
+    });
+    const contents = div('libraryTrims', ...choices);
+    const box = el('article', 'libraryPackage', head, contents);
+    box.setAttribute('aria-label', pack.item.label);
+    box.dataset.package = pack.id;
+    if (!pack.desktop && !pack.item.url)
+      box.append(small('Open a trim above to use it offline. The button below saves a separate ZIP.'));
+    if (pack.desktop && localModels.state.ready)
+      box.append(small('Available offline for this Windows account.'));
+    else box.append(packageControl(pack.id));
+    if (pack.desktop || !pack.item.url) {
+      const file = el(
+        'details',
+        'libraryFile',
+        el('summary', '', 'File details'),
+        small(pack.item.filename + ' · ' + number(pack.item.bytes, 0) + ' bytes'),
+        el('code', '', 'SHA-256 ' + pack.item.sha256)
+      );
+      if (pack.desktop)
+        file.append(
+          small(
+            localModels.state.ready
+              ? 'Stored under %LOCALAPPDATA%\\REVision\\Models. Moving the app keeps this installation.'
+              : 'For an offline install, leave the ZIP beside REVision.exe without extracting it.'
+          )
+        );
+      box.append(file);
+    }
+    return box;
+  }
+  function display(items, resultText) {
+    if (view === 'downloads') {
+      const packs = matchingPackages(library.packages, items);
+      const count = packs.length;
+      resultText.textContent = count
+        ? count +
+          ' model package' +
+          (count === 1 ? '' : 's') +
+          ' · ' +
+          packageSize(packs.reduce((n, p) => n + p.item.bytes, 0)) +
+          ' total'
+        : library.packages.size
+          ? 'No packages match this search. Try All vehicles for dimensions.'
+          : 'No model packages in this edition.';
+      guide.hidden = true;
+      container.className = 'libraryPackages';
+      showPage(packs, packageCard, 6);
+      return;
+    }
+    container.className = 'fleetTiles';
+    guide.hidden = false;
+    guide.textContent =
+      view === 'studies'
+        ? 'Includes downloadable models, shared references, local and component studies. ' + outlineRating
+        : outlineRating + ' Choose a year and trim to check model availability.';
+    showPage(
+      groupModels(items, library.models, active),
+      ({ rows: block, preferred: representative, years: badge, caption, coverage }) => {
+        const card = button('', () => choose(block, representative), 'carTile');
+        const name = representative.car.make + ' ' + representative.car.model;
+        card.setAttribute('aria-label', name + ' ' + badge + ' ' + representative.body);
+        card.setAttribute('aria-description', caption + ' · ' + coverage);
+        if (hasStudy(representative)) card.classList.add('hasStudy');
+        card.replaceChildren(
+          div('tileYears', el('span', '', badge), el('span', '', representative.body)),
+          drawing(representative),
+          el('strong', '', name),
+          el('span', 'small', caption),
+          el('span', 'tileScope', coverage)
+        );
+        return card;
+      },
+      18
+    );
+  }
+  const more = el('button', 'minor');
+  more.type = 'button';
+  function showPage(items, draw, step) {
+    let offset = 0;
+    container.replaceChildren();
+    function appendPage() {
+      const chunk = items.slice(offset, offset + step).map(draw);
+      container.append(...chunk);
+      if (offset && chunk.length) {
+        const first = chunk[0];
+        (first.matches('button') ? first : first.querySelector('button'))?.focus();
+      }
+      offset += chunk.length;
+      more.hidden = offset >= items.length;
+      more.textContent = 'Show more · ' + (items.length - offset) + ' remaining';
+    }
+    more.onclick = appendPage;
+    appendPage();
+  }
+  const search = searchField(
+    rows,
+    display,
+    (item) => view === 'all' || (view === 'downloads' ? !!model(item).pack : hasStudy(item))
+  );
+  const filter = segment(
+    'Model availability',
+    [
+      ['all', 'All vehicles'],
+      ['studies', '3D studies'],
+      ['downloads', 'Downloads'],
+    ],
+    view,
+    (id) => {
+      view = id;
       search.filter();
-    }):null;
- function show(){
-   dialog('Find a car',div('fleetWide stack',filter,search.controls,
-     small('Outline accuracy · Schematic · Low confidence. Open a vehicle to see the evidence for its model or dimensions.'),container));
-   search.filter();
-   search.field.focus({preventScroll:true});
- }
- function choose(block,preferred){
-    const panel=div('stack');
-    const index=select('Year and trim',block.map((item,i)=>[i,item.title]),block.indexOf(preferred),()=>paint());
-    function paint(){
-      const item=block[Number(index.value)],d=snapshot(item),dim=d.ref.dims;
-      const heading=item.variant.transmission;
-      const view=thumbnail(sideModel(d));
-      panel.replaceChildren(div('datum',view||small('Personal project'),view?small('Outline accuracy · Schematic · Low confidence'):null,title(vehicleTitle(item),3),small(quality(item)+' · '+variantLine(item)),
-        small(heading+(dim.wheelbase?' · '+length(dim.wheelbase,1)+' wheelbase':''))),
-        item.car.aliases?.length?small('Related market name · '+item.car.aliases.join(', ')):'',
-        row(button('Open car',()=>visit(d),'primary'),
-        ...(active?[button('Compare with current',()=>compareDialog(rows,active,visit,d),'minor')]:[])));
     }
+  );
+  const list = div('fleetWide libraryView stack', filter, search.controls, guide, container, more);
+  let refresh;
+  function show() {
+    refresh = search.filter;
+    dialog('Model library', list);
+    search.filter();
+    const focus = view === 'downloads' ? filter.querySelector('[aria-pressed="true"]') : search.field;
+    focus.focus({ preventScroll: true });
+  }
+  function choose(block, preferred) {
+    const panel = div('stack librarySelection');
+    const index = select(
+      'Year and trim',
+      block.map((item, i) => [i, item.title]),
+      block.indexOf(preferred),
+      () => paint()
+    );
+    function paint() {
+      const item = block[Number(index.value)],
+        d = item.refs.length ? snapshot(item) : item;
+      const dim = d.ref?.dims;
+      const { pack, local } = model(item);
+      const actions = [
+        button(!local && pack && dim ? 'Open dimensions' : 'Open car', () => visit(d), 'primary'),
+      ];
+      if (active && d.ref)
+        actions.push(button('Compare with current', () => compareDialog(rows, active, visit, d), 'minor'));
+      const heading = item.variant.transmission;
+      const view = d.ref && thumbnail(sideModel(d));
+      panel.replaceChildren(
+        div(
+          'datum',
+          view || null,
+          view ? small(outlineRating) : null,
+          title(vehicleTitle(item), 3),
+          small(quality(item) + ' · ' + variantLine(item)),
+          small(heading + (dim?.wheelbase ? ' · ' + length(dim.wheelbase, 1) + ' wheelbase' : ''))
+        ),
+        item.car.aliases?.length ? small('Related market name · ' + item.car.aliases.join(', ')) : '',
+        ...(pack ? [packageControl(pack.id)] : []),
+        row(...actions)
+      );
+    }
+    refresh = paint;
     paint();
-    dialog('Vehicle selection',button('Back to results',show,'inline'),label('Year and trim',index),panel);
- }
- search.field.onkeydown=e=>{
-    if(e.key==='Enter'&&container.childElementCount===1)container.firstElementChild.click();
- };
- show();
+    dialog(
+      'Vehicle selection',
+      button('Back to results', show, 'inline'),
+      label('Year and trim', index),
+      panel
+    );
+  }
+  search.field.onkeydown = (e) => {
+    if (e.key === 'Enter' && view !== 'downloads' && container.childElementCount === 1)
+      container.firstElementChild.click();
+  };
+  show();
+  // A pending install can finish while browsing, after Back, or after close.
+  // Recompute from the accepted catalog, without selecting a different vehicle.
+  function changed(event) {
+    if (!$('dialog').open || !$('dialogContent').querySelector('.libraryView, .librarySelection')) return;
+    const searchActive = document.activeElement === search.field;
+    library = modelIndex(info, rows, localModels.state);
+    refresh();
+    if (searchActive) return;
+    const packageCard = [...container.children].find((node) => node.dataset.package === info.desktopModel);
+    const target = event.detail ? '.libraryTrim button' : '.modelDownload button';
+    if (list.isConnected) packageCard?.querySelector(target)?.focus({ preventScroll: true });
+    else
+      $('dialogContent')
+        .querySelector(event.detail ? '.librarySelection .row button' : '.modelDownload button')
+        ?.focus();
+  }
+  window.addEventListener('revision-model-change', changed);
+  $('dialog').addEventListener('close', () => window.removeEventListener('revision-model-change', changed), {
+    once: true,
+  });
 }
-
 function comparisonTables(a,b){
  const {dims,brakes,services,tags}=compareVehicles(a,b);
  const val=(n,sign=false)=>n==null?'—':(sign&&n>0?'+':'')+number(units()==='in'?n/25.4:n,units()==='in'?3:2);

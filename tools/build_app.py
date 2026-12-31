@@ -459,9 +459,28 @@ def add_exterior_review(fleet, table, payload, *, profiles=None, catalog=None):
         bind_review(fleet, table)
 
 
+def reviewed_cut(table, blob):
+    """Identify the separate visual study. The combined kit never enters this build."""
+    if (sha256(table).hexdigest() != "962fc1d83fb3e101325c69491b2f0c52bc453d1c8a9a3b820a7d5de7cb9fcf2e"
+            or sha256(blob).hexdigest() != "13bdf8a032dcf4579cae9a67c2d7a8fb2b0492cd0ec80625a29a44fa9d51e609"):
+        raise ValueError("Expected the separate 1997 Cut geometry and matching table")
+    meta = json.loads(table)
+    groups = {"custom.clean|deck|lid", "custom.nose|body|frontskin", "custom.nose|body|tabs",
+              "custom.signals|body|other", "custom.tail|body|marker", "custom.tail|body|outlets",
+              "custom.tail|body|rearskin"}
+    rows = meta["entries"]
+    if (meta["basePackId"] != SERIES_PAIR or meta["packId"] != "riviera-1997-cut-r1"
+            or {row["group"] for row in rows} != groups
+            or {row["mat"] for row in rows} != set(meta["palette"])
+            or native_summary(rows) != meta["nativeSurfaces"] or meta["nativeSurfaces"]["rows"] != len(rows)
+            or sum(map(row_bytes, rows)) != meta["bytes"]):
+        raise ValueError("Unexpected Cut components or native geometry")
+    return meta, blob
+
+
 def generate(edition, bench, modules, archive=None, community_models=None, engine_study=None, stock_zip=None,
              *, desktop=None, offline_stock=None, grand_prix=None, grand_prix_cradle=None,
-             exterior_review=None):
+             exterior_review=None, cut_review=None):
     community = community_models is not None
     if grand_prix is not None and (community or desktop is not None or offline_stock is not None):
         raise ValueError("The Grand Prix model is a local study only")
@@ -471,6 +490,8 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         desktop is not None or bench or archive or community or engine_study or stock_zip or grand_prix is not None
     ):
         raise ValueError("An exterior review needs a local Core or stock review build")
+    if cut_review is not None and (offline_stock is None or exterior_review is not None):
+        raise ValueError("Cut review requires only the verified offline stock inputs")
     if offline_stock is not None and (desktop is not None or bench or archive or community or engine_study or stock_zip):
         raise ValueError("The offline stock viewer requires only its two public inputs")
     if desktop is not None and (bench or archive or community or engine_study or stock_zip):
@@ -496,6 +517,8 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         bodies["chassis"] = data(cradle / "chassis.json")
         more["chassis"] = (cradle / "chassis.gz").read_bytes()
         check_community_model("chassis", bodies["chassis"], more["chassis"])
+        if cut_review is not None:
+            bodies["cut"], more["cut"] = reviewed_cut(*cut_review)
         assets.update(more)
     elif community:
         bodies, more = package_geometry(community_models, community=True)
@@ -576,7 +599,7 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
     if exterior_review is not None:
         name = bodies["review"]["vehicle"] + " · Exterior study"
     elif offline_stock is not None:
-        name = "Stock"
+        name = "Stock and Cut review" if cut_review is not None else "Stock"
     if grand_prix is not None:
         name = "Local Grand Prix study" if not bench else "Private with Grand Prix study"
     page = (

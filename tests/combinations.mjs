@@ -32,8 +32,14 @@ const index = familyIndex(cars);
 assert.deepEqual([...index.keys()], Object.keys(families));
 assert.deepEqual(
   [...index.values()].map((v) => v.length),
-  [44, 43, 10, 88, 39, 23, 6]
+  [44, 43, 10, 88, 40, 23, 6]
 );
+const finalRivieras = index.get('L67').filter(({ car }) => car.year === 1999 && car.model === 'Riviera');
+assert.deepEqual(finalRivieras.map(({ variant }) => variant.trim).sort(), ['Silver Arrow', 'Supercharged']);
+for (const { car, variant } of finalRivieras) {
+  assert.equal(installedEngine(car, variant), null);
+  assert.equal(donorRecord(car, variant), null);
+}
 assert.ok(index.get('earlyL67').every(({ car }) => car.year <= 1995));
 assert.ok(index.get('L67').every(({ car }) => car.year >= 1996));
 const donors = donorChoices(cars);

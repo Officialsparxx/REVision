@@ -35,11 +35,20 @@ import { applicable, dimNames, renderDimensions, canShowDimensions, dimensionOpt
 import { newVehicle, vehicleDraft, saveVehicle } from './draft.mjs';
 import {plate,plateSource} from './coach/plate.mjs';
 import { openBench } from './bench.mjs';
-import {availableLayers,closeBody,isolateBody,reconcileBody} from './coach/detail-parts.mjs';
-import {configureBody,bodyResources} from './engines/assembly.mjs';
+import {availableLayers,closeBody,cutReference,isolateBody,reconcileBody} from './coach/detail-parts.mjs';
+import {configureBody,bodyResources,bodyStyles} from './engines/assembly.mjs';
 import {transmissionLabel} from './engines/driveline.mjs';
 import {availableMotion} from './coach/detail-motion.mjs';
-import {cabinRevision,cabinSelection,chooseStack,hasTape,interiorViews,supportsCD95,supportsTape95} from './coach/riviera-cabin.mjs';
+import { supportsDoors } from './coach/riviera-doors.mjs';
+import { supportsWheel } from './coach/riviera-wheel.mjs';
+import { supportsTrim } from './coach/riviera-trim.mjs';
+import { cabinSlotControls } from './cabin-slot-controls.mjs';
+import { finishControls } from './finish-controls.mjs';
+import { upholsteryControls } from './upholstery-controls.mjs';
+import { selectFinishes } from './coach/finishes.mjs';
+import { isSilverArrow } from './coach/riviera-colors.mjs';
+import { supportsArrow } from './coach/silver-arrow.mjs';
+import {cabinRevision,cabinSelection,chooseStack,hasTape,interiorViews,stockConsole,supportsCD95,supportsTape95} from './coach/riviera-cabin.mjs';
 import {cabinControls} from './cabin-controls.mjs';
 import {selectStorage} from './coach/console-storage.mjs';
 import {changeReading,hasMediaControls} from './coach/delco.mjs';
@@ -68,12 +77,7 @@ import {measureButton,rideButton,rotorReferences} from './measure-dialog.mjs';
 import {measurementFor,diagramDimensions} from './measurements.mjs';
 import * as stage from './stage.mjs';
 
-const fleet = [...info.fleet.cars],
-  styles = [
-    ['stock', 'Stock'],
-    ['cut', 'Cut'],
-    ['wide', 'GT Wide'],
-  ];
+const fleet = [...info.fleet.cars];
 // Each optional 1995 comparison link opens only its documented application
 // in a build that carries that stack. Ordinary links preserve the default car.
 const link = new URLSearchParams(location.hash.slice(1));
@@ -125,28 +129,34 @@ function pick(c,v=c.variants[0],choice) {
   const keepDetails=mode==='study';
   const previousDetail = availability(fleet, car, variant, bodyOptions().option).detail;
   const sameModel = c.make===car.make&&c.model===car.model;
+  const arrow = isSilverArrow(c,v);
   if(!sameModel) form='';
   gp=gpOptions(info.geometry.gp97);
-  coach={paint:sameModel?coach.paint:c.make==='Pontiac'?2:3,spread:0,hidden:new Set()};
+  coach={paint:arrow?0:sameModel?coach.paint:c.make==='Pontiac'?2:3,spread:0,hidden:new Set()};
   reviewState = reviewConfig();
   car = c;
   variant = v;
+  body.doorL = body.doorR = 0;
+  delete body.cabinSlots;
+  delete body.cabinSlotId;
+  delete body.surfaces;
+  delete body.surfaceZone;
   delete body.frontPlate;
   body.hidden.delete('plate');
   if (!supportsCD95(info.geometry.stock,car,variant)) chooseStack(body,false);
   delete body.consolePose;
   if(choice)form=choice.body;
   const {detail,review}=availability(fleet,car,variant,bodyOptions().option,info.geometry.review);
+  if (detail && (arrow || !previousDetail)) body.style = 'stock';
   configureBody(body,info.geometry,car,variant,detail);
   if(detail){
     if(!previousDetail){
-      body.style='stock';
       delete body.cabinTrim;
       delete body.cabinLit;
       delete body.radioMode;
       delete body.radio;
       delete body.radioOff;
-        delete body.climate;
+      delete body.climate;
     }
     if(!previousDetail || (!keepDetails && body.isolated))isolateBody(body,detail.shared,'all');
     else reconcileBody(body,detail.shared);
@@ -171,7 +181,7 @@ function bodyOptions(){
   return {choices,option,group:option?.sources || dimensionOptions(car,variant)};
 }
 function pickers(choices,option,downloadControl) {
-  const [browse,compare]=fleetButtons(fleet,car,variant,option,reference,item=>pick(item.car,item.variant,item));
+  const [browse,compare,library]=fleetButtons(fleet,car,variant,option,reference,item=>pick(item.car,item.variant,item));
   const makes = unique(fleet.map((c) => c.make)).sort();
   const group = fleet.filter((c) => c.make === car.make),
     models = unique(group.map((c) => c.model)).sort();
@@ -183,15 +193,16 @@ function pickers(choices,option,downloadControl) {
     const c=candidates.reduce((a,b)=>Math.abs(b.year-car.year)<Math.abs(a.year-car.year)?b:a);
     pick(
       c,
-      c.variants.find((v) => v.trim === variant.trim)
+      c.variants.find((v) => isSilverArrow(c,v)) ?? c.variants.find((v) => v.trim === variant.trim)
     );
   }
   return section(
     div(
       'spread',
       title('Vehicle', 2, 'car'),
-      div('fleetLinks',browse,button('Add or open', () => newVehicle(add), 'inline', 'plus'))
+      div('fleetLinks',button('Add or open', () => newVehicle(add), 'inline', 'plus'))
     ),
+    div('grid2 libraryActions',browse,library),
     div(
       'grid2',
       label(
@@ -269,7 +280,7 @@ function layers(active, map) {
     )
   );
 }
-function paint(config=body, choices=paintOptions) {
+function paint(config=body, choices=paintOptions, change) {
   const group = div(choices === gpPaint ? 'swatches gpFinishes' : 'swatches');
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', 'Body color');
@@ -279,6 +290,7 @@ function paint(config=body, choices=paintOptions) {
       () => {
         config.paint = i;
         for (const sib of group.children) pressed(sib, b === sib);
+        change?.();
         stage.update();
       },
       ''
@@ -443,7 +455,7 @@ function assemblyControls(config, preset, label, name) {
   });
   return { toggle, amount };
 }
-function exterior(detail, assembly, interior) {
+function exterior(detail, assembly, interior, finishes) {
   const showBody = !!detail,
     cfg = showBody ? body : frame;
   const hasCabin = showBody && info.geometry.stock.cabin === cabinRevision;
@@ -452,6 +464,9 @@ function exterior(detail, assembly, interior) {
   const controls = [];
   if (showBody && !inside && body.style === 'stock' && allNative(info.geometry.stock))
     controls.push(small('Original-resolution Riviera body · 1997 reference'));
+  if (showBody && body.silverArrow) controls.push(small(body.arrowDetails
+    ? 'Silver Arrow · Estimated quarter emblems, unnumbered dash plaque, embroidery and chrome finish. Inspect Driver headrest or Glove box and script below. The roof and wheels retain their 1997 shapes.'
+    : 'Silver Arrow · Color preview only. This model lacks the matched surfaces for the edition details.'));
   const reset = button(
     'Reassemble',
     () => {
@@ -467,29 +482,29 @@ function exterior(detail, assembly, interior) {
     },
     'inline', 'reset'
   );
+  function chooseView(id) {
+    isolateBody(body, detail.shared, id === 'all' ? 'all' : 'inside');
+    if (id !== 'all') {
+      body.cabinView = id;
+      mode = 'study';
+    }
+    rerender();
+  }
   if (hasCabin) {
     if (supportsCD95(info.geometry.stock,car,variant)) {
       const stacks = [['reference','1997 · CD and cassette'], ['early','1995 · CD only']];
-      if (supportsTape95(info.geometry.stock,car,variant)) stacks.push(['tape','1995 · Cassette and console CD']);
+      if (supportsTape95(info.geometry.stock,car,variant)) stacks.push(['tape',stockConsole(body) ? '1995 · Cassette and console CD' : '1995 · Cassette']);
       const stack = hasTape(body) ? 'tape' : body.cabin95 ? 'early' : 'reference';
       controls.push(label('Center stack', select('Center stack', stacks, stack, id => {
         chooseStack(body, id === 'tape' ? 'tape' : id === 'early');
         rerender();
       })));
-      if (body.cabin95) controls.push(small(hasTape(body)
-        ? '1995 cassette, climate controls, surround and console CD player. Other interior parts use the 1997 reference.'
-        : '1995 CD-only example · Radio, climate controls and surround. Other interior parts use the 1997 reference.'));
+      if (body.cabin95) controls.push(small('1995 radio and climate controls in the 1997 reference cabin.' +
+        (hasTape(body) ? (stockConsole(body) ? ' The CD player sits in the console.' : ' Restore the stock console to see the CD player.') : '')));
     }
     const options = [['all', inside ? 'Return to complete car' : 'Choose a view'],
       ...Object.entries(interiorViews(body,info.geometry.stock)).map(([key, view]) => [key, view.label])];
-    controls.push(label('Explore interior', select('Explore interior', options, inside ? body.cabinView : 'all', id => {
-      isolateBody(body, detail.shared, id === 'all' ? 'all' : 'inside');
-      if (id !== 'all') {
-        body.cabinView = id;
-        mode = 'study';
-      }
-      rerender();
-    })));
+    controls.push(label('Explore interior', select('Explore interior', options, inside ? body.cabinView : 'all', chooseView)));
     if (inside) {
       controls.push(small(body.cabin95 ? 'Estimated surfaces and colors. The 1995 display shows a fixed example.' :
         '1997 US reference · Leather buckets and floor shift. Estimated surfaces and colors. Display readings are examples.'));
@@ -503,25 +518,32 @@ function exterior(detail, assembly, interior) {
       body[key] = value;
       stage.updatePose();
     });
-    if (motion.hood || motion.trunk) {
+    const doors = supportsDoors(info.geometry.stock);
+    if (motion.hood || motion.trunk || doors) {
       controls.push(div('panelMotion',
         motion.hood ? adjust('hood', 'Open hood') : null,
-        motion.trunk ? adjust('trunk', 'Open trunk') : null
+        motion.trunk ? adjust('trunk', 'Open trunk') : null,
+        doors ? adjust('doorL', 'Open left door') : null,
+        doors ? adjust('doorR', 'Open right door') : null
       ));
+      if (doors) controls.push(small('Door opening is illustrative. Full travel shows 70°. Hinge positions and clearance are unverified.'));
     }
     controls.push(adjust('spread', 'Separate exterior parts'));
   } else if (!showBody) controls.push(assembly.amount);
+  if (showBody) controls.push(finishes);
+  if (hasCabin && body.separateTrim) controls.push(upholsteryControls(body, stage.update, rerender));
+  if (hasCabin) controls.push(cabinSlotControls(body, rerender, stage.update, chooseView));
   if (showBody && mode === 'study') controls.push(partPicker(detail));
-  if (showBody && !inside && body.style === 'stock' && car.year === 1997 &&
-      info.geometry.stock.frontPlate === 'riviera-script-1') {
-    controls.push(check('Front display plate', !!body.frontPlate, on => {
+  if (showBody && !inside && body.style === 'stock' && body.frontPlate !== undefined) {
+    controls.push(check('Front display plate', body.frontPlate, on => {
       body.frontPlate = on;
       body.hidden.delete('plate');
       reconcileBody(body, detail.shared);
       rerender();
     }));
   }
-  if (showBody && !inside && body.style !== 'stock')
+  if (showBody && !inside && body.style === 'cut') controls.push(links([cutReference]));
+  if (showBody && !inside && body.style !== 'stock' && info.geometry.mod)
     controls.push(
       check('Deck lip', body.spoiler, (v) => {
         body.spoiler = v;
@@ -634,6 +656,7 @@ function detailedExport(detail){
  });
  return details(el('span','summaryName',ico('download'),'Use in Blender'),save,
   small('Visible parts use the same surfaces as the viewer, in assembled positions. Metres, origin on the ground midway between axles. These are open surfaces with estimated interfaces.'),
+  body.cabinSlots || body.surfaces ? small('Visible local parts, placements and materials are included. The stock model ZIP stays unchanged.') : null,
   detail.shared?small(body.power?'1997 reference exterior with L36. '+(transmissionLabel(body.power)||'Transmission omitted.'):'The file references the 1997 exterior and excludes the powertrain.'):null);
 }
 function studyExport(opt,ref){
@@ -728,7 +751,7 @@ function studyControls(opt,group,ref,assembly){
    details('How it was built',
      list([['Tire example',opt.wheel.code],['Bolt circle study','5 × '+length(opt.wheel.pcd)],[ref.dims.frontOverhang?'Front overhang':'Est. front overhang',length(diagramDimensions(ref.dims,opt.measurement).frontOverhang??opt.spec.overhang,1)]]),
      small(opt.spec.basis),links(refs.map(id=>info.fleet.sources[id])),
-     details('Rear plate template',
+     details(Object.hasOwn(choicesFor(opt),'frontHolder') ? 'Front and rear plate templates' : 'Rear plate template',
        list([['Plate',[plate.width,plate.height].map(mm=>length(mm,1)).join(' × ')],['Slot centers',[plate.horizontal,plate.vertical].map(mm=>length(mm,2)).join(' × ')]]),
        small('Generic passenger blank from the Texas specification. The seat, corner rounding and angle are estimated. Attachment points on the car are unknown.'),links([plateSource])),
      small('Representative wheel and trim. Tire diameter uses the unloaded size code. Suspension, offset, brakes, panel gaps and mounting points are unverified.')),
@@ -745,6 +768,7 @@ export function startGarage(go,retainDetailedView=false) {
     diagram = canShowDimensions(d);
   const models = availability(fleet,car,variant,option,info.geometry.review);
   const { detail, cradle, grandPrix: sedan, review, placeholder } = models;
+  selectFinishes(body,car,variant);
   configureBody(body,info.geometry,car,variant,detail);
   if (initialCabin) {
     if (detail && info.geometry.stock.cabin === cabinRevision && validView && (!reference95 || initialCar)) {
@@ -854,11 +878,21 @@ export function startGarage(go,retainDetailedView=false) {
   }else if (useStudy) {
     const assembly = detail ? null : assemblyControls(frame, 85, 'Cradle view', 'Separate systems');
     const inside = detail && cabinSelection(body);
-    const interior = inside ? cabinControls(body,inside,dock,info.geometry.stock,stage.update) : {};
-    panel.push(exterior(detail, assembly, interior));
+    body.separateWheel = !!detail && supportsWheel(info.geometry.stock);
+    body.separateTrim = !!detail && supportsTrim(info.geometry.stock);
+    body.arrowDetails = body.silverArrow && body.separateTrim && supportsArrow(info.geometry.stock);
+    const samples = detail && !inside && paint(body, paintOptions, () => finishes.refresh());
+    const finishes = detail && finishControls(body, () => {
+      if (samples) Array.from(samples.children).forEach((b, i) => pressed(b, body.paint === i));
+      for (const b of dock.querySelectorAll('[data-trim]')) pressed(b, (body.cabinTrim ?? 'gray') === b.dataset.trim);
+      stage.update();
+    }, info.geometry.stock.cabin === cabinRevision);
+    const interior = inside ? cabinControls(body, inside, dock, info.geometry.stock, stage.update, finishes.refresh) : {};
+    panel.push(exterior(detail, assembly, interior, finishes));
     if (detail) {
       const pick = interior.pick;
-      if (!inside && info.geometry.mod) dock.append(
+      const styles = bodyStyles(body, info.geometry);
+      if (!inside && styles.length > 1) dock.append(
         segment(
           'Body style',
           styles,
@@ -871,7 +905,7 @@ export function startGarage(go,retainDetailedView=false) {
           true
         )
       );
-      if (!inside) dock.append(paint());
+      if (samples) dock.append(samples);
       if(!retainDetailedView || inside)stage.show('riviera',bodyResources(body),lib=>({ ...riviera(lib,detail.shared,car), pick }),
         inside?stage.interiorViews:stage.bodyViews);
     } else {

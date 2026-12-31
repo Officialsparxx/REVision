@@ -1,5 +1,6 @@
 import { button, details, div, pressed, segment, small } from './ui.mjs';
 import { cabinOptions, recallReading } from './coach/riviera-cabin.mjs';
+import { slotMode } from './coach/cabin-slots.mjs';
 import { changeReading, receiverControl, sampleReading, knobNames,hasToneControl,hasMediaControls } from './coach/delco.mjs';
 import { adjustClimate, climateControl, climateReading,hasAirControls } from './coach/comfort.mjs';
 
@@ -199,29 +200,26 @@ function stopTimer(cfg){
 
 // Route mouse, touch and keyboard operations through the same controls.
 // Keep presentation changes independent of the camera and vehicle placement.
-export function cabinControls(cfg, selection, dock, stock, draw) {
+export function cabinControls(cfg, selection, dock, stock, draw, refreshFinishes) {
   const options = cabinOptions(selection, cfg);
-  if (options.trim)
-    dock.append(
-      segment(
-        'Interior finish',
-        [
-          ['gray', 'Gray'],
-          ['burgundy', 'Burgundy'],
-        ],
-        cfg.cabinTrim ?? 'gray',
-        (id) => {
-          cfg.cabinTrim = id;
-          draw();
-        },
-        true
-      )
-    );
+  if (options.trim) {
+    const samples = [['gray', 'Gray'], ['burgundy', 'Burgundy']];
+    const group = segment('Interior samples', samples, cfg.cabinTrim ?? 'gray', (id) => {
+      if (id === 'gray') delete cfg.cabinTrim;
+      else cfg.cabinTrim = id;
+      refreshFinishes?.();
+      draw();
+    }, true);
+    samples.forEach(([id], i) => { group.children[i].dataset.trim = id; });
+    dock.append(group);
+  }
   stopTimer(cfg);
   const showsPart=(key)=>!selection.parts||selection.parts.includes(key);
-  const wheel=!cfg.cabin95 && (cfg.cabinView==='wheel' || showsPart('wheel') && showsPart('radio')) && hasToneControl(stock.cabinRadio);
+  const wheel = slotMode(cfg, 'wheel') === 'stock' && !cfg.cabin95 &&
+    (cfg.cabinView === 'wheel' || (showsPart('wheel') && showsPart('radio'))) &&
+    hasToneControl(stock.cabinRadio);
   if((cfg.cabin95 || !showsPart('radio') && !wheel) && cfg.radio)delete cfg.radio.scan;
-  const storage=showsPart('console') && stock.cabinStorage ? storageButtons(cfg,draw):null;
+  const storage=showsPart('console') && stock.cabinStorage && slotMode(cfg,'console') === 'stock' ? storageButtons(cfg,draw):null;
   if (!options.displays && !wheel) return storage??{};
   const radio = !cfg.cabin95 && (showsPart('radio')||wheel);
   const climate=!cfg.cabin95 && stock.cabinClimate && (showsPart('climate')||wheel||hasAirControls(stock.cabinClimate)&&showsPart('doorR'));

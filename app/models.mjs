@@ -6,6 +6,12 @@ import { datumLayout, dimNames } from './vehicles.mjs';
 import { availableLayers } from './coach/detail-parts.mjs';
 import { poseBody } from './coach/detail-motion.mjs';
 import { cabinCaption, cabinSelection } from './coach/riviera-cabin.mjs';
+import { cabinAssembly } from './coach/riviera-wheel.mjs';
+import { selectedSlots, slotName } from './coach/cabin-slots.mjs';
+import { surfaceLayers } from './coach/upholstery.mjs';
+import { silverArrow } from './coach/silver-arrow.mjs';
+import { paintOptions } from './library.mjs';
+import { finishInfo, paintChoices } from './coach/finishes.mjs';
 import { allNative } from './native-geometry.mjs';
 import { bodyAccuracy, rivieraScale } from './accuracy.mjs';
 export const frameLayers = {
@@ -21,7 +27,7 @@ export const frameLayers = {
   bar: 'Stabilizer bar',
   hub: 'Hub references',
 };
-export const body = { style: 'stock', paint: 3, hood: 0, trunk: 0, spread: 0, hidden: new Set(), spoiler: true };
+export const body = { style: 'stock', paint: 3, finishYear: 1997, hood: 0, trunk: 0, doorL: 0, doorR: 0, spread: 0, hidden: new Set(), spoiler: true };
 export const frame = { spread: 0, hidden: new Set() };
 function resetPose(g) {
   g.position.set(0, 0, 0);
@@ -29,17 +35,35 @@ function resetPose(g) {
 }
 export function riviera(lib, shared = false, car) {
   const scale = rivieraScale(lib.families, car);
+  const rivieraPaint = paintChoices(paintOptions, body);
+  const slots = cabinAssembly(lib.families, body);
+  const base = slots.families ?? lib.families;
+  const marks = body.arrowDetails ? silverArrow(base, body) : null;
+  const families = marks?.families ?? base;
+  if (slots.root && marks) slots.root.add(marks.root);
+  const surfaces = surfaceLayers(families, lib.families);
   function update(cfg = body) {
-    lib.setPaint(cfg.paint);
+    lib.setPaint(cfg.paint, rivieraPaint);
     if (info.geometry.stock.cabin) lib.setCabin(cfg);
+    surfaces.update(cfg);
     lib.floor.visible = !cfg.spread && !cabinSelection(cfg);
-    poseBody(lib.families.values(), info.geometry.stock, cfg, shared);
+    poseBody(families.values(), info.geometry.stock, cfg, shared);
+    slots.update?.(cfg);
   }
   return {
+    ...slots,
+    root: slots.root ?? marks?.root,
+    families,
+    dispose() {
+      surfaces.dispose();
+      marks?.dispose();
+      slots.dispose?.();
+    },
     shared,
     assess(assembled) {
       const cfg = assembled ? { ...body, hidden: new Set(), isolated: null } : body;
-      return bodyAccuracy(cfg, shared, availableLayers(cfg, shared), scale);
+      const localParts = selectedSlots(cfg).some(({ mode }) => mode === 'local');
+      return bodyAccuracy(cfg, shared, availableLayers(cfg, shared), scale, localParts);
     },
     interior: cabinSelection(body),
     // Focus on the installed opening. Its position stays fixed while the
@@ -59,15 +83,23 @@ export function riviera(lib, shared = false, car) {
       const span = bounds.getSize(new T.Vector3());
       return bounds.expandByScalar(span.x * 0.09);
     },
-    assembled: () => update({ ...body, isolated: null, hidden: new Set(), spread: 0, hood: 0, trunk: 0 }),
+    assembled: () => update({ ...body, isolated: null, hidden: new Set(), spread: 0, hood: 0, trunk: 0, doorL: 0, doorR: 0 }),
     update,
     caption: () =>
       [
         body.style === 'stock' && allNative(info.geometry.stock) ? 'Original-resolution body' : '',
         body.style === 'stock' && body.frontPlate && !body.hidden.has('plate') ? 'Front display plate' : '',
         cabinCaption(body,shared),
+        body.silverArrow ? '1999 Silver Arrow · appearance preview' : '',
         body.hood ? 'Hood ' + body.hood + '%' : '',
         body.trunk ? 'Trunk ' + body.trunk + '%' : '',
+        body.doorL ? 'Left door ' + body.doorL + '% (illustrative)' : '',
+        body.doorR ? 'Right door ' + body.doorR + '% (illustrative)' : '',
+        body.paint >= paintOptions.length ? finishInfo(body).paint + ' (estimate)' : '',
+        finishInfo(body)?.trim ? finishInfo(body).trim + ' (estimate)' : '',
+        ...surfaces.caption(),
+        ...selectedSlots(body).map(({ id, mode }) =>
+          slotName(body, id) + (mode === 'local' ? ' · local STL' : ' · removed')),
         body.spread ? 'Separated ' + body.spread + '%' : '',
         body.isolated ? availableLayers(body, shared)[body.isolated] : body.hidden.size ? body.hidden.size + ' hidden layer(s)' : '',
       ]
@@ -75,7 +107,7 @@ export function riviera(lib, shared = false, car) {
         .join('   /   '),
     lock: () => {
       if (body.spread) return 'Return to the assembled view to measure.';
-      const open = [body.hood && 'hood', body.trunk && 'trunk'].filter(Boolean);
+      const open = [body.hood && 'hood', body.trunk && 'trunk', (body.doorL || body.doorR) && 'doors'].filter(Boolean);
       return open.length ? 'Close the ' + open.join(' and ') + ' to measure at design coordinates.' : '';
     },
   };

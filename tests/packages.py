@@ -23,6 +23,7 @@ from build_app import (
     support_options,
 )
 from package import archive
+from model_catalog import check_guide
 from release import check_edition
 
 
@@ -155,6 +156,7 @@ def check_community(folder, core):
 
 def verify(folder, private, community=False):
     check_support_options()
+    check_guide()
     first = folder / "REVision-Core.html"
     core = check_edition(first, False)
     brand = core["brand"]
