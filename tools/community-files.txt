@@ -109,7 +109,7 @@ docs/community-build.md
 docs/desktop.md
 docs/evidence.md
 docs/fleet.md
-docs/grand-prix-assembly.md
+docs/grand-prix-viewer.md
 docs/modeling.md
 docs/model-downloads.md
 docs/native-geometry.md
