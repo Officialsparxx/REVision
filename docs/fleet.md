@@ -9,7 +9,7 @@
 
 ## Buick Regal
 
-The first local exterior study covers the US 1997½ Regal GS, a four-door L67 application. It has low confidence and is available in a separate Garage review build. Public coverage and model downloads are unchanged. Keep the LS and other years separate until their visible differences and dimensions have been checked. The authoring workspace includes the evidence and checks in `docs/regal.md`.
+One local exterior study covers the US 1997½ and 1998 Regal GS, both four-door L67 applications. Photos of one car of each year show no difference larger than the reading accuracy. The study has low confidence and is available in a separate Garage review build. Public coverage and model downloads are unchanged. Keep the LS and other years separate until their visible differences and dimensions have been checked. The evidence and checks are in `docs/regal.md`.
 
 ## Later requests
 

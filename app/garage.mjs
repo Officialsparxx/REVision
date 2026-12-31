@@ -602,7 +602,7 @@ function profileInfo(opt,detail,sedan,review){
  return details(uses.length>1?'Shared body · '+years:'Body profile · '+years,
    small(opt.spec.name+' · '+uses.length+' selection'+(uses.length===1?'':'s')),
    sedan?small('Only the US 1997 GTP sedan uses this ' + info.geometry.gp97.status.toLowerCase() + '. The shared profile below describes schematic views.'):
-   review?small('The study applies only to this year and trim. The shared profile below is a separate proportion guide.'):
+   review?small((review.sharedNote || 'The study applies only to this year and trim.') + ' The shared profile below is a separate proportion guide.'):
    opt.spec.diagramOnly?small('Only the dimension diagram is available for this selection.'):
    detail?small('The detailed 1997 Riviera retains its original project coordinates. Year-specific tables are kept separately.'):
      small('Only an emergency placeholder is available for the exterior. Its panels and part positions are estimates.'),

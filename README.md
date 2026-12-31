@@ -103,7 +103,7 @@ node tests/model-downloads.mjs build/stock/REVision-Stock.html Riviera-1997-Full
 <details>
 <summary>Explore the source studies and build the Community review edition</summary>
 
-- The US **1997½ Buick Regal GS** has an editable, low-confidence exterior study. See `docs/regal.md` in the source repository to build it in Garage or export the model for Blender. Current downloads are unchanged.
+- The US **1997½ and 1998 Buick Regal GS** share one low-confidence exterior study. See `docs/regal.md` in the source repository to build it in Garage. The first 1997½ study with its Blender export is described in `docs/regal-1997.md`. Current downloads are unchanged.
 - The US **2014 Chevrolet Malibu** study opens on the LS. Compare eight series and two option packages using the editable body and cabin. See `docs/malibu.md` in the source repository for local Garage and Blender instructions. Surfaces are estimates with low confidence.
 - In builds made from this source, **Garage → 3800 guide** lists US vehicles by engine generation. The optional [3800 parts comparison](docs/3800-combinations.md) requires a matching private model. The guide works without it.
 - The [editable Riviera cabin components](https://github.com/Officialsparxx/REVision/blob/main/cabin/README.md) and [Grand Prix exterior study](https://github.com/Officialsparxx/REVision/blob/main/docs/grand-prix.md) are independent Python studies. Some components are newer than the installed car. They leave the default assemblies unchanged.
