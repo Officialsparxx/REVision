@@ -54,6 +54,12 @@ Revision 2.1 covers the US 1997½ Buick Regal GS sedan. Its brochure and manual 
 
 [Issue #3](https://github.com/Officialsparxx/REVision/issues/3) describes a separate 1998 GS study. Both studies use the front hub midpoint and the same drawing axes. Keep the original datums and compare each body against the same fresh evidence before choosing a shared master. The 1997 study has no application to the LS or any other year pending review.
 
+### LS1 engine reference
+
+Keep the [LS1 application index and crank diagram](ls1.md) separate from the [casting study](ls1-assembly.md). The index’s 43 US year, trim and body records establish engine applications only. The casting study models a 2002 US Camaro Z28 coupe with MM6, two unloaded mounts and a 12628771 service pan. Preserve the original crank frame, the independent seal and facing references and the distinction between displacement space and solid material. No host placement, stock package, license or release changes.
+
+The shared designs drive the STEP, full tessellation and offline viewer. Check the native solids and reopened STEP, including port walls, hole positions, mating faces, assembly contacts and export transforms. Retain the estimated geometry and low confidence labels. The right bank offset, flange positions, mounting height, pan dimensions and installed clearances still need physical evidence. No other car inherits the placement or a fit claim.
+
 ### Distribution planning
 
 The owner requested **Download full sized version** for the selected model. [Model downloads](model-downloads.md) use an explicit per-body package ID. Both US 1997 Riviera trims share the same stock package with L67 and L36 alternatives. Other years can display a clearly named reference only when the shared exterior is actually in use. Cut, GT Wide, personal work, Swap Bench and the research index stay out of this ZIP. Hardware keeps the STEP solid and GLB remains a separate visible-layer export.

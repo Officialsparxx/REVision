@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>REVision · LS1 | F-body assembly</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>REV</b>ision</div>
+  <div class="divider"></div>
+  <div class="status">Study · Fit unverified</div>
+  <nav aria-label="Inspection mode">
+    <button id="studio" aria-pressed="true">3D model</button>
+    <button id="measure" aria-pressed="false">Measure</button>
+    <button id="cuts" aria-pressed="false">Sections</button>
+    <button id="refs" aria-pressed="false">Evidence</button>
+  </nav>
+  <button id="save" class="action" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+    </svg>Export
+  </button>
+</header>
+<main>
+  <section class="stage" aria-label="Engine inspection">
+    <div class="heading">
+      <div class="kicker"><i></i> 2002 CAMARO Z28 <span>·</span> MM6</div>
+      <h1 id="caption">LS1 <em>5.7 L</em></h1>
+      <div id="subtitle">Block, mounts, rear sump &amp; T56 housing</div>
+    </div>
+    <div id="surface" aria-label="Interactive assembly"></div>
+    <div id="pointTargets" hidden role="group" aria-label="Pick a model datum"></div>
+    <svg id="markers" hidden aria-hidden="true"></svg>
+    <div id="paper" hidden></div>
+    <div id="notice" class="notice" role="status">
+      <div class="loading"></div>
+      <strong id="noticeTitle">Opening the model</strong>
+      <p id="noticeDetail">Reading the embedded assembly.</p>
+      <div class="noticeActions">
+        <button id="showImage" hidden>Inspection sheet</button>
+        <button id="showPaper" hidden>CAD sections</button>
+      </div>
+    </div>
+    <div id="viewTools">
+      <label for="camera" class="sr">Viewing angle</label>
+      <select id="camera">
+        <option value="iso">Three-quarter</option><option value="front">Front</option>
+        <option value="rear">Rear</option><option value="left">Left</option>
+        <option value="right">Right</option><option value="top">Top</option>
+        <option value="bottom">Underside</option>
+      </select>
+      <button id="center" title="Frame visible parts (F)">Fit view</button>
+    </div>
+    <div id="sectionTitle" hidden></div>
+    <div id="lower">
+      <div class="coordinates" id="frame">X left · Y aft · Z up</div>
+      <div id="guide">Drag to orbit · Scroll to zoom · Click a part</div>
+    </div>
+    <div id="evidence" hidden>
+      <div class="sheetTitle"><div class="kicker">SOURCE REGISTER</div><h2 id="recordName"></h2>
+      <p id="recordScope"></p></div>
+      <div id="readings"></div>
+      <h3>Sources and photographs</h3>
+      <p>These links open external sources. The model works offline.</p>
+      <ol id="links"></ol>
+    </div>
+  </section>
+  <aside>
+    <div class="asideTop"><span id="sectionLabel">Assembly</span><button class="plain" id="reset">Reset</button></div>
+    <div id="tree" role="group" aria-label="Groups"></div>
+    <div id="gauge" hidden>
+      <div class="operation">
+        <label for="preset">Common dimensions</label>
+        <select id="preset"></select>
+      </div>
+      <div id="pointPicker" class="operation" hidden>
+        <label for="pointGroup">Pick on model</label>
+        <select id="pointGroup"><option value="">Only show A and B</option></select>
+        <div class="pair" id="activeEnd" hidden>
+          <button id="pickA" aria-pressed="true">Pick A</button>
+          <button id="pickB" aria-pressed="false">Pick B</button>
+        </div>
+        <p id="pointHelp" hidden>Pick a dot to set the active point. Rotate the model to separate overlapping dots.</p>
+      </div>
+      <div class="operation">
+        <label for="from">A · Start <span id="fromStatus"></span></label>
+        <select id="from"></select>
+      </div>
+      <div class="operation">
+        <label for="to">B · End <span id="toStatus"></span></label>
+        <select id="to"></select>
+      </div>
+      <div class="measureValue">
+        <span>Center distance</span>
+        <strong id="distance" aria-live="polite"></strong>
+      </div>
+      <table aria-label="Assembled model coordinates and differences in millimetres">
+        <thead><tr><th>mm</th><th>A</th><th>B</th><th>B − A</th></tr></thead>
+        <tbody id="coords"></tbody>
+      </table>
+      <button id="coordinates">Export all points · CSV</button>
+      <p>Original CAD positions, shown through the solid. X left, Y aft, Z up. The origin is on the crank axis at cylinder 1.</p>
+      <p>These are dimensions of the model. Rounded values do not imply a measured tolerance.</p>
+    </div>
+    <div id="controls">
+      <div class="operation">
+        <label for="part">Selected part</label>
+        <select id="part"></select>
+      </div>
+      <div class="pair">
+        <button id="alone">Isolate</button><button id="hide">Hide</button>
+      </div>
+      <button id="showAll" class="plain">Show all 26 parts</button>
+      <div class="operation">
+        <label for="spread">Exploded view <output id="spreadOut" for="spread">Off</output></label>
+        <input type="range" id="spread" min="0" max="100" value="0" />
+        <p id="displayNote" hidden>Display offsets only. All files and dimensions stay assembled.</p>
+      </div>
+    </div>
+    <div id="sectionOptions" hidden>
+      <div class="pair"><button id="minus">Zoom out</button><button id="plus">Zoom in</button></div>
+      <button id="tracing" class="plain">Save section as SVG</button>
+    </div>
+    <section id="metrics">
+      <div class="kicker" id="metricTitle">Model dimensions · mm</div>
+      <h2 id="selected">Full assembly</h2>
+      <dl id="dims"></dl>
+      <p id="note"></p>
+    </section>
+    <div class="scope"><span class="dot"></span><div><strong id="rating"></strong>
+      <p>Stock placement and swap fit remain unverified. Check the donor before fabrication.</p>
+    </div></div>
+  </aside>
+</main>
+<footer><span>GM GEN III &nbsp; / &nbsp; RWD</span><span id="detail"></span><button id="about" class="plain">Checks &amp; credits</button></footer>
+<dialog id="exports">
+  <form method="dialog"><button class="close">Close</button></form>
+  <div class="kicker">NATIVE COORDINATES</div>
+  <h2>Export assembly</h2>
+  <p>Both downloads include all parts as assembled. Views and hidden parts have no effect.</p>
+  <div id="files"></div>
+  <button id="viewPrint" hidden>View inspection sheet</button>
+  <p id="downloadStatus" role="status"></p>
+</dialog>
+<dialog id="print" aria-label="LS1 inspection sheet">
+  <form method="dialog"><button class="close">Close</button></form>
+  <a id="imageFile" download="LS1-inspection.png">Save PNG</a>
+  <img id="inspection" alt="Unverified 2002 Camaro LS1 CAD study with views of the assembled block, clutch housing, main caps, left mount and pan">
+</dialog>
+<dialog id="information">
+  <form method="dialog"><button class="close">Close</button></form>
+  <div class="kicker">REVision · ENGINE STUDY</div>
+  <h2>Checks &amp; limits</h2>
+  <div id="results"></div>
+  <p>With the 3D view active, press F to frame visible parts, I to isolate, H to hide and R to reset. Right-drag to pan. Select a section to zoom or save a vector drawing.</p>
+  <details><summary>Three.js license</summary><pre>@@LICENSE@@</pre></details>
+</dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>
