@@ -342,13 +342,65 @@ def reviewed_stock(path):
     return models, blobs, tables, result
 
 
+def add_exterior_review(fleet, table, payload):
+    """Bind one authored, static visual study to one selection in a local review build."""
+    target = table["target"]
+    matches = [
+        (c, v) for c in fleet["cars"] for v in c["variants"]
+        if all(c[k] == target[k] for k in ("year", "make", "model", "origin"))
+        and all(v[k] == target[k] for k in ("trim", "engine", "transmission", "body"))
+        and v.get("exterior", {}).get("bodies", {}).get(target["body"]) == target["profile"]
+        and v["exterior"]["wheel"]["code"] == target["tire"]
+    ]
+    if (len(matches) != 1 or matches[0][1].get("asset") or matches[0][1].get("exteriorStudy")
+            or table.get("requires")):
+        raise ValueError("Expected one exact exterior review application without a stock model")
+    entries = table["entries"]
+    report = table.get("assessment", {})
+    if not all(report.get(k) for k in ("scope", "accuracy", "confidence", "basis", "limits")):
+        raise ValueError("Missing exterior study accuracy and confidence assessment")
+    if (table["layers"].keys() != table.get("separation", {}).keys()
+            or table["layers"].keys() != table.get("layerNotes", {}).keys()):
+        raise ValueError("The review layers, offsets and evidence notes must agree")
+    if (not entries or table["units"] != "mm" or table["quality"] != "visual study"
+            or table["axes"] != "X left, Y up, Z forward" or table["origin"] != "Midpoint of the front hubs"
+            or table["nativeSurfaces"] != native_summary(entries)
+            or table["faces"] != sum(e["t"] for e in entries)):
+        raise ValueError("Unexpected visual study layout")
+    for e in entries:
+        zone, part, layer = e["group"].split("|")
+        if (zone != "review" or not part or layer not in table["layers"]
+                or not e["mat"].startswith("review.") or e["mat"] not in table["palette"]
+                or e.get("encoding") not in ("native-f32-v1", "native-f64-v1") or e.get("positionFrames", 1) != 1):
+            raise ValueError("Unexpected visual study surface")
+    if (table["bytes"] != sum(row_bytes(e) for e in entries) or len(gzip.decompress(payload)) != table["bytes"]
+            or sha256(payload).hexdigest() != table["geometrySha256"]):
+        raise ValueError("Exterior study geometry and metadata differ")
+    # The extra dimension set stays local to the study and to this trim.
+    spec = table["reference"]
+    if spec["trims"] != [target["trim"]] or spec["source"] not in fleet["sources"]:
+        raise ValueError("Check the visual study dimension source")
+    for key, source in table.get("extraSources", {}).items():
+        if key in fleet["sources"] or len(source) != 3 or not source[1].startswith("https://"):
+            raise ValueError("Duplicate or invalid local review source")
+        fleet["sources"][key] = source
+    if any(key not in fleet["sources"] for _, key in table["sources"]):
+        raise ValueError("Missing exterior study reference")
+    matches[0][0]["dimensionSets"].insert(0, spec)
+
+
 def generate(edition, bench, modules, archive=None, community_models=None, engine_study=None, stock_zip=None,
-             *, desktop=None, offline_stock=None, grand_prix=None, grand_prix_cradle=None):
+             *, desktop=None, offline_stock=None, grand_prix=None, grand_prix_cradle=None,
+             exterior_review=None):
     community = community_models is not None
     if grand_prix is not None and (community or desktop is not None or offline_stock is not None):
         raise ValueError("The Grand Prix model is a local study only")
     if grand_prix_cradle is not None and (grand_prix is None or bench):
         raise ValueError("Use the separate cradle input only with a standalone Grand Prix study")
+    if exterior_review is not None and (
+        desktop is not None or bench or archive or community or engine_study or stock_zip or grand_prix is not None
+    ):
+        raise ValueError("An exterior review needs a local Core or stock review build")
     if offline_stock is not None and (desktop is not None or bench or archive or community or engine_study or stock_zip):
         raise ValueError("The offline stock viewer requires only its two public inputs")
     if desktop is not None and (bench or archive or community or engine_study or stock_zip):
@@ -411,6 +463,9 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
             variant["note"] = f"B4S package on a GT. The {study} covers only the US sedan."
             if "chassis" in bodies:
                 variant["note"] += " The provisional cradle is displayed separately. Clearance remains unresolved."
+    if exterior_review is not None:
+        bodies["review"], assets["review"] = exterior_review
+        add_exterior_review(fleet, bodies["review"], assets["review"])
     if archive:
         registry = read(archive)
         check_private(registry)
@@ -446,7 +501,9 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         raise ValueError("Content did not round trip through JSON")
     script = compile_script(modules)
     name = "Desktop" if desktop is not None else "Community" if community else "Private" if bench else "Core"
-    if offline_stock is not None:
+    if exterior_review is not None:
+        name = bodies["review"]["vehicle"] + " · Exterior study"
+    elif offline_stock is not None:
         name = "Stock"
     if grand_prix is not None:
         name = "Local Grand Prix study" if not bench else "Private with Grand Prix study"

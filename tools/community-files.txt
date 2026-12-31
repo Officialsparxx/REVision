@@ -28,6 +28,7 @@ app/coach/grand-prix.mjs
 app/coach/riviera-cabin.mjs
 app/coach/elevation.mjs
 app/coach/export.mjs
+app/coach/exterior-review.mjs
 app/coach/fascia.mjs
 app/coach/frame.mjs
 app/coach/panels.mjs

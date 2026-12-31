@@ -54,15 +54,16 @@ export function fleetButtons(fleet,car,variant,opt,reference,open){
 function browse(rows,active,visit){
  const container=div('fleetTiles');
  const cards=new Map();
- const models=new Map(rows.map(item=>[item,availability(info.fleet.cars,item.car,item.variant,item.opt)]));
+ const models=new Map(rows.map(item=>[item,availability(info.fleet.cars,item.car,item.variant,item.opt,info.geometry.review)]));
  function priority(item){
-   const {detail,grandPrix,cradle}=models.get(item);
+   const {detail,grandPrix,cradle,review}=models.get(item);
    if(grandPrix)return 0;
    if(detail)return detail.shared?1:0;
-   return cradle?2:3;
+   return cradle||review?2:3;
  }
  function quality(item){
-   const {label,placeholder,cradle}=models.get(item);
+   const {label,placeholder,cradle,review}=models.get(item);
+   if(review)return item.car.year+' '+item.variant.trim+' · '+label;
    return placeholder&&!cradle?'Dimensions · Optional placeholder':label;
  }
  let studiesOnly=false;

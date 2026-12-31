@@ -1,0 +1,71 @@
+{
+  "source": "black97",
+  "role": "shape guidance for revision 2",
+  "units": "Image pixels, origin at top left. Hub centers in front, rear order. Manually picked, uncertainty unknown.",
+  "camera": { "hfov": 25, "yaw": 0, "pitch": 1, "testHfov": [13, 38] },
+  "views": [
+    {
+      "view": 4,
+      "file": "K6V0uZNhl-7h-p68mQJl9Q.jpg",
+      "width": 1500,
+      "height": 1001,
+      "points": [[416,598],[1068,593]],
+      "marks": {
+        "mirror": [596, 434],
+        "frontDoor": [530, 518],
+        "post": [791, 445],
+        "frontPull": [745, 484],
+        "rearPull": [980, 474],
+        "rearDoor": [1035, 476],
+        "fuel": [1152, 475],
+        "ceramic": [1020, 432]
+      },
+      "shape": {
+        "frontArch": [416, 502],
+        "rearArch": [1068, 500],
+        "deck": [1278, 443],
+        "cowl": [491, 450],
+        "nose": [190, 548],
+        "tip": [300, 514],
+        "rearLight": [1241, 485],
+        "tail": [1304, 529],
+        "crown": [842, 343],
+        "sill": [781, 621],
+        "belt": [770, 445],
+        "trim": [748, 536],
+        "divider": [951, 398]
+      }
+    },
+    {
+      "view": 10,
+      "file": "48oB8H3p8J8_Y_041GN7Mg.jpg",
+      "width": 1500,
+      "height": 1001,
+      "points": [[1114,609],[404,609]],
+      "marks": {
+        "mirror": [907, 433],
+        "frontDoor": [993, 525],
+        "post": [704, 444],
+        "frontPull": [755, 486],
+        "rearPull": [500, 475],
+        "rearDoor": [439, 484],
+        "ceramic": [459, 429]
+      },
+      "shape": {
+        "frontArch": [1114, 506],
+        "rearArch": [404, 504],
+        "deck": [186, 447],
+        "cowl": [1013, 450],
+        "nose": [1358, 565],
+        "tip": [1244, 519],
+        "rearLight": [220, 491],
+        "tail": [154, 539],
+        "crown": [634, 337],
+        "sill": [703, 634],
+        "belt": [687, 445],
+        "trim": [741, 539],
+        "divider": [531, 398]
+      }
+    }
+  ]
+}

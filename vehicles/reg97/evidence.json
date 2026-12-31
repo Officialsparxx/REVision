@@ -1,0 +1,298 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 1997,
+    "make": "Buick",
+    "model": "Regal",
+    "market": "US",
+    "trim": "GS sedan, 1997½",
+    "engine": "L67",
+    "transmission": "4T65-E HD"
+  },
+  "part": {
+    "name": "Fourth-generation W-body exterior",
+    "number": "unknown",
+    "manufacturer": "Buick",
+    "revision": "reg97-gs-study-2.1, solid roof with two-tone lower cladding",
+    "side": "both"
+  },
+  "purpose": "styling",
+  "method": "parametric",
+  "datum": "Midpoint of the front hubs. Vehicle +X left, +Y aft, +Z up. Millimetres at the assembled static pose.",
+  "scope": "Review the stock appearance of this front-drive sedan, including one nine-opening wheel design. Hidden geometry and all interfaces remain unresolved.",
+  "evidence": [
+    {
+      "id": "launch",
+      "type": "manufacturer",
+      "url": "https://xr793.com/wp-content/uploads/2018/10/1997-Buick-Regal.pdf",
+      "locator": "US Regal sales brochure. PDF pages 3–4 GS views, 5 Specifications, GS Dimensions (inches), 8 Equipment and Color Compatibility."
+    },
+    {
+      "id": "manual",
+      "type": "manual",
+      "url": "https://www.buick.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/1997/buick/regal/1997_buick_regal_owners.pdf#page=340",
+      "locator": "1997 manual page 6-64, Vehicle Dimensions. The shorter table is preserved separately in the catalog."
+    },
+    {
+      "id": "cvs",
+      "type": "report",
+      "url": "https://carsp.ca/en/news-and-resources/safety-sources/canadian-vehicle-specifications/",
+      "locator": "Canadian Vehicle Specifications, 2026.1. See 1997 row 45, Regal 4DR SEDAN LS/GS. Canadian grouped series. F and G are whole centimetres."
+    },
+    {
+      "id": "drawing",
+      "type": "diagram",
+      "url": "https://xr793.com/wp-content/uploads/2022/07/1998-Buick-Regal-CN.pdf#page=14",
+      "locator": "Canadian 1998 sales brochure, page 14. Dimensions A through F, three small elevations, wheel equipment C. Later-year shape guidance only."
+    },
+    {
+      "id": "gs97",
+      "type": "photo",
+      "url": "https://bringatrailer.com/listing/1997-buick-regal-gs-2/",
+      "locator": "Lot 193956. IMG 4194 right front, 4198 left rear and 4191 left side. Trim, wheel pattern and projected landmarks. No physical scale from pixel offsets."
+    },
+    {
+      "id": "black97",
+      "type": "photo",
+      "url": "https://www.hagerty.com/marketplace/auction/1997-buick-regal/3Qsy5GK383vxlDLiIQzP0U",
+      "locator": "Black and gray US 1997 GS. Gallery views 4 and 10 for side checks, 7 and 12 for fascia proportions, 17, 19 and 21 for front details, 24, 25 and 30 for wheel, mirror and window trim, 36–38 for rear lighting. Finish and individual equipment may differ."
+    },
+    {
+      "id": "gs98",
+      "type": "photo",
+      "url": "https://bringatrailer.com/listing/1998-buick-regal-3/",
+      "locator": "Lot 271020. IMG 2578 and 2597, two opposite views of one 1998 GS. Comparison only."
+    },
+    {
+      "id": "wheels",
+      "type": "catalog",
+      "url": "https://www.originalwheels.com/buick-wheels/regal1997rims.php",
+      "locator": "1997 Regal list entries 4030 and 4031. Both show nine slots. Finish, installed OE number and service substitutions are unresolved."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "length",
+      "feature": "Overall length",
+      "value": 196.2,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "width",
+      "feature": "Body width",
+      "value": 72.7,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "height",
+      "feature": "Overall height",
+      "value": 56.6,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "wheelbase",
+      "feature": "Front to rear hub axes",
+      "value": 109,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "frontTrack",
+      "feature": "Front tread",
+      "value": 62,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "rearTrack",
+      "feature": "Rear tread",
+      "value": 61.3,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS column, page 5. Nominal input only.",
+      "critical": true
+    },
+    {
+      "id": "manualLength",
+      "feature": "Alternative overall length",
+      "value": 194.5,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "manual"
+      ],
+      "note": "Retained for comparison. It misses the sum of the wheelbase and CVS overhangs by 48.3 mm.",
+      "critical": true
+    },
+    {
+      "id": "tireWidth",
+      "feature": "Nominal tire section",
+      "value": 225,
+      "unit": "mm",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "P225/60R16. The designation does not measure the loaded section.",
+      "critical": true
+    },
+    {
+      "id": "rimDiameter",
+      "feature": "Nominal rim diameter",
+      "value": 16,
+      "unit": "in",
+      "status": "documented",
+      "sources": [
+        "launch"
+      ],
+      "note": "GS standard aluminum rim. Flanges and dish remain estimated.",
+      "critical": true
+    },
+    {
+      "id": "tireRadius",
+      "feature": "Nominal tire radius",
+      "value": 338.2,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "launch"
+      ],
+      "note": "16 × 25.4 / 2 + 225 × 0.60. The study flattens the tire at the estimated road datum.",
+      "critical": true
+    },
+    {
+      "id": "front",
+      "feature": "Front overhang",
+      "value": 1087.44,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "launch",
+        "cvs"
+      ],
+      "note": "CVS F/G = 109/113 cm. Front = 1090 + (196.2 × 25.4 − 109 × 25.4 − 1090 − 1130) / 2. Equal split of rounding discrepancy.",
+      "critical": true
+    },
+    {
+      "id": "rear",
+      "feature": "Rear overhang",
+      "value": 1127.44,
+      "unit": "mm",
+      "status": "derived",
+      "sources": [
+        "launch",
+        "cvs"
+      ],
+      "note": "Rear = 1130 + (196.2 × 25.4 − 109 × 25.4 − 1090 − 1130) / 2.",
+      "critical": true
+    },
+    {
+      "id": "openings",
+      "feature": "Openings per wheel face",
+      "value": 9,
+      "unit": "count",
+      "status": "documented",
+      "sources": [
+        "drawing",
+        "wheels",
+        "gs97"
+      ],
+      "note": "Count visible in the side view and wheel C. Distinct from the emergency profile.",
+      "critical": false
+    },
+    {
+      "id": "hubHeight",
+      "feature": "Hub centre above road",
+      "value": 330,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "drawing",
+        "gs97"
+      ],
+      "note": "Approximate ratio of hub height to overall height in the elevation. Actual load and pressure unknown.",
+      "critical": true
+    },
+    {
+      "id": "capFace",
+      "feature": "Wheel centre plane to visible cap mark",
+      "value": 100,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": [
+        "gs97",
+        "drawing"
+      ],
+      "note": "Used only to project the visible centres. Spoke depth and cap dish are visual choices.",
+      "critical": false
+    },
+    {
+      "id": "panelGap",
+      "feature": "As-built panel gaps",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Visible seams use estimated relief and do not locate a functional edge.",
+      "critical": true
+    },
+    {
+      "id": "offset",
+      "feature": "Installed wheel offset",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "No hidden mounting joint modeled.",
+      "critical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Stock exterior scale",
+      "outcome": "pass",
+      "note": "The GLB envelope without mirrors matches the brochure inputs within 0.25 mm. Numerical check only."
+    },
+    {
+      "name": "Installed panel and wheel fit",
+      "outcome": "unresolved",
+      "note": "No reference datums for hinges, panel returns, trim clips, wheel seat, offset or swept clearance."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Visual estimates. No vehicle-specific build sheet, tolerance, lens prescription, cabin, underbody survey or engine placement. Manual and brochure dimensions disagree. Other model years and options require review."
+}

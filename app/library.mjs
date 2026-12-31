@@ -186,7 +186,7 @@ export function makeAssetStore(scene=null){
       return m;
     }
     let [color, metalness, roughness] = settings.palette[key];
-    const a = opacity[key] ?? 1;
+    const a = key.startsWith('review.') ? settings.palette[key][3] : opacity[key] ?? 1;
     if (key === 'solar') {
       color = [0.012, 0.031, 0.042];
       roughness = 0.178;
@@ -210,7 +210,7 @@ export function makeAssetStore(scene=null){
       depthWrite: a === 1,
     };
     let m;
-    if (key === 'paint')
+    if (key === 'paint' || key === 'review.pearl')
       m = new T.MeshPhysicalMaterial({ ...params, clearcoat: 0.51, clearcoatRoughness: 0.16 });
     else if (key === 'liner')
       m = new T.MeshLambertMaterial({ color: new T.Color(0.009, 0.012, 0.015), side: T.DoubleSide });
@@ -393,9 +393,9 @@ export function makeAssetStore(scene=null){
       if (settings.storage) applyStorage(settings.consoleParts, cfg, settings.storage);
       else if (cfg.consolePose) throw Error('No console inspection data in this model.');
     },
-    setPaint(index, options = paintOptions) {
+    setPaint(index, options = paintOptions, keys = ['paint', 'satin']) {
       const [, , rgb, metal, rough] = options[index];
-      for (const key of ['paint', 'satin']) {
+      for (const key of keys) {
         const m = materials.get(key);
         if (m) {
           m.color.setRGB(...rgb);
