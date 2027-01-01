@@ -1,6 +1,6 @@
 # Community review build
 
-Open **REVision-Community.html** to try the detailed stock models offline. The Community review kit includes the application source, model inputs, tests and CAD tools. This is a local candidate for maintainer review. Publication and license decisions remain open.
+Open **REVision-Community.html** to try the detailed stock models offline. The Community review kit includes the application source, model inputs, tests and CAD tools. The [code license](../LICENSE) covers the original software. The kit remains a local review candidate and [model licensing](../NOTICE) is still open.
 
 | Capability | Core | Community review | Full local study |
 | --- | --- | --- | --- |

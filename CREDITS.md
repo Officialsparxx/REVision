@@ -18,4 +18,6 @@ The offline viewer embeds Three.js. Its license is included under Software credi
 
 The portable Windows app embeds the viewer in Microsoft Edge WebView2. The Windows package includes Microsoft's WebView2 SDK license and notices beside the loader and managed libraries. The WebView2 Runtime is installed separately on Windows.
 
-Manufacturer names, part numbers and source links identify the researched application. No manufacturer, forum or builder endorsement is implied. Source pages, images, third-party drawings and linked manuals retain their own terms. No contributor license or public release terms have been adopted.
+Manufacturer names, part numbers and source links identify the researched application. No manufacturer, forum or builder endorsement is implied. Source pages, images, third-party drawings and linked manuals retain their own terms.
+
+Original REVision code is licensed under [GPL-3.0-or-later](LICENSE). See [NOTICE](NOTICE) for the distinction between software and model content. Model licensing remains undecided.

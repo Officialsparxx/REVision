@@ -583,10 +583,12 @@ def generate(edition, bench, modules, archive=None, community_models=None, engin
         prompt=prompt,
         guide=read(ROOT / "docs/modeling.md"),
         example=data(ROOT / "examples/riviera-wheel-nut.json"),
-        license="Three.js "
-        + data(modules / "three/package.json")["version"]
-        + "\n\n"
-        + read(modules / "three/LICENSE"),
+        license="\n\n".join([
+            read(ROOT / "NOTICE"),
+            "Three.js " + data(modules / "three/package.json")["version"],
+            read(modules / "three/LICENSE"),
+            read(ROOT / "LICENSE"),
+        ]),
     )
     if desktop is not None:
         info["desktopModel"] = SERIES_PAIR

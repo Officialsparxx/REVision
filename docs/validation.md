@@ -47,6 +47,12 @@ node tools/check.mjs examples/riviera-wheel-nut.json
 
 A record with format errors fails the command. An unresolved check is kept as an explicit review item. The reviewer must check source validity, relevance, physical plausibility, rights and unknowns. Links are never downloaded automatically.
 
+### Software licensing
+
+Check [NOTICE](../NOTICE) and [LICENSE](../LICENSE) in source and software packages. Open **About → Software credits** offline and check the REVision scope, GPL and Three.js notice. Keep the WebView2 notices in the Windows ZIP.
+
+For public builds, provide the complete corresponding software source for that exact build alongside the download, including build scripts and instructions. Verify a rebuild from those inputs. A link to the moving main branch alone is insufficient. Check rights for model content and other assets separately before distributing any bundle.
+
 ### CAD round trip
 
 Use a separate Python environment for the CAD build. Run these commands with that environment active.

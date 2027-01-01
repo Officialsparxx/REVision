@@ -1,0 +1,25 @@
+REVision software
+SPDX-License-Identifier: GPL-3.0-or-later
+
+You may redistribute and modify REVision's original code under the GNU
+General Public License as published by the Free Software Foundation,
+either version 3 of the License or (at your option) any later version.
+The software comes WITHOUT ANY WARRANTY, including the implied warranties
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for
+the full terms.
+
+This covers the original application and interface code, modeling and
+export routines, build tools and tests. Third-party components keep
+their own licenses and notices.
+
+Model licensing is undecided. This software notice makes no separate
+license grant for vehicle or part designs, geometry, control points,
+CAD files, meshes, model packs, catalog or evidence records, artwork,
+logos or documentation. This distinction applies even when code and
+other material share a file or download. It does not restrict the GPL
+rights in the code or claim ownership of facts.
+
+Using REVision does not by itself put your independent designs under
+the GPL. Material you incorporate can carry its own terms.
+
+Official project and source: https://github.com/Officialsparxx/REVision

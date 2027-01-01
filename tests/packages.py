@@ -15,6 +15,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from build_app import (
     COMMUNITY_MODELS,
+    ROOT,
     check_community_model,
     check_private,
     deliver,
@@ -112,8 +113,14 @@ def inspect_zip(path, html=None):
         for n, value in expected.items():
             require(sha256(z.read(n)).hexdigest() == value, "Unexpected hash for " + n)
         require(sum(n.endswith(".step") for n in names) == 64, "STEP count")
+        for name in ("LICENSE", "NOTICE"):
+            require(z.read(name) == (ROOT / name).read_bytes(), "Incorrect software notice: " + name)
         if html:
             require(z.read(html.name) == html.read_bytes(), "Stale built app")
+            credits = z.read("Software credits.txt").decode("utf8")
+            for name in ("LICENSE", "NOTICE"):
+                require((ROOT / name).read_text("utf8") in credits, "Missing software credit: " + name)
+            require("Three.js " in credits, "Missing Three.js credit")
             for name in names:
                 if not name.endswith(".md"):
                     continue

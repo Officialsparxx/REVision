@@ -2,6 +2,8 @@ AGENTS.md
 CONTRIBUTING.md
 CREDITS.md
 GOVERNANCE.md
+LICENSE
+NOTICE
 README.md
 app/accuracy-panel.mjs
 app/accuracy.mjs

@@ -40,7 +40,16 @@ const missing = shipped
   );
 assert.deepEqual(missing, [], 'Use a full web address for guides outside the app kits');
 
-const suites = JSON.parse(read('package.json')).scripts.test.match(/tests\/[\w-]+\.mjs/g);
+const manifest = JSON.parse(read('package.json'));
+const lock = JSON.parse(read('package-lock.json'));
+assert.equal(manifest.license, 'GPL-3.0-or-later');
+assert.equal(lock.packages[''].license, manifest.license);
+assert.ok(read('NOTICE').includes('SPDX-License-Identifier: ' + manifest.license));
+for (const name of ['LICENSE', 'NOTICE']) {
+  assert.ok(kit.includes(name) && shipped.includes(name), 'Missing software notice in kit: ' + name);
+}
+
+const suites = manifest.scripts.test.match(/tests\/[\w-]+\.mjs/g);
 assert.deepEqual(
   suites.filter((name) => !kit.includes(name)),
   [],

@@ -68,9 +68,13 @@ A single measurement or a correction with a source can help. In **Contribute**, 
 - **Recording a measurement?** Identify the vehicle, trim and part, then describe the two points you measured and the units. Use the [observation template](templates/observation.md) or see the [worked example](examples/riviera-wheel-nut.json).
 - **Modeling a part?** Start with the [contribution guide](CONTRIBUTING.md), [evidence format](docs/evidence.md) and [validation checks](docs/validation.md). An [optional assistant prompt](templates/modeling-prompt.md) covers research and modeling.
 
-## Project status
+## License and contributions
 
-**Officialsparxx** maintains the [official repository](https://github.com/Officialsparxx/REVision) and makes review and release decisions. This public source preview is a step toward an open-source workbench with shared vehicle models and private projects. The project has no public license or contributor agreement yet. Keep source patches local for now. This preview grants no permission to redistribute private studies or third-party content. See [governance](GOVERNANCE.md) and [credits](CREDITS.md).
+**Code** · REVision's original software is open source under the [GNU GPL version 3 or later](LICENSE) (`GPL-3.0-or-later`). This includes the code that generates models. [Code pull requests are welcome](CONTRIBUTING.md#contributing-code).
+
+**Models** · Licensing for vehicle and part models remains undecided. The code license makes no separate grant for geometry, model downloads, catalog data, documentation or artwork. See the [scope notice](NOTICE) and [third-party credits](CREDITS.md). You can keep your own designs private.
+
+**Official project** · [Officialsparxx](https://github.com/Officialsparxx/REVision) reviews changes and decides what enters the official branch and releases. See [governance](GOVERNANCE.md).
 
 ## Build Core locally
 

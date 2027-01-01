@@ -76,7 +76,9 @@ def build(assets, destination, modules, sdk):
             if path and any(path.encode(enc) in image for enc in ("utf8", "utf-16-le")):
                 raise ValueError("Unexpected local build path in executable")
     (target / "Three-LICENSE.txt").write_bytes((modules / "three/LICENSE").read_bytes())
-    (target / "CREDITS.md").write_bytes((ROOT / "CREDITS.md").read_bytes())
+    notices = ("CREDITS.md", "LICENSE", "NOTICE")
+    for name in notices:
+        (target / name).write_bytes((ROOT / name).read_bytes())
     instructions = (
         "Extract all files together and open REVision.exe. Windows x64 with WebView2 is required.\n"
         "Browse vehicles, compare dimensions and design parts without downloading a car.\n"
@@ -90,7 +92,7 @@ def build(assets, destination, modules, sdk):
     )
     (target / "START-HERE.txt").write_text(instructions, encoding="utf8")
     names = (*MANAGED, "WebView2Loader.dll", "WebView2-LICENSE.txt", "WebView2-NOTICE.txt",
-             "Three-LICENSE.txt", "CREDITS.md", "START-HERE.txt", "REVision.exe")
+             "Three-LICENSE.txt", *notices, "START-HERE.txt", "REVision.exe")
     # A ZIP beside the executable can serve as an offline source, never a release input.
     archive(destination / (APP_NAME + ".zip"), {APP_NAME + "/" + name: target / name for name in names})
     print("Desktop mode", "GitHub and offline" if pin.get("url") else "offline ZIP", flush=True)

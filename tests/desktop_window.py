@@ -37,7 +37,7 @@ def check_shell(payload, pin):
 def check(package, source):
     pin = model_pin()
     names = sorted((*MANAGED, "WebView2Loader.dll", "WebView2-LICENSE.txt", "WebView2-NOTICE.txt",
-                    "Three-LICENSE.txt", "CREDITS.md", "START-HERE.txt", "REVision.exe"))
+                    "Three-LICENSE.txt", "CREDITS.md", "LICENSE", "NOTICE", "START-HERE.txt", "REVision.exe"))
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         with zipfile.ZipFile(package) as archive:
@@ -47,6 +47,8 @@ def check(package, source):
             hashes = []
             for name, key in zip(names, expected):
                 payload = archive.read(key)
+                if name in ("LICENSE", "NOTICE") and payload != (ROOT / name).read_bytes():
+                    raise ValueError("Incorrect software notice in Windows package: " + name)
                 if name == "REVision.exe":
                     check_shell(payload, pin)
                 (folder / name).write_bytes(payload)

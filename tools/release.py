@@ -91,7 +91,7 @@ Select the 1997 Buick Riviera Supercharged for Stock, Cut, GT Wide and the Swap 
     elif community:
         extra = """This is the COMMUNITY REVIEW build. Open REVision-Community.html.
 
-Try Open hood and Open trunk on the stock 1997 Riviera. This local candidate also contains the provisional Grand Prix front cradle. Personal kits, the private research archive and Swap Bench are excluded. The Source folder contains the viewer, model inputs and tests. Read Source/README.md before rebuilding. Rights and publication remain under review."""
+Try Open hood and Open trunk on the stock 1997 Riviera. This local candidate also contains the provisional Grand Prix front cradle. Personal kits, the private research archive and Swap Bench are excluded. The Source folder contains the viewer, model inputs and tests. Read Source/README.md before rebuilding. See NOTICE for the code license scope. Model rights and kit publication remain under review."""
     else:
         extra = """This is the CORE edition. Open REVision-Core.html.
 
@@ -107,6 +107,8 @@ This edition starts with dimensions and includes optional emergency placeholders
         "CONTRIBUTING.md",
         "GOVERNANCE.md",
         "CREDITS.md",
+        "LICENSE",
+        "NOTICE",
         "docs/modeling.md",
         "docs/accuracy.md",
         "docs/desktop.md",

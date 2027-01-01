@@ -74,4 +74,6 @@ if __name__ == "__main__":
     parser.add_argument("generated_folder", type=Path)
     parser.add_argument("output_folder", type=Path)
     args = parser.parse_args()
-    archive(args.output_folder / "Metric-Hardware-01.zip", hardware_files({}, args.generated_folder))
+    root = Path(__file__).resolve().parents[1]
+    notices = {name: root / name for name in ("LICENSE", "NOTICE")}
+    archive(args.output_folder / "Metric-Hardware-01.zip", hardware_files(notices, args.generated_folder))

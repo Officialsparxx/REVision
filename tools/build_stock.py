@@ -56,7 +56,8 @@ def build(assets, output, modules, stock, cradle):
     files = inspect(raw, model_pin())
     deliver(page, raw, index)
     files[page.name] = page
-    files["CREDITS.md"] = ROOT / "CREDITS.md"
+    for name in ("CREDITS.md", "LICENSE", "NOTICE"):
+        files[name] = ROOT / name
     files["START HERE.txt"] = (
         "REVision  /  Stock preview\n\n"
         "Extract this ZIP and open REVision-Stock.html in a current browser with WebGL 2.\n"
