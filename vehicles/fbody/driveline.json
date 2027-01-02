@@ -1,0 +1,190 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "LS1 propeller shaft candidates and 1344/3R service joint",
+    "number": "GM 12564004 supersedes 12559525 and 12564003. GM 23104840 supersedes 12479126, 12471502 and 26042371. Dimensional master follows AAM 12479126, ring 1456507.",
+    "manufacturer": "General Motors / American Axle & Manufacturing",
+    "side": "Front and rear joint references",
+    "revision": "US 2002 F87 Z28 LS1 MM6, GU6 G80 rear axle. Keep the aluminum shaft family separate from steel and L36 shafts. Installed production number and revision unknown."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Joint local origin at the crossing of the cap axes, in mm. +X and +Y along the two cap pairs and Z normal to the cross. The repeated cap and seal are authored along +Z away from that origin. The loose ring is centered on its own Z axis. The shaft length comparison is center to center.",
+  "scope": "Off-car dimensional study of the AAM service family. 23104840 supplies the appearance guide. Two joint positions reuse one design. Keep unused slip-yoke lengths separate. Do not infer a propeller-shaft installation, axle position or fit from axle ratio, series alone or GM service substitution.",
+  "evidence": [
+    {
+      "id": "six",
+      "type": "catalog",
+      "url": "https://www.yearone.com/Product/1982-02-firebird/d988",
+      "locator": "Year One D988, GM Performance Parts 12564004 lightweight aluminum shaft. Lists 1998–2002 Camaro Z28 and Firebird Formula or Trans Am with T56. No production numbers per year."
+    },
+    {
+      "id": "automatic",
+      "type": "manual",
+      "url": "https://gm.saturn.team/Chevrolet/Camaro/2001/bulletins/1555249",
+      "locator": "GM service information for 2001 aluminum shaft noise. 12564004 replacement for automatic-only symptom. Not evidence for an MM6 installed dimension."
+    },
+    {
+      "id": "comparison",
+      "type": "photo",
+      "url": "https://www.eecis.udel.edu/~davis/gm-eproms/buildup/misc/ls1ds/drvshafts.jpg",
+      "locator": "12559525 report, removed alloy shaft compared with steel. Left ends cropped. The axial offset from the visible joint cap to the weld appears shorter than the tube diameter. No length measurement."
+    },
+    {
+      "id": "dorman",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/11310491/dorman-976-648",
+      "locator": "976-648, steel replacement for 12559525 and 12564004 among others. 3 in, 47.125 in length, adjustable. Undefined ends. Exclude from aluminum joint-center calculation."
+    },
+    {
+      "id": "gm",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes_rear_axle_propeller_shaft_wheels_tires/prop_shaft.html",
+      "locator": "Prop Shaft, 2002 Chevrolet Camaro. 23104840 universal joint kit, quantity two, internal snap rings. The listed 12568187/8 shafts and 7812557 and 26061475 yokes have L36 qualifiers and are excluded here."
+    },
+    {
+      "id": "assembly",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/chevrolet-shaft~12564004.html",
+      "locator": "12564004, replaces 12559525 and 12564003. Fitment lists 1998–2002 Camaro with 5.7 L, both body styles. Gearbox and production breakpoints not given."
+    },
+    {
+      "id": "cross",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/chevrolet-joint-kit~23104840.html",
+      "locator": "23104840 supersession list and 2000–02 Camaro coverage including 5.7. Do not equate all seal designs."
+    },
+    {
+      "id": "front",
+      "type": "photo",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-drive-shaft-universal-joint-kit-23104840",
+      "locator": "GM 23104840 primary photo. Four open retaining rings pictured loose. Shallow center recess, machined cylindrical bearing cups and brown-toned seal enclosures."
+    },
+    {
+      "id": "side",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/chevrolet-joint-kit~23104840.html",
+      "locator": "Product photos 2–4. Opposing caps and visible seal changes across images. Use for proportion only."
+    },
+    {
+      "id": "aam",
+      "type": "manufacturer",
+      "url": "https://aamaftermarket.s3.amazonaws.com/resources/pdf/file-20160701132837.pdf#page=10",
+      "locator": "AAM Driveshaft Components, U-Joints p. 10, 12479126 table A, B, C and 1344/3R diagram. Use the table for A. Text extraction of the figure differs slightly. The earlier table corroborates 28.58."
+    },
+    {
+      "id": "aamOld",
+      "type": "diagram",
+      "url": "https://www.canadawideparts.com/downloads/catalogs/AAM_GM_Dodge_Driveshaft_Components.pdf#page=7",
+      "locator": "AAM Driveshaft Main Components p. 5 Universal Joint Assembly. 74089126 to GM 12479126, 4 × 28.58 DIA, 2 × 65.0, four loose rings. Verify span witness lines before fit use."
+    },
+    {
+      "id": "supplier",
+      "type": "catalog",
+      "url": "https://fortwayneclutch.com/product/gmc-hummer-pontiac-chevy-oem-style-gm-saginaw-3r-1344-series-universal-joint-sku-12479126/",
+      "locator": "Fort Wayne Clutch & Driveline 12479126, 1993–2002 Camaro and Firebird among common applications. Lists 23104840 alternate, updated metal enclosure, four inside rings and 28.58 × 65.71 mm. Its inch line is inconsistent."
+    },
+    {
+      "id": "gauge",
+      "type": "diagram",
+      "url": "https://universaldriveshafts.com/resources/u-joint/universal-joint-inside-snap-ring-style",
+      "locator": "Universal Driveshafts inside snap ring measuring guide. Groove outside edges and cap OD, table 3R GM. Use exact printed fractions as an independent series reference."
+    },
+    {
+      "id": "lengths",
+      "type": "catalog",
+      "url": "https://fortwayneclutch.com/product/1993-2002-pontiac-firebird-trans-chevy-camaro-driveshaft-sku-12559525/",
+      "locator": "Fort Wayne Clutch & Driveline SKU 12559525, notes on OE V8 spans with different slip yokes. Lists 12564004 and 12559525 as one-piece aluminum shaft references. Exclude the replacement steel product."
+    },
+    {
+      "id": "tube",
+      "type": "field",
+      "url": "https://www.eecis.udel.edu/~davis/gm-eproms/buildup/misc/ls1ds/",
+      "locator": "Owner report, 2000 LS1 F-body 12559525 shaft with yoke and joints, 3 in OD. Used in an older Camaro. Tool and accuracy unstated, no direct evidence for this car."
+    },
+    {
+      "id": "owner",
+      "type": "field",
+      "url": "https://www.ls1.com/forums/showthread.php?t=74615",
+      "locator": "2002 Z28 Drive Shaft Question, initial poster reports 41 3/4 in center to center, circumference about 8 inches. Unknown shaft number and measurement uncertainty. Keep distinct."
+    },
+    {
+      "id": "slip",
+      "type": "manufacturer",
+      "url": "https://aamaftermarket.s3.amazonaws.com/resources/pdf/file-20160701132837.pdf#page=14",
+      "locator": "AAM Driveshaft Components, Slip Yokes, GM 1344/3R rows 26042556 and 26051650. CL to end 171.70 and 155.60 mm, barrel 38.10. Vented recessed and non-vented examples. Neither identified as the Camaro yoke."
+    },
+    {
+      "id": "weld",
+      "type": "manufacturer",
+      "url": "https://aamaftermarket.s3.amazonaws.com/resources/pdf/file-20160701132837.pdf#page=12",
+      "locator": "AAM Weld Yokes, 40000947 vented and 40000948, 3 in × .083 in aluminum tube, center to weld 57.76 mm, butt diameter 72.30 mm. Series comparison only. No direct shaft cross."
+    },
+    {
+      "id": "axle",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes_rear_axle_propeller_shaft_wheels_tires/axle_assembly_rear.html",
+      "locator": "GM 12479332 final drive pinion yoke service kit includes seal, washer and nut, superseded by 19540812."
+    },
+    {
+      "id": "pinion",
+      "type": "catalog",
+      "url": "https://fortwayneclutch.com/product/1344-3r-series-7-6-8-0-10-bolt-rear-diff-27-spline-companion-pinion-yoke-sku-40016324/",
+      "locator": "40016324 comparison cross to 12479332. Strap style 1344, 27 splines. Seal sleeve differs across revisions."
+    }
+  ],
+  "dimensions": [
+    {"id":"joints","feature":"Service joint positions","value":2,"unit":"count","status":"documented","sources":["gm","cross"],"critical":false,"note":"One repeated component, vehicle placements unspecified."},
+    {"id":"caps","feature":"Cups per universal joint","value":4,"unit":"count","status":"documented","sources":["aamOld","front"],"critical":false,"note":"Two perpendicular pairs."},
+    {"id":"cap","feature":"A, 12479126 bearing cap OD","value":28.58,"unit":"mm","status":"documented","sources":["aam","aamOld","supplier"],"critical":true,"note":"Use table. Readback of diagram A may differ. No journal or matching bore derived."},
+    {"id":"inner","feature":"B, AAM inner span","value":65.71,"unit":"mm","status":"documented","sources":["aam","supplier"],"critical":true,"note":"Provisionally take the outer edges of opposing ring grooves. Verify witness lines and revision."},
+    {"id":"outer","feature":"C, AAM overall","value":94.43,"unit":"mm","status":"documented","sources":["aam"],"critical":true,"note":"Between outer cap ends."},
+    {"id":"spanOld","feature":"Earlier AAM 2× dimension","value":65,"unit":"mm","status":"documented","sources":["aamOld"],"critical":true,"note":"Retain the older drawing value separately."},
+    {"id":"spanIn","feature":"Series width from outside edges of grooves","value":2.5625,"unit":"in","status":"documented","sources":["gauge"],"critical":true,"note":"Use printed 2 9/16, not the rounded decimal."},
+    {"id":"inchSpanAlt","feature":"Supplier inside lockup span, inch listing","value":2.562,"unit":"in","status":"documented","sources":["supplier"],"critical":true,"note":"Different from the metric listing on the same part."},
+    {"id":"capIn","feature":"Series nominal cup diameter","value":1.125,"unit":"in","status":"documented","sources":["gauge","supplier"],"critical":true,"note":"1 1/8 in rounds to the AAM table value in mm."},
+    {"id":"sealStart","feature":"Inner edge of visible seal from center","value":23.8,"unit":"mm","status":"estimated","sources":["front","side"],"critical":false,"note":"Only for the exterior service drawing."},
+    {"id":"capStart","feature":"Cup metal begins outward of the seal","value":27,"unit":"mm","status":"estimated","sources":["front","side"],"critical":false,"note":"Closed envelope. No needles or blind cavity modeled."},
+    {"id":"groove","feature":"Groove width guide","value":1.68,"unit":"mm","status":"estimated","sources":["front","side"],"critical":true,"note":"Shoulder axis is provisional. Width and fillets unverified."},
+    {"id":"grooveFloor","feature":"Cup relief diameter","value":26.6,"unit":"mm","status":"estimated","sources":["front","side"],"critical":true,"note":"Replace from a sectioned sample or drawing."},
+    {"id":"ringThick","feature":"Loose ring axial guide","value":1.45,"unit":"mm","status":"estimated","sources":["front","aamOld"],"critical":true,"note":"No selection of retaining ring thickness or preload."},
+    {"id":"ringOD","feature":"Loose ring OD guide","value":31.8,"unit":"mm","status":"estimated","sources":["front","aamOld"],"critical":false,"note":"No spring action. The open angle and inner radius follow the image."},
+    {"id":"bearing","feature":"Journal diameter and bearing stack","value":null,"unit":"mm","status":"unknown","sources":["aam","front"],"critical":true,"note":"Model stops at the boundary of each cover."},
+    {"id":"shaftA","feature":"V8 short candidate between joint centers","value":40.875,"unit":"in","status":"documented","sources":["lengths"],"critical":true,"note":"40 7/8 inches, individual shaft identity not stated."},
+    {"id":"shaftB","feature":"V8 long candidate between joint centers","value":41.5,"unit":"in","status":"documented","sources":["lengths"],"critical":true,"note":"41 1/2 inches. May use a different slip yoke."},
+    {"id":"shaftC","feature":"Independent owner reading","value":41.75,"unit":"in","status":"measured","sources":["owner"],"critical":false,"note":"Unknown uncertainty and possibly another construction. Held out."},
+    {"id":"tube","feature":"Reported diameter, earlier 12559525","value":3,"unit":"in","status":"measured","sources":["tube"],"critical":false,"note":"Transfer to 12564004 unconfirmed."},
+    {"id":"other","feature":"Other shaft reported circumference","value":8,"unit":"in","status":"measured","sources":["owner"],"critical":false,"note":"Approximate. Use only for distinguishing possible shaft designs."},
+    {"id":"slipA","feature":"26042556 CL to end","value":171.7,"unit":"mm","status":"documented","sources":["slip"],"critical":false,"note":"Hypothetical long yoke paired with short span."},
+    {"id":"slipB","feature":"26051650 CL to end","value":155.6,"unit":"mm","status":"documented","sources":["slip"],"critical":false,"note":"Hypothetical short yoke paired with long span."},
+    {"id":"weldOffset","feature":"40000947/8 joint center to weld","value":57.76,"unit":"mm","status":"documented","sources":["weld"],"critical":false,"note":"Candidate comparison only."},
+    {"id":"pitch","feature":"Original 12564004 LS1 MM6 installed joint pitch","value":null,"unit":"mm","status":"unknown","sources":["assembly","lengths","owner"],"critical":true,"note":"No default length. Need actual yoke identity and reference points."},
+    {"id":"installed","feature":"Slip head clearance and shaft angle","value":null,"unit":"mm","status":"unknown","sources":["slip","pinion","axle"],"critical":true,"note":"No installed driveshaft, pinion sleeve or spline inference."}
+  ],
+  "checks": [
+    {
+      "name": "Bearing lockup dimensions",
+      "outcome": "fail",
+      "note": "AAM B 65.71 differs from the nominal 2 9/16 inch width and older 65.0 mm drawing. The supplier's paired 2.562 in and 65.71 mm also fail unit conversion. Do not derive yoke interference, clip selection or retention."
+    },
+    {
+      "name": "Assembly selection",
+      "outcome": "unresolved",
+      "note": "Check actual yoke length, axle design, shaft label, weld spacing, seal design and T56 tail housing in the original car. The two hypothetical total lengths approach each other but do not identify the parts."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Estimated exterior service study. Separate loose clips. No journal, roller or internal machining detail. AAM geometry cross-referenced to GM with unresolved dimensional and seal changes. No installed transform, shaft choice, retention, transmission alignment, interchange or strength result."
+}

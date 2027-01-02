@@ -1,0 +1,458 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "DXA T56 Hurst six-speed and pilot reference",
+    "number": "GM 12561561 / 13-86-000-020, input 12453260, pilot 14061685. Clutch housing 12453263 belongs to the shared LS1.",
+    "manufacturer": "General Motors / TREMEC",
+    "side": "Center",
+    "revision": "US 2002 F87 Z28 LS1 MM6 BBS. DXA service family 1999–2002 F-body. Exclude DAX shifter, LT1, transaxle and aftermarket variants."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Local mm, origin at crank axis on rear block face. +X driver side, +Y aft along mainshaft, +Z up. Cover plane uses the LS1 housing study depth. Pilot bearing has a separate axis-local frame.",
+  "scope": "One off-car transmission exterior. Hurst top assembly separated from shared F-body case features. Same part number is required before reuse across Camaro and Firebird. Do not assign vehicle-specific wiring, vent installation, plumbing, mount or propshaft from this record.",
+  "evidence": [
+    {
+      "id": "facing",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=60",
+      "locator": "Vehicle information kit 1999 p. 60. LS1 MM6 clutch, 32 rivets per facing, 361.3 cm² and two 3.3 mm linings. Use the independent LS1 1999 F-202 record only. Verify the pull-type description against the later concentric slave before extending applicability."
+    },
+    {
+      "id": "flywheel",
+      "type": "catalog",
+      "url": "https://www.autopartsprime.com/gm/oe-12581650",
+      "locator": "GM service set 12581650 replaces several numbers including 12570281. Does not establish the original pressure plate, facing diameter or mutual interchange of separate components."
+    },
+    {
+      "id": "laterDisc",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-plate-12581651.html",
+      "locator": "12581651 service assembly cataloged for 1998–2002 V8 Camaro and Firebird and 1997–2004 V8 Corvette. No facing measurements."
+    },
+    {
+      "id": "alternateDisc",
+      "type": "catalog",
+      "url": "https://parts.folsomchevy.com/v/2002/chevrolet/camaro/transmission--clutch-plates",
+      "locator": "Folsom Chevrolet 2002 page also lists 12570280 with mixed model notes. Assembly number conflicts remain open. Do not assign this by service listing alone."
+    },
+    {
+      "id": "selector",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/transmission_manual/shift_control.html",
+      "locator": "MM6 BBS knob 12562942, separate from 12562939 and leather 12562940 on cars without BBS. Seven 11589015 dog-point screws superseded by 11547755. Distinguish floor hardware from gearbox lid screws."
+    },
+    {
+      "id": "thread",
+      "type": "manufacturer",
+      "url": "https://www.schwarzmann.com/garage/catalogs/hurstfull2001.pdf#page=1",
+      "locator": "Hurst period catalog printed p. 35, Thread Size Chart, OE six-speed internal-rail Camaro and Firebird sticks. Exclude Hurst aftermarket 3/8 inch sticks."
+    },
+    {
+      "id": "accessory",
+      "type": "catalog",
+      "url": "https://www.hawksmotorsports.com/1993-2002-chevrolet-camaro-pontiac-firebird-h-pattern-ebony-leather-manual-shift-knob-new-reproduction-hawks-motorsports-ht60081/",
+      "locator": "Hawks HT60081 reproduction. M16 × 1.5 H-logo knob. Reproduction logo and shape do not identify a production revision."
+    },
+    {
+      "id": "tower",
+      "type": "catalog",
+      "url": "https://core-shifters.com/products/core-hurst-shifter-base-for-t56-from-1993-2002-camaro-z28-6-speed-trans-swap",
+      "locator": "Core Shifters replacement base for 1993–2002 F-car T56 conversions. Mounting pattern and ball depth approximate. Custom stick, mounting threads and offsets excluded."
+    },
+    {
+      "id": "blank",
+      "type": "catalog",
+      "url": "https://core-shifters.com/products/rear-coverplate-for-t56-tr6060-forward-conversion",
+      "locator": "Core Shifters blanking cover. Confirms the same vendor pattern for Camaro T56. Exclude the Mustang layout and six-bolt Magnum."
+    },
+    {
+      "id": "mark",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/KbgAAeSwPgpouJvC/s-l1600.webp",
+      "locator": "DXA view 15, left wall above the raised panel. Appears to read 13-86-065-902. Compare Auto Gear C27. A casting number alone cannot resolve 12523067 against 12530262. Square recessed plug below the panel."
+    },
+    {
+      "id": "extension",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/2WYAAeSw7YRouJvC/s-l1600.webp",
+      "locator": "DXA view 13. Two upper bolts and black stop, taper to rear seal, diagonal ribs, divided mount foot, four gold-tone base bolts and upper damper."
+    },
+    {
+      "id": "air",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/FPoAAeSwNOFouJu6/s-l1600.webp",
+      "locator": "DXA view 9 right wall. Black breather from elbow near access cover toward the upper clutch housing. Position on removed gearbox only."
+    },
+    {
+      "id": "rearShaft",
+      "type": "catalog",
+      "url": "https://www.transmissionpartsdistributors.com/t56-transmission-main-shaft-27-spline-fits-camaro-firebird-ls1-lt1-93-02-1386-171-003/",
+      "locator": "Transmission Parts Distributors 1386-171-003, 12523072, 1993–2002 Camaro and Firebird comparison, exposed spline count and overall length. Production endpoints unconfirmed."
+    },
+    {
+      "id": "aam",
+      "type": "manufacturer",
+      "url": "https://aamaftermarket.s3.amazonaws.com/resources/pdf/file-20160701132837.pdf#page=16",
+      "locator": "AAM driveshaft components, Slip Yokes 26042556 and 26051650. Both internal 26 on 27, 29.8 mm diameter. The former is recessed and vented. No yoke selected."
+    },
+    {
+      "id": "boot",
+      "type": "report",
+      "url": "https://www.gmpartsgiant.com/parts/gm-extension-12369468.html",
+      "locator": "Parts specialist response on the 12369468 page, callout 99. Double lip with boot, 10117848, F MM6 1994–2002. Does not assign this page’s extension to the DXA."
+    },
+    {
+      "id": "replacement",
+      "type": "catalog",
+      "url": "https://www.partcatalog.com/products/skf-14655-manual-transmission-seal-rear",
+      "locator": "PartCatalog SKF 14655, cross-reference 10117848. Dimension fields interpreted as inches. Confirm on a manufacturer drawing before use."
+    },
+    {
+      "id": "size",
+      "type": "catalog",
+      "url": "https://www.fleetpride.com/parts/skf-wheel-seal/01tUZ000001mK8eYAE",
+      "locator": "FleetPride SKF 14655 specifications repeat numbers, labeling the bore separately. Seal inner and shaft size not distinguished."
+    },
+    {
+      "id": "pilotTipReport",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/manual-transmission/1048202-viper-t56-input-shaft-vs-lsx-input-shaft.html",
+      "locator": "LS1Tech comparison of Viper and LSx input shafts, 85MikeTPI, 15 January 2009. LS1 target numbers. No part mark or tool calibration. Ignore the Viper application."
+    },
+    {
+      "id": "diameterCheck",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/manual-transmission/1829089-t56-input-shaft-diameter-pilot-bearing.html",
+      "locator": "LS1Tech thread, 20 April 2016 replies give a 0.589 to 0.590 in pilot. The range has no production tolerance authority."
+    },
+    {
+      "id": "shaftDetail",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/giEAAeSwuBlouJuU/s-l1600.webp",
+      "locator": "View 4. Recess, tapered edge, smooth pilot with wear marks, undercut, chamfered clutch spline and plain shank. Wear bands excluded."
+    },
+    {
+      "id": "plate3",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/X~UAAeSwcoJouJuT/s-l1600.webp",
+      "locator": "View 3 at 1600 × 1063. Front plate through housing opening. Point readings relative to crop upper left (566, 165)."
+    },
+    {
+      "id": "plate5",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/cR0AAeSwCpNouJuT/s-l1600.webp",
+      "locator": "View 5 at 1600 × 1063. Opposite angle. Point readings relative to (395, 136) only for checks after registration."
+    },
+    {
+      "id": "webs",
+      "type": "calculation",
+      "url": "",
+      "locator": "Register the projected bell lugs, input tip and bearing center in each photo. Use view 3 for the front cover, view 5 to report deviations. No clocking correction. See plate.py and engines/ls1/casting/bell.py."
+    },
+    {
+      "id": "ct",
+      "type": "photo",
+      "url": "https://www.michiganmotorsports.com/transmission-and-converters/gm-14061685-small-pilot-bearing-98-02-camaro-97-04-corvette-04-06-gto-many-1999-earlier-gm-vehicles-ct1078/",
+      "locator": "Michigan Motorsports CT1078. GM 14061685 packaging in view 2. Open end and nine successive roller tips in views 1 and 3. Recessed seal end in view 2. No deep pocket or crank visible."
+    },
+    {
+      "id": "pilotEnd",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-bearing-14061685.html",
+      "locator": "GMPartsGiant 14061685 product photo. Retained needles visible from open end. Lip outline appears different from the Michigan set. Internal revision uncertain."
+    },
+    {
+      "id": "cross",
+      "type": "report",
+      "url": "https://manuals.plus/m/d9d45995c4dbdf1c5951a7d064d1e862d4aff462d643f3b0f3e31b4d369d87f8.pdf#page=3",
+      "locator": "Hot Rod Fitment pilot bearing section. 14061685 on LS1 F-body, 57080 given as cross-reference only."
+    },
+    {
+      "id": "timken",
+      "type": "manufacturer",
+      "url": "https://help.bdsbearing.com/hubfs/Knowledge%20Base/Timken/Timken%20Bearing%20Specification%20Guide.pdf#page=149",
+      "locator": "Timken Bearing Specification Guide. 57080 needle bearing p. 146 and clutch pilot entry p. 98. The latter gives 0.592 and 1.096 in vs 0.5910 and 1.0955 in. Keep both listed precisions distinct."
+    },
+    {
+      "id": "national",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/4289963/national-seals-57080",
+      "locator": "National 57080 dimensions and Timken cross-reference. Same inch triplet as Timken needle table."
+    },
+    {
+      "id": "arc",
+      "type": "calculation",
+      "url": "",
+      "locator": "At constant angular pitch use the projected chord through eight intervals divided by that through the central four. An affine image preserves this ratio. Small perspective and tip reading errors remain. Compare the two counts independently."
+    },
+    {
+      "id": "gm",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/transmission_manual/manual_transmission.html",
+      "locator": "2002 Camaro manual transmission. Filter by LS1 MM6 BBS on the assembly rows despite the five-speed subheading. DXA 12561561, DAX 12552099 without BBS. Input 12453260. Case 12530262 and extension 12530272 are listed without a clear production split. Front adapter and extension bolt 12523235."
+    },
+    {
+      "id": "scope",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-transmission-12561561.html",
+      "locator": "Service fitment table, 1999–2002 Camaro and Firebird V8 models. Same assembly number required. Ignore the 40 by 25.2 by 23 in item box. No host-specific mounts inferred."
+    },
+    {
+      "id": "codes",
+      "type": "catalog",
+      "url": "https://www.autogear.net/wp-content/uploads/2015/03/T56_Camaro_93_2002.pdf#page=1",
+      "locator": "Auto Gear Co., 2005, p. 1. Concentric slave and Hurst assembly 13-86-000-020 maps to 12561561. The non-Hurst 017 and LT1 016 are distinct. The 017 year range differs from the 2002 GM option table."
+    },
+    {
+      "id": "length",
+      "type": "manufacturer",
+      "url": "https://www.canadawideparts.com/fr/downloads/2009%20Tremec%20Mini%20Catalogue.pdf#page=6",
+      "locator": "TREMEC Mini Catalogue 2009, p. 6. T-56 installation dimensions A through E for 1998–2002 F-body, bell 1386-212-005. Specifications identify 020 for 1999 Hurst and 017 for 1998–02 LS1. B starts at the case face."
+    },
+    {
+      "id": "metric",
+      "type": "diagram",
+      "url": "https://www.thirdgen.org/forums/attachments/transmissions-drivetrain-19/t56-swap-question-759261/information-tremec-t56-457281d1595598782#page=1",
+      "locator": "TTC T56 dimension sketch and table, 1999 F-Car 1386-000-020 and 1998 F-body 017. Units taken as mm from correspondence to TREMEC A/C/D. B appears to end at the front plate, unlike B in the inch table."
+    },
+    {
+      "id": "input",
+      "type": "catalog",
+      "url": "https://www.autogear.net/wp-content/uploads/2015/03/T56_Camaro_93_2002.pdf#page=6",
+      "locator": "Auto Gear A44–47, B2. 1996–02 extension 13-86-566-024 casting 13-86-066-904. Oil seal 10117848. Maindrive 13-86-585-010 for 1998–02 is distinct from the shorter 1994–97 and the retrofit gear."
+    },
+    {
+      "id": "supply",
+      "type": "catalog",
+      "url": "https://www.txdrivetrain.com/product/t56-ls1-fbody-input-shaft/",
+      "locator": "Texas Drivetrain Performance, LS1 input for 1998–02, count check on replacement gear and clutch spline."
+    },
+    {
+      "id": "plate",
+      "type": "catalog",
+      "url": "https://www.autogear.net/wp-content/uploads/2015/03/T56_Camaro_93_2002.pdf#page=8",
+      "locator": "Auto Gear pp. 8–9 B5, B7, B11, B12. Bell 13-86-212-005, casting 13-86-212-905. 1998–02 cover 13-86-672-008 from casting 13-86-172-908, seal 15635337. Cover-to-case and cover-to-bell dowels are distinct."
+    },
+    {
+      "id": "case",
+      "type": "catalog",
+      "url": "https://www.autogear.net/wp-content/uploads/2015/03/T56_Camaro_93_2002.pdf#page=13",
+      "locator": "Auto Gear C27 and C27-3. Skip-shift case 13-86-565-005, casting 13-86-065-902, GM 12523067. Difference from 12530262 unresolved."
+    },
+    {
+      "id": "hurst",
+      "type": "catalog",
+      "url": "https://www.autogear.net/wp-content/uploads/2015/03/T56_Camaro_93_2002.pdf#page=17",
+      "locator": "Auto Gear D33–34 and E1, E3, E5, E7 on pp. 17–18. 13-86-598-032 Hurst lower lever. White skip-shift 12523292. Black reverse solenoid 12523300 on 12523299. Back-up switch 14069600, speed sensor 12523306. Service revisions may differ."
+    },
+    {
+      "id": "manual",
+      "type": "manual",
+      "url": "https://tremec.com/wp-content/uploads/2023/05/TRSM_T56_0711.pdf#page=12",
+      "locator": "TREMEC T56 service manual, figs. 2-1, 2-2 and component key. Separate lever and extension. GM adapter 1A. Generic diagrams across variants establish the assembly divisions only."
+    },
+    {
+      "id": "clutch",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/engine/clutch.html",
+      "locator": "2002 LS1 MM6 lines. Pilot 14061685, actuator 24264182, driven plate 12581651 in 12581650, clutch housing 12453263. Exclude L36 M49."
+    },
+    {
+      "id": "disc",
+      "type": "catalog",
+      "url": "https://gripforceclutches.com/luk-oe-clutch-disc-plate-camaro-z28-ss-firebird-chevy-corvette-gto-5-7l-ls1-z06-ls6-v8/",
+      "locator": "Gripforce LuK replacement disc for LS1 incl. 1998–02 Z28. Overall and clutch spline size class, independent of original shaft tooth form."
+    },
+    {
+      "id": "pilot",
+      "type": "manufacturer",
+      "url": "https://parts.chevrolet.com/product/gm-genuine-parts-manual-transmission-clutch-pilot-bearing-14061685",
+      "locator": "Chevrolet 14061685 specifications, metric column. Width also printed as 1.1 in. This does not convert to 18.2 mm."
+    },
+    {
+      "id": "pilotRange",
+      "type": "catalog",
+      "url": "https://fortwayneclutch.com/product/bearing-gm-lt-ls-flywheel-clutch-hd-pilot-roller-bearing-592-x-1-094-x-720-sku-14061685/",
+      "locator": "Fort Wayne Clutch, SKU 14061685 approximate inch dimensions. A third listing, without a calibrated instrument or manufacturing tolerances."
+    },
+    {
+      "id": "guide",
+      "type": "manual",
+      "url": "https://www.pro-touring.com/attachment.php?attachmentid=156217&d=1536097158#page=1",
+      "locator": "Pilot selection guide, position A and projection range measured from engine-side bell face on LS1 applications. No crank pocket dimensions."
+    },
+    {
+      "id": "slave",
+      "type": "manufacturer",
+      "url": "https://parts.chevrolet.com/product/gm-genuine-parts-hydraulic-concentric-slave-cylinder-release-bearing-24264182",
+      "locator": "Chevrolet replacement actuator 24264182 bore specification only. The catalog does not identify it as the clearance over the spline."
+    },
+    {
+      "id": "depth",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/manual-transmission/1275553-stock-ls1-t56-bellhousing-height.html",
+      "locator": "F-body LS1 T56 owner report, source bh in engines/ls1/casting/housing.json. Reference depth is read from that record."
+    },
+    {
+      "id": "photos",
+      "type": "photo",
+      "url": "https://www.ebay.com/itm/366074227794",
+      "locator": "DXA label readable in photo 10. Left 1, 14, 17. Right 7, 8, 10, 11. Rear 12. Front 2 and 3 with actuator removed. Used unit. Exclude moving dolly, transport plug, stickers and undocumented service differences."
+    },
+    {
+      "id": "left",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/g1gAAeSwuolouJvB/s-l1600.webp",
+      "locator": "Same set, view 17. Left profile, three main transverse ribs, fill, selector cover, wall changes and shifter."
+    },
+    {
+      "id": "right",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/JjcAAeSwEkpouJu7/s-l1600.webp",
+      "locator": "Same set, view 10. DXA tag, right switch, rib steps and vent routing."
+    },
+    {
+      "id": "tail",
+      "type": "photo",
+      "url": "https://i.ebayimg.com/images/g/KAAAAeSwdw1ouJu7/s-l1600.webp",
+      "locator": "Same set, view 11. Opposing face of tail, crossmember foot, shifter base and twin upper stick bolts."
+    },
+    {
+      "id": "compare",
+      "type": "calculation",
+      "url": "",
+      "locator": "Subtract LS1 reference bell depth from TREMEC B. Compare A, C and D between the two tables independently. Use lengths at the stated datums only."
+    }
+  ],
+  "dimensions": [
+    {"id":"fasteners99","feature":"MY1999 rivets per facing","value":32,"unit":"count","status":"documented","sources":["facing"],"critical":false,"note":"No transfer or rivet positions inferred."},
+    {"id":"recess99","feature":"MY1999 facing rivet depth","value":1.1,"unit":"mm","status":"documented","sources":["facing"],"critical":false,"note":"Earlier specification only."},
+    {"id":"disc02","feature":"2002 original friction OD","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Replacement overall size and 1999 friction diameter do not establish this value."},
+    {"id":"stud","feature":"Six-speed OEM stick nominal thread diameter","value":16,"unit":"mm","status":"documented","sources":["thread","accessory"],"critical":true,"note":"Hurst period guide. No thread class or engagement inferred."},
+    {"id":"studPitch","feature":"Knob thread pitch","value":1.5,"unit":"mm","status":"documented","sources":["thread","accessory"],"critical":true,"note":"Same design class as HT60081. Stock knob retained in cabin study."},
+    {"id":"studLength","feature":"Exposed thread length","value":23,"unit":"mm","status":"estimated","sources":["photos","extension"],"critical":true,"note":"Exposed length on removed stick. No tapping depth inferred."},
+    {"id":"plateX","feature":"DXA tail shifter base pattern across","value":2.15,"unit":"in","status":"estimated","sources":["tower","blank","extension"],"critical":true,"note":"Aftermarket cover and conversion base comparison. Center distances assumed."},
+    {"id":"plateY","feature":"DXA tail shifter base pattern along","value":4.84,"unit":"in","status":"estimated","sources":["tower","blank","extension"],"critical":true,"note":"Transferring a nominal aftermarket footprint. Independent confirmation required."},
+    {"id":"ball","feature":"Shifter ball below flange on replacement","value":1.1,"unit":"in","status":"estimated","sources":["tower"],"critical":true,"note":"Catalog comparison only. Hidden parts omitted."},
+    {"id":"baseOffset","feature":"Shifter station aft of screw rectangle center","value":17,"unit":"mm","status":"estimated","sources":["extension","tail","photos"],"critical":true,"note":"Screw span in views 11 and 14. Base hinge differs from upper lever and boot center."},
+    {"id":"shifterThread","feature":"12455048 base nominal thread","value":8,"unit":"mm","status":"documented","sources":["gm","hurst"],"critical":true,"note":"Check Hurst variant before assigning head or thread length."},
+    {"id":"shifterPitch","feature":"12455048 base thread pitch","value":1.25,"unit":"mm","status":"documented","sources":["gm"],"critical":true,"note":"Do not use the 20 mm cover screw length on the tower."},
+    {"id":"coverLength","feature":"15546805 forward cover screw length","value":20,"unit":"mm","status":"documented","sources":["gm","hurst"],"critical":true,"note":"M8 by 1.25, four. Rear base is separate."},
+    {"id":"mainLength","feature":"Service mainshaft total length","value":23.75,"unit":"in","status":"documented","sources":["rearShaft","gm","input"],"critical":true,"note":"Service datum for 12523072. The projection of the shaft and its bearing overlap are unknown."},
+    {"id":"barrel","feature":"Example slip yoke barrel OD","value":38.1,"unit":"mm","status":"documented","sources":["aam"],"critical":true,"note":"Only a reference. No assignment to the stock propeller shaft."},
+    {"id":"yokeSpline","feature":"Example mating spline size","value":29.8,"unit":"mm","status":"documented","sources":["aam"],"critical":true,"note":"Used as a visual guide only to the recessed output. No production tooth specification."},
+    {"id":"sealID","feature":"SKF 14655 shaft reference","value":1.465,"unit":"in","status":"estimated","sources":["size","replacement","boot"],"critical":true,"note":"Probable inch values, uncertain correspondence to original. Do not infer compression, clearance or seal fit."},
+    {"id":"outputSealBore","feature":"SKF 14655 housing bore","value":2.372,"unit":"in","status":"estimated","sources":["size","replacement","boot"],"critical":true,"note":"Probable inch values, uncertain correspondence to original. Do not infer compression, clearance or seal fit."},
+    {"id":"sealOD","feature":"SKF 14655 outer diameter","value":2.385,"unit":"in","status":"estimated","sources":["size","replacement","boot"],"critical":true,"note":"Probable inch values, uncertain correspondence to original. Do not infer compression, clearance or seal fit."},
+    {"id":"sealLength","feature":"SKF 14655 width","value":1.508,"unit":"in","status":"estimated","sources":["size","replacement","boot"],"critical":true,"note":"Probable inch values, uncertain correspondence to original. Do not infer compression, clearance or seal fit."},
+    {"id":"overlap","feature":"Depth of mainshaft inside input assembly","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"The sum of the two gear assemblies is not their installed length."},
+    {"id":"tailRecess","feature":"Output spline tip forward of extension end","value":6,"unit":"mm","status":"estimated","sources":["tail","photos"],"critical":true,"note":"Illustrative only. The shipping cap obscures this face. No yoke engagement."},
+    {"id":"shaftSeal","feature":"Exposed lip beyond extension","value":15,"unit":"mm","status":"estimated","sources":["photos","boot","replacement"],"critical":true,"note":"Side images show a dark tapered sleeve. Uninstalled lip shape unknown."},
+    {"id":"tipLow","feature":"Second report lower value for nose OD","value":0.589,"unit":"in","status":"estimated","sources":["diameterCheck"],"critical":false,"note":"Separate from the adopted 0.590 in estimate."},
+    {"id":"gearFaceSpan","feature":"Input gear face to spline ledge","value":7.565,"unit":"in","status":"estimated","sources":["pilotTipReport"],"critical":false,"note":"Report does not define which gear face. Comparison only."},
+    {"id":"lugBack","feature":"Bell boss forward from gear seam in LS1 study","value":23,"unit":"mm","status":"estimated","sources":["depth","plate3","webs"],"critical":false,"note":"Construction value from bell.py, used only to align the cameras."},
+    {"id":"boltBack","feature":"Plate screw face aft of cover reference","value":7,"unit":"mm","status":"estimated","sources":["webs","plate3"],"critical":true,"note":"Plane used to recover the appearance of the separate heads. No holes located for machining."},
+    {"id":"webBack","feature":"Front web leading edge aft of cover reference","value":5,"unit":"mm","status":"estimated","sources":["webs","plate3"],"critical":false,"note":"Visual reduction of the raised lands. Assumes a common depth."},
+    {"id":"altID","feature":"57080 nominal bore","value":0.591,"unit":"in","status":"documented","sources":["timken","national","cross"],"critical":false,"note":"Alternate service reference only."},
+    {"id":"altOD","feature":"57080 outside","value":1.0955,"unit":"in","status":"documented","sources":["timken","national","cross"],"critical":false,"note":"Alternate service reference only."},
+    {"id":"altWidth","feature":"57080 width","value":0.725,"unit":"in","status":"documented","sources":["timken","national","cross"],"critical":false,"note":"Alternate service reference only."},
+    {"id":"needles","feature":"Needles around the pilot","value":17,"unit":"count","status":"estimated","sources":["ct","pilotEnd","arc"],"critical":true,"note":"Nine visible ends span about half a circle in each image. See pilot.py. Full count and production revision unconfirmed."},
+    {"id":"needleD","feature":"Needle diameter","value":2,"unit":"mm","status":"estimated","sources":["ct"],"critical":true,"note":"Width of the end (roughly 26 px) relative to 382 px outside in the upright view. No inferred clearance."},
+    {"id":"needleL","feature":"Needle working length including end breaks","value":11,"unit":"mm","status":"estimated","sources":["ct"],"critical":true,"note":"Remaining axial space after visual allowances for cage and seal. Hidden length unknown."},
+    {"id":"openBore","feature":"Drawn lip on open end, outside cage","value":21.1,"unit":"mm","status":"estimated","sources":["ct"],"critical":true,"note":"Aperture at the cage rim in the upright view, roughly 290 px vs 382 px OD."},
+    {"id":"pilotSealBore","feature":"Pilot bearing case lip ID near seal","value":16.1,"unit":"mm","status":"estimated","sources":["ct"],"critical":true,"note":"Outer opening above the black lip in the bag view, about 137 px on 240 px OD."},
+    {"id":"rollerClearance","feature":"Installed pilot diametral clearance","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"No press-fit, roller deflection or thermal allowance established."},
+    {"id":"shifter","feature":"Shifter station A","value":746.6,"unit":"mm","status":"documented","sources":["metric","length"],"critical":true,"note":"Adopt the finer table value. MM6 020 and 017 match. Unit inferred by comparison to the inch row."},
+    {"id":"shifterIn","feature":"Shifter station A in second table","value":29.4,"unit":"in","status":"documented","sources":["length"],"critical":true,"note":"Kept at native precision for comparison."},
+    {"id":"mount","feature":"Crossmember station C","value":674.5,"unit":"mm","status":"documented","sources":["metric","length"],"critical":true,"note":"Adopt the finer table value. MM6 020 and 017 match. Unit inferred by comparison to the inch row."},
+    {"id":"mountIn","feature":"Crossmember station C in second table","value":26.6,"unit":"in","status":"documented","sources":["length"],"critical":true,"note":"Kept at native precision for comparison."},
+    {"id":"casting","feature":"End of extension casting D","value":809.9,"unit":"mm","status":"documented","sources":["metric","length"],"critical":true,"note":"Adopt the finer table value. MM6 020 and 017 match. Unit inferred by comparison to the inch row."},
+    {"id":"castingIn","feature":"End of extension casting D in second table","value":31.9,"unit":"in","status":"documented","sources":["length"],"critical":true,"note":"Kept at native precision for comparison."},
+    {"id":"bOld","feature":"Earlier table B","value":140,"unit":"mm","status":"documented","sources":["metric"],"critical":true,"note":"Likely clutch housing separation. Different endpoints from input projection. Comparison only."},
+    {"id":"projection","feature":"Case face to tip, TREMEC B","value":6.46,"unit":"in","status":"documented","sources":["length"],"critical":true,"note":"Case face taken as the machined front cover plane toward the bell."},
+    {"id":"drop","feature":"Crossmember pad drop E","value":3.4,"unit":"in","status":"documented","sources":["length"],"critical":true,"note":"Distance below transmission axis. Rubber mount thickness unknown."},
+    {"id":"length","feature":"1998–02 main drive assembly overall","value":10.62,"unit":"in","status":"documented","sources":["input","gm"],"critical":true,"note":"Axial extent including gear. Inspect endpoints before using them for stack-up."},
+    {"id":"gear","feature":"Main drive gear teeth","value":31,"unit":"count","status":"documented","sources":["input","supply"],"critical":true,"note":"L31 refers to the drive gear. No pitch diameter established."},
+    {"id":"input","feature":"Clutch spline count","value":26,"unit":"count","status":"documented","sources":["metric","length","supply"],"critical":true,"note":"Different from the 31 teeth on the gear and the 36 on the synchronizer."},
+    {"id":"output","feature":"Mainshaft spline count","value":27,"unit":"count","status":"documented","sources":["metric","length"],"critical":true,"note":"No slip-yoke index or major diameter established."},
+    {"id":"spline","feature":"LuK disc nominal spline class","value":1.125,"unit":"in","status":"documented","sources":["disc"],"critical":true,"note":"Replacement disc size class. Used only as an estimate of the shaft major diameter."},
+    {"id":"disc","feature":"LuK replacement disc OD","value":11.75,"unit":"in","status":"documented","sources":["disc"],"critical":false,"note":"Also reported as 298 mm. Check against original 12581651 before use."},
+    {"id":"cylinder","feature":"Concentric actuator bore","value":29.5,"unit":"mm","status":"documented","sources":["slave","clutch"],"critical":true,"note":"Service part. No fit subtraction from disc size."},
+    {"id":"pilotID","feature":"Pilot bearing bore","value":15,"unit":"mm","status":"documented","sources":["pilot","clutch"],"critical":true,"note":"14061685. Prefer GM metric column in the envelope. Verify against the actual revision."},
+    {"id":"pilotIDIn","feature":"Alternate 14061685 bore","value":0.6,"unit":"in","status":"documented","sources":["clutch"],"critical":true,"note":"2002 LS1 MM6 catalog callout. Keep disagreement separate from tolerances."},
+    {"id":"pilotOD","feature":"Pilot bearing OD","value":27.68,"unit":"mm","status":"documented","sources":["pilot","clutch"],"critical":true,"note":"14061685. Prefer GM metric column in the envelope. Verify against the actual revision."},
+    {"id":"pilotODIn","feature":"Alternate 14061685 OD","value":1.096,"unit":"in","status":"documented","sources":["clutch"],"critical":true,"note":"2002 LS1 MM6 catalog callout. Keep disagreement separate from tolerances."},
+    {"id":"pilotWidth","feature":"Pilot bearing width","value":18.2,"unit":"mm","status":"documented","sources":["pilot","clutch"],"critical":true,"note":"14061685. Prefer GM metric column in the envelope. Verify against the actual revision."},
+    {"id":"pilotWidthIn","feature":"Alternate 14061685 width","value":0.72,"unit":"in","status":"documented","sources":["clutch"],"critical":true,"note":"2002 LS1 MM6 catalog callout. Keep disagreement separate from tolerances."},
+    {"id":"badWidth","feature":"Conflicting pilot bearing width","value":1.1,"unit":"in","status":"documented","sources":["pilot"],"critical":false,"note":"Same width row as 18.2 mm. Excluded from geometry."},
+    {"id":"pilotGuideOD","feature":"Small pilot position A OD","value":1.094,"unit":"in","status":"documented","sources":["guide","pilotRange"],"critical":false,"note":"Family reference only."},
+    {"id":"low","feature":"Position A projection lower guide","value":0.75,"unit":"in","status":"documented","sources":["guide"],"critical":false,"note":"Measured from front face of bell. Selection check only."},
+    {"id":"high","feature":"Position A projection upper guide","value":1,"unit":"in","status":"documented","sources":["guide"],"critical":false,"note":"No pilot engagement inferred."},
+    {"id":"bellCount","feature":"Housing attachment count","value":8,"unit":"count","status":"documented","sources":["plate","gm"],"critical":true,"note":"Compare existing LS1 housing reference. Clocking unresolved."},
+    {"id":"frontCount","feature":"Front plate to case attachment count","value":11,"unit":"count","status":"documented","sources":["plate"],"critical":true,"note":"Separate from bell screws. Fastener positions require inspection."},
+    {"id":"pins","feature":"Plate to bell dowel count","value":2,"unit":"count","status":"documented","sources":["plate"],"critical":true,"note":"Separate pair for cover to case."},
+    {"id":"bolt","feature":"12523235 nominal thread","value":10,"unit":"mm","status":"documented","sources":["gm","plate"],"critical":true,"note":"Shank class only. No hole diameter inferred."},
+    {"id":"pitch","feature":"12523235 pitch","value":1.5,"unit":"mm","status":"documented","sources":["gm"],"critical":true,"note":"Do not derive wrench size or fastener grade."},
+    {"id":"reach","feature":"12523235 nominal length","value":40,"unit":"mm","status":"documented","sources":["gm"],"critical":true,"note":"No stack or thread engagement specified here."},
+    {"id":"baseCount","feature":"Hurst lower shifter attachments","value":4,"unit":"count","status":"documented","sources":["hurst","photos"],"critical":true,"note":"Check shifter revision for actual bolt length."},
+    {"id":"shoulder","feature":"Front plate rear seam","value":184,"unit":"mm","status":"estimated","sources":["photos","left","right"],"critical":false,"note":"About 44 mm from the bell seam, based on the visible outer wall."},
+    {"id":"split","feature":"Extension seam","value":534,"unit":"mm","status":"estimated","sources":["photos","left","tail"],"critical":false,"note":"About two thirds of the way along the assembly. Perspective and offset from axis matter."},
+    {"id":"rib1","feature":"Front side rib","value":257,"unit":"mm","status":"estimated","sources":["left","right"],"critical":false,"note":"Longitudinal placement from the near face."},
+    {"id":"rib2","feature":"Center side rib","value":322,"unit":"mm","status":"estimated","sources":["left","right"],"critical":false,"note":"Repeat spacing seen at two angles."},
+    {"id":"rib3","feature":"Last full side rib","value":386,"unit":"mm","status":"estimated","sources":["left","right"],"critical":false,"note":"Before the selector access lid."},
+    {"id":"pilotTip","feature":"Pilot nose diameter","value":0.59,"unit":"in","status":"estimated","sources":["pilotTipReport","diameterCheck","shaftDetail"],"critical":true,"note":"Reported LS1 figure. Pilot bore and engagement remain separate."},
+    {"id":"tipLength","feature":"Pilot length including chamfer","value":1.14,"unit":"in","status":"estimated","sources":["pilotTipReport","shaftDetail"],"critical":true,"note":"Tip to the beginning of the clutch splines including relief and chamfer. Unverified LS1 comparison."},
+    {"id":"splined","feature":"Clutch spline band length","value":54,"unit":"mm","status":"estimated","sources":["shaftDetail","photos","pilotTipReport"],"critical":true,"note":"Roughly 1.85 times the visible pilot projection in view 4. Depth foreshortening and the runout shape remain uncertain."},
+    {"id":"shifterZ","feature":"Shifter base plane above centerline","value":98,"unit":"mm","status":"estimated","sources":["tail","left","photos"],"critical":false,"note":"Lower tower at center of cast platform. No lever travel implied."},
+    {"id":"span","feature":"Main case width away from flanges","value":240,"unit":"mm","status":"estimated","sources":["photos","left","right"],"critical":false,"note":"Appearance estimate with large depth ambiguity. Includes neither the switch nor the case ribs."},
+    {"id":"bootOffset","feature":"Shifter to left at upper stick","value":28,"unit":"mm","status":"estimated","sources":["photos","tail"],"critical":false,"note":"Upper lever dogleg only. No vehicle alignment."},
+    {"id":"register","feature":"Actual plate register diameter","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Bell and plate concentricity need measurement."},
+    {"id":"clock","feature":"Clocking to the LS1","value":null,"unit":"deg","status":"unknown","sources":[],"critical":true,"note":"TTC side view and borrowed master do not establish a registered angle."},
+    {"id":"engagement","feature":"Crank pilot engagement","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Need pocket depth, seal location and crank projection."},
+    {"id":"splineProfile","feature":"Working tooth profile","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Nominal class and count are insufficient."},
+    {"id":"lug","feature":"Extension mount hole spacing","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"No holes located from the side image."},
+    {"id":"installed","feature":"Rear block plane from front axle","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Boot, pinion and mount are unregistered."}
+  ],
+  "checks": [
+    {
+      "name": "Casting mark",
+      "outcome": "unresolved",
+      "note": "View 15 appears consistent with the skip-shift casting in C27. Verify part substitutions and vehicle assignment separately."
+    },
+    {
+      "name": "Assembly",
+      "outcome": "unresolved",
+      "note": "Compare the actual tag and cover, extension and main case marks. Index by DXA and BBS. The OEM table and Auto Gear disagree on case number."
+    },
+    {
+      "name": "Stations",
+      "outcome": "unresolved",
+      "note": "Independent rounding comparison only. Confirm the old B endpoints, front cover plane and pad datum on a stock unit."
+    },
+    {
+      "name": "Shaft",
+      "outcome": "unresolved",
+      "note": "Measure nose, spline flanks, crank recess, release stack and oil seal diameters. Distinguish the GM pilot width conflict."
+    },
+    {
+      "name": "Chassis",
+      "outcome": "unresolved",
+      "note": "Confirm installed centerline, mount and tunnel sweep. No host placement or clearance credit."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Nominal tables and one used DXA photo set. Outer wall, casting ribs, sockets, switch locations, shifter stick, grooves, shaft detail and contour thicknesses are appearance estimates. No machined interior, functional gear set, assembly fit, torque capacity, original service revision or host placement established."
+}

@@ -1,0 +1,280 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Fourth-generation Z28 coupe exterior, cabin and N96 wheel study",
+    "number": "N96 service listing 9594564. Separate exterior references in exterior.json. Original casting and production revisions unconfirmed.",
+    "manufacturer": "General Motors",
+    "side": "Left and right, closed",
+    "revision": "US F4 2002 VIN G, RWD, CC1 removable panels, C49 heated hatch, DG7 mirrors, N96 silver wheels, fog lamps, side molding, low spoiler and fixed mast. Study in Sunset Orange Metallic with Neutral leather, power driver seat, steering wheel audio controls, Monsoon CD, A/C and black Hurst knob. Exclude SS, Z4C, Sport Appearance Package, convertibles and special service."
+  },
+  "purpose": "styling",
+  "method": "hybrid",
+  "datum": "Millimetres from the midpoint of the front wheel centers. +X left, +Y aft, +Z up. The side drawing uses (Y, -Z). Wheel centers use published tracks with zero camber and toe as drawing conventions. The LS1 crank frame and replacement disc remain independent.",
+  "scope": "Manual coupe, closed body, four-place cabin and standard Z28 tire size. Reuse N96 for other 2000–02 Camaros only after confirming that wheel. For service and option details see exterior.json and cabin.json. The study assigns one configuration. Body surfaces, lamps, interior controls and trim are visual estimates. Installed powertrain and chassis fit remain unresolved.",
+  "evidence": [
+    {
+      "id": "stem",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes_rear_axle_propeller_shaft_wheels_tires/wheels_wheel_covers.html",
+      "locator": "Wheels and Wheel Covers, STEM, TIRE VALVE 274288 with cap. Four per car, .453 hole and 1.25 long. Inch units corroborated by common snap-in valve dimensions."
+    },
+    {
+      "id": "stemPhoto",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-stem-274288.html",
+      "locator": "Product photo 1 of 1. Black stepped rubber neck, short visible metal band, ribbed black cap. Ignore item dimensions. GP97 visual stem is the same GM number."
+    },
+    {
+      "id": "stemFamily",
+      "type": "manufacturer",
+      "url": "https://miltonindustries.com/products/tr-413-tubeless-tire-valve",
+      "locator": "TR-413, effective length 1 1/4 in, .453 in rim hole. A size check only. No GM-to-Milton substitution, thread or pressure rating inferred."
+    },
+    {
+      "id": "stemAngle",
+      "type": "photo",
+      "url": "https://www.suchertire.com/Media/PartImages/560/5089A.jpg",
+      "locator": "Sucher/Hollander silver N96 5089A. 504 × 466 px image, hub about (252,215), valve at about (66,166) in wide opening above left. Horizontal scale approximately 239 px for the estimated 217 mm flange radius. Also shows five cap dimples. Perspective and uncertain casting revision."
+    },
+    {
+      "id": "stemSecond",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p46_l.jpg",
+      "locator": "D&M M4907 image 46, low right rear. Alternate bright wheel. Dark valve at the broad window and dark wheel well behind. Visual cross-check only, no finish or bore transfer."
+    },
+    {
+      "id": "tires02",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=12",
+      "locator": "2002 Camaro kit, changes to standard equipment, Z28 and Tires rows. P245/50ZR16 Goodyear Eagle RS-A all-season on Z28. GS-C performance optional and 17-inch F1 on SS excluded."
+    },
+    {
+      "id": "tireTrade",
+      "type": "report",
+      "url": "https://www.moderntiredealer.com/industry-news/retail/article/11544316/camaro-decides-to-broaden-its-tire-offerings-2001-07-02",
+      "locator": "Modern Tire Dealer, July 2, 2001. Z28 Coupe and Convertible standard Z-rated P245/50R16 Eagle RSA."
+    },
+    {
+      "id": "tireRpo",
+      "type": "manual",
+      "url": "https://gm.saturn.team/Chevrolet/Camaro/2002/15/99/1884/47866",
+      "locator": "2002 Camaro RPO code list, QFZ P245/50R16 AL3 and QLC P245/50R16/N HW4. QFZ inferred from all-season option, no SPID verified."
+    },
+    {
+      "id": "eagle",
+      "type": "photo",
+      "url": "https://www.goodyear.com/en-us/tires/eagle-rs-a_NA-218197",
+      "locator": "Eagle RS-A product and cutaway photos. Asymmetric shoulder blocks, lateral channels and stepped slits. Family illustration only."
+    },
+    {
+      "id": "eagleView",
+      "type": "photo",
+      "url": "https://www.bestonetire.com/tiredetail/?brand=goodyear&product_code=732333182",
+      "locator": "Eagle RS-A Police, straight-on tread and right whole images. In an approximately 254 px wide view, four main grooves at about 74, 110, 142 and 179 px from inner edge. Side photo reads P225/60R17 despite 245/50ZR16 listing. Use only for visual pattern and letter arrangement. Exclude Police identity and listed dimensions."
+    },
+    {
+      "id": "tireBook",
+      "type": "manufacturer",
+      "url": "https://www.usautoforce.com/wp-content/uploads/2023/03/2022-Goodyear-Data-Book.pdf#page=26",
+      "locator": "Goodyear Data Book 2022, Eagle RS-A specifications, P245/45R18 96V product 732279438. Tread depth 10/32 in on that later tire only. No 2002 OE P245/50ZR16 specification here."
+    },
+    {
+      "id": "rim99",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf",
+      "locator": "MVMA 1999 1FP87 Z28, Tires and Wheels sheet 13A. Five studs on a 120.7 mm circle (4.75 in), 55 mm offset for 16 x 8J including both P245/50ZR16 options. Earlier-year comparison only."
+    },
+    {
+      "id": "offset",
+      "type": "catalog",
+      "url": "https://www.wheelsmartrims.com/16-chevy-camaro-oem-wheel-sale-2000-2002-silver-alloy-stock-wheel-5089-12368972/",
+      "locator": "Reconditioned 5089, 12368972, silver, Notes N96. Lists 16x8, 55 mm offset and 5 x 120.65. Rim only."
+    },
+    {
+      "id": "wheelView",
+      "type": "photo",
+      "url": "https://www.detroitwheelandtire.com/2000-2002-chevrolet-camaro-16x8-silver-genuine-oem-wheel-12368972-hol-5089-sss-a.html",
+      "locator": "5089 silver ten-spoke. Bowtie cap and empty lug recesses, silver bevels. Specifications 55 mm and 5 x 120.65. Lists 12368972, 9593458 and 88892485. Do not relabel as 9594564."
+    },
+    {
+      "id": "sign",
+      "type": "catalog",
+      "url": "https://wheelatlas.cc/en/cars/chevrolet/camaro/1992-2002/",
+      "locator": "Z28 1998–2002 16x8 line indicates positive offset. Different tire listing, no assembly identity."
+    },
+    {
+      "id": "scallop",
+      "type": "photo",
+      "url": "https://hubcaps-wheelcovers.com/chevrolet_camaro_center_caps.htm",
+      "locator": "CV35089 silver cap with bowtie. Five scallops and annular recess. CV35089Z has the Z28 center. The identifier 9593611 and five dimples do not establish a production revision."
+    },
+    {
+      "id": "scallopDia",
+      "type": "catalog",
+      "url": "https://www.hubcaphaven.com/p/4622/c5089-5091-chevy-camaro-oem-center-cap-9593611.html",
+      "locator": "5089/5091 silver painted, indent 9593611, reported 4 1/2 inch diameter. Reference for a cap of this style."
+    },
+    {
+      "id": "cover",
+      "type": "catalog",
+      "url": "https://www.dormanproducts.com/p-23423-611-621.aspx",
+      "locator": "611-621. The title gives hex size. Product specifications give depth and M24-2.0. Direct OE Cross references 9594434. This is the silver plastic cover."
+    },
+    {
+      "id": "coverView",
+      "type": "photo",
+      "url": "https://static.dormanproducts.com/images/product/medium/2029986-007.jpg",
+      "locator": "611-621 three-quarter view. Plastic socket, flange, longitudinal ribs and hexagonal end."
+    },
+    {
+      "id": "nut",
+      "type": "catalog",
+      "url": "https://www.dormanproducts.com/p-20194-611-1091.aspx?origin=YMM",
+      "locator": "611-109.1. Open steel, 19 mm hex, 27.5 mm overall, M12-1.5 and conical 60 degrees. Direct cross to 9594683. External thread present. The Riviera replacement 611-964.1 is different."
+    },
+    {
+      "id": "nutView",
+      "type": "photo",
+      "url": "https://static.dormanproducts.com/images/product/medium/611-109-007.jpg",
+      "locator": "611-109.1. External thread between tapered seat and hex. Unknown engagement, land and cone ends."
+    },
+    {
+      "id": "kit",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=13",
+      "locator": "2002 Chevrolet Camaro Restoration Kit, printed pp. 3–6, coupe exterior dimensions (use the metric column), wheel and tire rows. Printed p. 14 Camaro LS1 T56 MM6 and p. 17 N96."
+    },
+    {
+      "id": "sales",
+      "type": "diagram",
+      "url": "https://autocatalogarchive.com/wp-content/uploads/2016/05/Chevrolet-Camaro-2002.pdf#page=18",
+      "locator": "US 2002 Camaro brochure, PDF pp. 8, 18–19. Z28 features, wheels, dimension drawings, options and separate SS equipment. Inch checks in wheelbase, length, width, height, front and rear track order are 101.1, 193.5, 74.1, 51.2, 60.7 and 60.6."
+    },
+    {
+      "id": "prior",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "1999 Camaro MVMA sheet 22, 1FP87. L104 and L105 front and rear overhangs. Same L101, L103 and W103. The earlier H101 is 1303 mm. H122 68 degrees and H121 73.5 degrees are daylight-opening chords from vertical, unsuitable as skin tangents."
+    },
+    {
+      "id": "side",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_064801-91733.jpg?w=620",
+      "locator": "Lot 150495, left side, 620 by 413 px, top left origin. Approximate centers (128,296), (486,292). Door seams, belt, sail and roof profile. Oblique perspective compresses the ends. No camera calibration or inferred tolerances."
+    },
+    {
+      "id": "rear",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_065323-91750.jpg?w=620",
+      "locator": "Same listing, right rear three-quarter view. Broad sail, curved hatch glass, upper lip and side marker. Lens distortion and angle preclude a direct scale."
+    },
+    {
+      "id": "roof",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2025/10/2002_chevrolet_camaro-z28_DSC_2997-copy-08761-scaled.jpg?w=620",
+      "locator": "Lot 221283, elevated front three-quarter view, central roof strip and cowl arc. Same car later, with reported left-side damage. Use for topology only. The later tires differ from the brochure."
+    },
+    {
+      "id": "car",
+      "type": "catalog",
+      "url": "https://bringatrailer.com/listing/2002-chevrolet-camaro-z28-28/",
+      "locator": "Lot 150495, Z28 coupe, 5.7 L LS1, six-speed, Sunset Orange Metallic, removable roof, fog lights, 16-inch wheels and spoiler. The drawing color is illustrative."
+    },
+    {
+      "id": "wheel",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes_rear_axle_propeller_shaft_wheels_tires/wheels_wheel_covers.html",
+      "locator": "N96 9594564 silver cast 16 by 8, 55 mm outside, four. See separate cap 9593461 and 9594683 nuts. Seat and engagement unresolved."
+    },
+    {
+      "id": "years",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-wheel-9594564.html",
+      "locator": "Vehicle Fitment, Chevrolet Camaro 2000–02 two-door and convertible, V6 and V8. Require the exact silver wheel option independently."
+    },
+    {
+      "id": "n96",
+      "type": "catalog",
+      "url": "https://www.suchertire.com/Detail/560/5089A",
+      "locator": "Sucher 5089A size and N96 application rows. Different listed wheel numbers 09593458 and 88892485. This supports the option, not the donor casting identity."
+    },
+    {
+      "id": "windows",
+      "type": "photo",
+      "url": "https://www.suchertire.com/Detail/560/5089A",
+      "locator": "Angled face image, 5089A, at 504 × 466 px. Five wide openings alternate with narrower openings above the fasteners. Approximate visible rim radii 239 and 217 px, cap center displaced upward. Relative widths and depths estimated, no orthographic claim."
+    }
+  ],
+  "dimensions": [
+    {"id":"dimpleRing","feature":"Cap dimple center radius","value":42,"unit":"mm","status":"estimated","sources":["stemAngle","scallop"],"critical":false,"note":"One depression per broad sector, around 43 px from the center vertically on the 504 px image. The alternative smooth finish in other listings remains possible."},
+    {"id":"stemAxial","feature":"Valve base outboard of rim center","value":64,"unit":"mm","status":"estimated","sources":["stemAngle","stemPhoto"],"critical":false,"note":"Near the modeled drop return. Neither photo locates the hidden seat. The metal-colored band and 32 small cap ribs are appearance estimates."},
+    {"id":"stemLength","feature":"274288 stem nominal length","value":1.25,"unit":"in","status":"documented","sources":["stem","stemFamily"],"critical":false,"note":"Reference from the existing Grand Prix visual stem. Cap extends past this station."},
+    {"id":"stemHole","feature":"Rim hole callout for the 274288 service stem","value":0.453,"unit":"in","status":"documented","sources":["stem","stemFamily"],"critical":true,"note":"Nominal diameter only. Do not cut a sealing bore without the wall section and axis."},
+    {"id":"stemStation","feature":"Valve base radial guide","value":195,"unit":"mm","status":"estimated","sources":["stemAngle","stemSecond"],"critical":false,"note":"Root near the inner surface of the modeled rim. The visible top is at a smaller radius. Uncertain angle, wall thickness and contact."},
+    {"id":"stemTilt","feature":"Valve inclination toward wheel center from +X","value":37,"unit":"deg","status":"estimated","sources":["stemPhoto","stemAngle"],"critical":false,"note":"Outward axis, nominally centered in wide window at -72 degrees from top. Exact clock position and tilt unknown."},
+    {"id":"stemSeat","feature":"274288 hole axis location relative to the bead seat","value":null,"unit":"mm","status":"unknown","sources":["stem","stemAngle"],"critical":true,"note":"Reuse the uncut 274288 stem silhouette only. No sealing, thread or mounting geometry."},
+    {"id":"grooves","feature":"Main circumferential grooves in the RS-A study","value":4,"unit":"count","status":"estimated","sources":["eagle","eagleView"],"critical":false,"note":"Centers at about -51, -16, +15, +50 mm in the unrolled section, +X outboard. Widths and sipes estimated."},
+    {"id":"pitches","feature":"Shoulder intervals per revolution","value":60,"unit":"count","status":"estimated","sources":["eagleView"],"critical":false,"note":"Roughly pi × 693 px free diameter divided by 36 px near-center interval. Sequence, stagger and individual lengths are illustrative."},
+    {"id":"grooveDepth","feature":"Unloaded center groove depth guide","value":0.3125,"unit":"in","status":"estimated","sources":["tireBook"],"critical":false,"note":"Use 10/32 inch as a guide from a later RS-A of the same nominal width. Shoulder depth fades out. No wear, load, or mold data."},
+    {"id":"tireMold","feature":"Production mold outside diameter","value":null,"unit":"mm","status":"unknown","sources":["tires02","tireTrade","tireBook"],"critical":true,"note":"2002 Z28 standard size is known. Need the applicable mounted section, rolling and loaded dimensions and mold revision. Do not substitute a modern or Police tire."},
+    {"id":"offsetN96","feature":"Listed offset of N96 silver replacement","value":55,"unit":"mm","status":"documented","sources":["wheel","wheelView","offset","rim99"],"critical":true,"note":"Use positive as the assembly diagram convention only. Do not classify the donor's wheel as a measured item."},
+    {"id":"coverFlats","feature":"611-621 wrench flats","value":19,"unit":"mm","status":"documented","sources":["cover","coverView"],"critical":false,"note":"Cover only."},
+    {"id":"coverDepth","feature":"611-621 overall depth","value":32.5,"unit":"mm","status":"documented","sources":["cover"],"critical":false,"note":"Modeled as axial depth. Shoulder heights estimated."},
+    {"id":"coverThread","feature":"611-621 thread nominal major diameter","value":24,"unit":"mm","status":"documented","sources":["cover"],"critical":true,"note":"No functional thread geometry."},
+    {"id":"coverPitch","feature":"611-621 thread pitch","value":2,"unit":"mm","status":"documented","sources":["cover"],"critical":true,"note":"Plastic cap, distinct from the stud."},
+    {"id":"capSpan","feature":"Silver 5089 replacement crown diameter","value":4.5,"unit":"in","status":"documented","sources":["scallop","scallopDia"],"critical":false,"note":"Use this cap style as a visual proxy. Unconfirmed equivalence to 9593461."},
+    {"id":"nutLength","feature":"Dorman 611-109.1 overall length","value":27.5,"unit":"mm","status":"documented","sources":["nut"],"critical":true,"note":"Listing also reports 1.083 in."},
+    {"id":"nutFlats","feature":"611-109.1 hex width","value":19,"unit":"mm","status":"documented","sources":["nut"],"critical":true,"note":"No fastener inferred from the cover."},
+    {"id":"nutSeat","feature":"611-109.1 cone included angle","value":60,"unit":"deg","status":"documented","sources":["nut","nutView"],"critical":true,"note":"Replacement only. Seat endpoints unmeasured."},
+    {"id":"nutThread","feature":"611-109.1 internal nominal thread","value":12,"unit":"mm","status":"documented","sources":["wheel","nut"],"critical":true,"note":"External threads on the body receive the cover."},
+    {"id":"nutPitch","feature":"611-109.1 internal pitch","value":1.5,"unit":"mm","status":"documented","sources":["wheel","nut"],"critical":true,"note":"Right hand."},
+    {"id":"wheelbase","feature":"Axle spacing","value":2566,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Metric kit controls both sides. Its 101.1 in column and brochure give 2567.94 mm, 1.94 mm more. Unresolved."},
+    {"id":"length","feature":"Overall length","value":4914,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Nose to tail."},
+    {"id":"width","feature":"Body width","value":1881,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Use as an envelope reference only. No mirror span inferred."},
+    {"id":"height","feature":"Coupe height","value":1300,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Ground to roof, loading unspecified."},
+    {"id":"frontTrack","feature":"Front tread","value":1542,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Projected to drawing wheel centers."},
+    {"id":"rearTrack","feature":"Rear tread","value":1540,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":true,"note":"Do not reuse the front width."},
+    {"id":"frontOverhang","feature":"Nose ahead of front axle","value":1156,"unit":"mm","status":"estimated","sources":["prior"],"critical":true,"note":"Transferred from L104 for 1999 only."},
+    {"id":"rearOverhang","feature":"Tail aft of rear axle","value":1192,"unit":"mm","status":"estimated","sources":["prior"],"critical":true,"note":"Transferred from L105. Both close against the later overall length."},
+    {"id":"hubHeight","feature":"Axle above road for the drawing","value":305,"unit":"mm","status":"estimated","sources":["side"],"critical":true,"note":"About 42 px from front wheel center to pavement at 2566 / 358 mm per pixel. No loaded tire measurement."},
+    {"id":"roofHalfWidth","feature":"Approximate glass rail lateral position at roof apex","value":631,"unit":"mm","status":"estimated","sources":["roof","rear"],"critical":true,"note":"Freeform estimate inside the body envelope. All transverse curves, reveal widths and seal profiles are visual estimates."},
+    {"id":"glassThickness","feature":"Glazing thickness","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Exterior surfaces only."},
+    {"id":"rim","feature":"Wheel diameter at bead seat","value":16,"unit":"in","status":"documented","sources":["wheel","n96"],"critical":true,"note":"Nominal, excludes flange."},
+    {"id":"beadWidth","feature":"Wheel width","value":8,"unit":"in","status":"documented","sources":["wheel","n96"],"critical":true,"note":"Nominal, excludes outer lips."},
+    {"id":"circle","feature":"Wheel fastening circle","value":4.75,"unit":"in","status":"documented","sources":["n96"],"critical":true,"note":"Wheel centers only, separate from the replacement disc holes."},
+    {"id":"lugs","feature":"Wheel fastener positions","value":5,"unit":"count","status":"documented","sources":["n96"],"critical":true,"note":"Equal angular steps in the sketch."},
+    {"id":"lip","feature":"Visible rim radius","value":217,"unit":"mm","status":"estimated","sources":["windows","side"],"critical":false,"note":"Scale of the paired window drawing. Decorative face and return geometry only."},
+    {"id":"section","feature":"Tire nominal width","value":245,"unit":"mm","status":"documented","sources":["kit"],"critical":true,"note":"P245/50ZR16, standard Z28."},
+    {"id":"radius","feature":"Nominal unloaded tire radius","value":325.7,"unit":"mm","status":"derived","sources":["kit","wheel"],"critical":true,"note":"16 × 25.4 / 2 + 245 × 0.50. Excludes load, wear and construction variation."},
+    {"id":"offsetGuide","feature":"Outboard position of provisional wheel plane","value":55,"unit":"mm","status":"estimated","sources":["wheel","offset","sign","rim99"],"critical":true,"note":"Positive offset references an outboard wheel face. Use only for separate axial comparisons. The production contact face remains unknown."},
+    {"id":"contact","feature":"Measured wheel pad relative to rim center","value":null,"unit":"mm","status":"unknown","sources":["wheel","offset"],"critical":true,"note":"Verify the casting, signed offset, parallelism and actual contact region."},
+    {"id":"seat","feature":"Fastener seat diameter","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Only the visible pocket and trim are drawn. No seat inferred from M12."},
+    {"id":"engineHeight","feature":"Crank axis above hub datum","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"All six host placement degrees of freedom remain open."}
+  ],
+  "checks": [
+    {
+      "name": "Standard Z28 all-season tire",
+      "outcome": "unresolved",
+      "note": "Use the non-SS P245/50ZR16 Eagle RS-A at nominal free size. QFZ is a selection inference. Pattern, lettering and relief are a family study. No service codes, individual tire markings or Police specification transferred."
+    },
+    {
+      "name": "Wheel assembly identity",
+      "outcome": "unresolved",
+      "note": "2002 N96 service 9594564, painted bowtie hub 9593461, twenty argent 9594434 covers, twenty 9594683 nuts. Independent 5089 listings agree on offset. Their numbers differ, so signed placement and cap appearance remain provisional."
+    },
+    {"name":"Wheelbase at printed precision","outcome":"fail","note":"The 2566 mm metric figure rounds to 101.0 in, versus the printed 101.1 in. Preserve both figures and withhold a scale pass."},
+    {"name":"Stock application and drawing","outcome":"unresolved","note":"Need independent cross sections, wheel interface, loaded ride height and registered body points on an unmodified car."},
+    {"name":"Powertrain and brake installation","outcome":"unresolved","note":"The casting and service rotor have their own datums. Neither is positioned by this study."}
+  ],
+  "credit": {"public":false,"handle":""},
+  "limitations": "Low confidence in surface positions and fit. The elevation is a diagram. No verified assembly, mechanical interfaces, installed drivetrain or interchange result. Visual seams, RS-A family tread, sidewall relief and hidden backings are estimates. The nominal free tires extend below the estimated loaded road plane."
+}

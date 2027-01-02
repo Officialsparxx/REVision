@@ -1,0 +1,123 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Rear vented replacement rotor with internal parking drum",
+    "number": "BR55050",
+    "manufacturer": "Pronto",
+    "side": "Left and right. One master.",
+    "revision": "1998–2002 F4 service comparison for a 2002 US Camaro Z28 VIN G MM6 J65. Casting revision unknown."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Z is outboard. Origin at center of the wheel face in millimetres. First clearance hole on +Y. No host position or clocking.",
+  "scope": "Off-car reference only. The catalog cross reference is shared with the Firebird. Do not infer production or option interchange, brake function, fit or a matched front and rear set.",
+  "evidence": [
+    {
+      "id": "pronto",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/6958723/pronto-rotor-br55050",
+      "locator": "Pronto BR55050 Product Attributes, rear applications and cross references 18060239 and 18023536. Use only this listing for the modeled replacement envelope."
+    },
+    {
+      "id": "gmRear",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-rotor-19211901.html",
+      "locator": "GM 19211901. Quantity two, replaces 18023536, 18060239 and 19152691. 1998–2002 Camaro and Firebird applications include both engines."
+    },
+    {
+      "id": "hat",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-rotor-19211901.html",
+      "locator": "GM service disc images 1 and 2 show the raised hat, return and drum. Images 3 and 4 show a tapered shoulder. Do not transfer exact contours, vane count or paint to the Pronto disc."
+    },
+    {
+      "id": "other",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/1722240/raybestos-56756r",
+      "locator": "Raybestos 56756R independent listing. OD 305.05, thickness 26.05, overall height 60.95, pilot 70.7, five holes 16.2 on 118 mm. Different product."
+    },
+    {
+      "id": "parking",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes/parking_brake_assembly.html",
+      "locator": "2002 Camaro. See parking brake shoe service kit 12454993. Plate references for LS1 without NW9 are 10444626 left and 10444625 right. Do not transfer the NW9-specific pair."
+    },
+    {
+      "id": "shoe",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/5215269/centric-11107840",
+      "locator": "Centric 111.07840 outside diameter and width. 1998–2002 Camaro and Firebird fitment, cross reference 12454993. A shoe reference does not define the finished drum."
+    },
+    {
+      "id": "service",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/System%20Specifications/",
+      "locator": "2002 Chevrolet Camaro V8 VIN G, rear brakes, Rotor Thickness New. Do not use the service limit as a new dimension."
+    },
+    {
+      "id": "gauge",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Adjustments/",
+      "locator": "2002 VIN G. Figures and procedure 6–10 compare the actual drum and shoe at the widest point. No nominal drum diameter here."
+    },
+    {
+      "id": "drawing",
+      "type": "calculation",
+      "url": "",
+      "locator": "Use vehicles/gp97/review/rotors.py for the common vented rim, through holes and STEP readback. The inner extension and shoulder are constrained estimates specific to this study."
+    }
+  ],
+  "dimensions": [
+    {"id":"outside","feature":"Outside diameter","value":305,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"thickness","feature":"Nominal disc thickness","value":26,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"height","feature":"Overall height","value":61.2,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"centerBore","feature":"Center hole diameter","value":70.8,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"circle","feature":"Rotor hole circle diameter","value":118,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"hole","feature":"Mounting hole diameter","value":16.1,"unit":"mm","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"holes","feature":"Hole count","value":5,"unit":"count","status":"documented","sources":["pronto"],"critical":true,"note":"Pronto BR55050, rear only. No OEM tolerance."},
+    {"id":"stockNew","feature":"New rear rotor service reference","value":1.02,"unit":"in","status":"documented","sources":["service"],"critical":true,"note":"Held out from the replacement."},
+    {"id":"shoeOD","feature":"Shoe reference diameter","value":190,"unit":"mm","status":"documented","sources":["shoe","parking"],"critical":true,"note":"Centric parking shoe kit only."},
+    {"id":"shoeW","feature":"Shoe reference width","value":22.5,"unit":"mm","status":"documented","sources":["shoe","parking"],"critical":true,"note":"Separate from the drum depth."},
+    {"id":"drum","feature":"Drum diameter for illustration","value":190,"unit":"mm","status":"estimated","sources":["gauge","shoe","hat"],"critical":true,"note":"Same nominal as the shoe reference. Adjustment range and drum ID unknown."},
+    {"id":"web","feature":"Stud area thickness","value":8,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":true,"note":"Visual estimate."},
+    {"id":"deckR","feature":"Flat wheel pad outer radius","value":84,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":true,"note":"Taper begins beyond the stud holes, before the internal drum."},
+    {"id":"neck","feature":"Vented ring inner construction radius","value":113,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":true,"note":"Estimate from the service item. Separate from the friction track."},
+    {"id":"drumWall","feature":"Drum return wall gauge","value":6,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":true,"note":"Taper and lower return estimated from the inboard view."},
+    {"id":"vanes","feature":"Straight radial vane count","value":36,"unit":"count","status":"estimated","sources":["hat","drawing"],"critical":false,"note":"Vented form only is documented."},
+    {"id":"vaneWidth","feature":"Vane stock width","value":5,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":false,"note":"No vane or bridge dimensions found."},
+    {"id":"edgeBreak","feature":"Rim chamfer","value":0.7,"unit":"mm","status":"estimated","sources":["hat","drawing"],"critical":false,"note":"Visual estimate."},
+    {"id":"drumID","feature":"Actual finished drum diameter","value":null,"unit":"mm","status":"unknown","sources":["gauge"],"critical":true,"note":"No part measurement."},
+    {"id":"seatX","feature":"Installed wheel contact face","value":null,"unit":"mm","status":"unknown","sources":["gmRear"],"critical":true,"note":"Hub, original rotor, axle offsets and installation not measured."}
+  ],
+  "checks": [
+    {
+      "name": "Stock thickness",
+      "outcome": "unresolved",
+      "note": "The 26 mm nominal rounds to 1.02 in, compared with 1.020 in in the manual. Difference 0.092 mm with no production tolerance."
+    },
+    {
+      "name": "Hole pattern",
+      "outcome": "unresolved",
+      "note": "Both replacement sources list a 118 mm circle. The 4.75 in nominal wheel pattern is 120.65 mm. Check original parts and actual stud and bore clearances."
+    },
+    {
+      "name": "Parking drum",
+      "outcome": "unresolved",
+      "note": "The inner diameter is unknown. The wall follows a provisional diameter of 190 mm to show the drum. No shoe assembly or adjustment implied."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Low confidence in all interfaces and casting details. Replacement dimensions constrain the outer study. The shoe reference is not a drum measurement. Vane form and the section through the hat remain estimated."
+}

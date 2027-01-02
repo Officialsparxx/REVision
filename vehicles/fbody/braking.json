@@ -1,0 +1,213 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "J65 friction band, pad and caliper study",
+    "number": "J65",
+    "manufacturer": "General Motors",
+    "side": "Right front and right rear comparison. Left part numbers recorded only.",
+    "revision": "US 2002 F4 Z28 coupe, LS1 VIN G, MM6, J65 without Z4C. Earlier 1999 working dimensions, later service kits and separate vendor examples."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Millimetres around one rotor axis. X outboard from the friction midplane, Y tangential toward the bleed end of the right front study, Z radially up at the middle of the bridge. No orientation in the car.",
+  "scope": "Use 1999 GM service-brake working bands as a separate reference, with replacement outline guides drawn about them. The front and rear are individual comparisons. No production casting, hydraulic model, functional thread, kit interchange or installation.",
+  "evidence": [
+    {
+      "id": "spec02",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=12",
+      "locator": "Chevrolet 2002 Camaro Restoration Kit, Brakes. Metric pairs 299 × 32 and 301 × 26. Axle swept areas 1539.0 and 1094.0 cm². Diameter definition omitted."
+    },
+    {
+      "id": "spec99",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=84",
+      "locator": "1999 Camaro MVMA, Brakes – Service, LS1 sheet 12A. Explicit working diameters, four discs, lining and shoe dimensions, bores, swept areas and calculation in footnote ***. Earlier reference only."
+    },
+    {
+      "id": "frontList",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes/brake_caliper_front.html",
+      "locator": "2002 front brake caliper, J65 excluding Z4C. LH 18042491, RH 18042492, piston 18026162, bracket 18026163, front pad kit 18026298."
+    },
+    {
+      "id": "rearList",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes/brake_caliper_rear.html",
+      "locator": "2002 rear brake caliper, J65 excluding Z4C. LH 12455127, RH 12455128, piston 12453509, bracket 12456459, rear pad kit 88899570."
+    },
+    {
+      "id": "padF",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pad-kit-18026298.html",
+      "locator": "18026298 supersedes 18026165 on 1998–2002 Camaro and Firebird. No formulation assumed."
+    },
+    {
+      "id": "padR",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pad-kit-88899570.html",
+      "locator": "88899570 supersedes 12454972 on 1998–2002 Camaro and Firebird. No formulation assumed."
+    },
+    {
+      "id": "frontShape",
+      "type": "manufacturer",
+      "url": "https://www.hawkperformance.com/pads/hb249b-575",
+      "locator": "HB249B.575. Application includes 2002 Camaro 5.7 and Firebird. Replacement shape and units only."
+    },
+    {
+      "id": "rearShape",
+      "type": "manufacturer",
+      "url": "https://www.hawkperformance.com/pads/hb250b-653",
+      "locator": "HB250B.653. Lists the 2002 Camaro and Firebird. No extension of its unusual year list to other applications."
+    },
+    {
+      "id": "frontSketch",
+      "type": "diagram",
+      "url": "https://s3.us-east-1.amazonaws.com/hawkperformance.staging.assets/public/uploads/partDrawings/images/_productDiagram/HB249.gif",
+      "locator": "Hawk HB249, FMSI D749. Upper arc, crown tab, two side ears and center slot. Overall dimensions in inches, rounded metric figures in brackets."
+    },
+    {
+      "id": "rearSketch",
+      "type": "diagram",
+      "url": "https://s3.us-east-1.amazonaws.com/hawkperformance.staging.assets/public/uploads/partDrawings/images/_productDiagram/HB250.gif",
+      "locator": "Hawk HB250, FMSI D750. Common width, deeper inner plate below the friction puck, shallower outer edge. Separate height callouts."
+    },
+    {
+      "id": "frontReplacement",
+      "type": "catalog",
+      "url": "https://www.carjunky.com/parts/power-stop/l4692.html",
+      "locator": "Power Stop L4692, front right 1998–2002 Camaro. Two phenolic pistons, floating aluminum housing. 12 mm mounting hole in this listing only."
+    },
+    {
+      "id": "rearReplacement",
+      "type": "catalog",
+      "url": "https://www.carjunky.com/parts/power-stop/l4697.html",
+      "locator": "Power Stop L4697, rear right 1998–2002 Camaro. Single steel piston, aluminum housing."
+    },
+    {
+      "id": "chart",
+      "type": "report",
+      "url": "https://lukeskaff.com/projects/car/third-gen-f-body-brake-upgrade/upgrade-options-and-measurements/",
+      "locator": "Luke Skaff, fourth-generation 1998–02 LS1 rows. GM caliper numbers agree. Front piston given as 1.75 in versus 45 mm bore. Outside dimensions of the listed rotors differ from working diameters."
+    },
+    {
+      "id": "inboardF",
+      "type": "photo",
+      "url": "https://img.carjunky.com/power-stop/l4692-disc-brake-caliper.jpg",
+      "locator": "L4692 inboard face, two cylinder caps, crossover, guide ears and cast carrier."
+    },
+    {
+      "id": "outboardF",
+      "type": "photo",
+      "url": "https://img.carjunky.com/t/power-stop/l4692-disc-brake-caliper-2.webp",
+      "locator": "L4692 three fingers around two piston openings and lower bridge."
+    },
+    {
+      "id": "edgeF",
+      "type": "photo",
+      "url": "https://img.carjunky.com/t/power-stop/l4692-disc-brake-caliper-4.webp",
+      "locator": "L4692 top, four fins either side of a tapered opening."
+    },
+    {
+      "id": "inboardR",
+      "type": "photo",
+      "url": "https://img.carjunky.com/power-stop/l4697-disc-brake-caliper.jpg",
+      "locator": "L4697 inboard face, central cylinder, bridge fins, bleeder and rigid carrier."
+    },
+    {
+      "id": "outboardR",
+      "type": "photo",
+      "url": "https://img.carjunky.com/t/power-stop/l4697-disc-brake-caliper-2.webp",
+      "locator": "L4697 two fingers and one central opening."
+    },
+    {
+      "id": "edgeR",
+      "type": "photo",
+      "url": "https://img.carjunky.com/t/power-stop/l4697-disc-brake-caliper-4.webp",
+      "locator": "L4697 top, central window and clips, few stiffeners on the inboard side."
+    }
+  ],
+  "dimensions": [
+    {"id":"frontListing","feature":"Front listed brake diameter","value":299,"unit":"mm","status":"documented","sources":["spec02"],"critical":true,"note":"Definition inferred from the earlier working band and matching axle area."},
+    {"id":"frontNominal","feature":"Front listed thickness","value":32,"unit":"mm","status":"documented","sources":["spec02"],"critical":true,"note":"Rounded metric figure. Compare other editions and service specifications separately."},
+    {"id":"frontWorking","feature":"Front 1999 outer working diameter","value":298.6,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Compare to the 2002 table and swept area. Do not use for the casting diameter."},
+    {"id":"frontInner","feature":"Front 1999 inner working diameter","value":200.4,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"2002 inner boundary unconfirmed."},
+    {"id":"frontDisc","feature":"Front 1999 rotor thickness","value":32.2,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Prior thickness used only for the separate lining cross-section."},
+    {"id":"frontLength","feature":"Front 1999 lining length","value":16.8,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"Dimension path unspecified. Provisional straight span in the sketch."},
+    {"id":"frontWidth","feature":"Front 1999 lining width","value":4.88,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"At pad center in the comparison. Measurement axis unconfirmed."},
+    {"id":"frontDepth","feature":"Front 1999 lining thickness","value":0.96,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"Akebono AKNS166H FF. Both sides."},
+    {"id":"frontBacking","feature":"Front 1999 shoe thickness","value":5,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Lining excluded."},
+    {"id":"frontBore","feature":"Front 1999 cylinder bore","value":45,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Nominal bore. Do not draw a piston with this diameter."},
+    {"id":"frontCount","feature":"Front 1999 pistons per caliper","value":2,"unit":"count","status":"documented","sources":["spec99"],"critical":true,"note":"Also seen in the replacement."},
+    {"id":"frontSpan","feature":"Front Hawk width","value":7.19,"unit":"in","status":"documented","sources":["frontSketch","frontShape"],"critical":true,"note":"Projection including both ears."},
+    {"id":"frontHeight","feature":"Front Hawk height","value":2.42,"unit":"in","status":"documented","sources":["frontSketch","frontShape"],"critical":true,"note":"Complete backplate envelope."},
+    {"id":"frontPack","feature":"Front Hawk overall thickness","value":0.575,"unit":"in","status":"documented","sources":["frontSketch","frontShape"],"critical":true,"note":"Independent check. Not added to the lining depth."},
+    {"id":"frontPiston","feature":"Front Power Stop piston diameter","value":44.96,"unit":"mm","status":"documented","sources":["frontReplacement"],"critical":true,"note":"Right replacement item only. No installed running clearance inferred."},
+    {"id":"frontPinSpan","feature":"Front guide separation","value":214,"unit":"mm","status":"estimated","sources":["edgeF","inboardF","outboardF","frontSketch"],"critical":true,"note":"Visual scale from the two guide ends and relative pad envelope. No holes registered to the knuckle."},
+    {"id":"frontClock","feature":"Front bracket angle around hub","value":null,"unit":"deg","status":"unknown","sources":["frontList"],"critical":true,"note":"Separate frame with both guide pins on a horizontal reference line."},
+    {"id":"frontMountPitch","feature":"Front mounting hole spacing","value":null,"unit":"mm","status":"unknown","sources":["frontList"],"critical":true,"note":"Unscaled images do not establish a machining datum."},
+    {"id":"frontFreeGap","feature":"Front running clearance","value":null,"unit":"mm","status":"unknown","sources":["spec99"],"critical":true,"note":"No free position or service adjustment calculated."},
+    {"id":"rearListing","feature":"Rear listed brake diameter","value":301,"unit":"mm","status":"documented","sources":["spec02"],"critical":true,"note":"Definition inferred from the earlier working band and matching axle area."},
+    {"id":"rearNominal","feature":"Rear listed thickness","value":26,"unit":"mm","status":"documented","sources":["spec02"],"critical":true,"note":"Rounded metric figure. Compare other editions and service specifications separately."},
+    {"id":"rearWorking","feature":"Rear 1999 outer working diameter","value":301,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Compare to the 2002 table and swept area. Do not use for the casting diameter."},
+    {"id":"rearInner","feature":"Rear 1999 inner working diameter","value":236.2,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"2002 inner boundary unconfirmed."},
+    {"id":"rearDisc","feature":"Rear 1999 rotor thickness","value":26,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Prior thickness used only for the separate lining cross-section."},
+    {"id":"rearLength","feature":"Rear 1999 lining length","value":10,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"Dimension path unspecified. Provisional straight span in the sketch."},
+    {"id":"rearWidth","feature":"Rear 1999 lining width","value":3.24,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"At pad center in the comparison. Measurement axis unconfirmed."},
+    {"id":"rearDepth","feature":"Rear 1999 lining thickness","value":1.05,"unit":"cm","status":"documented","sources":["spec99"],"critical":true,"note":"Bendix Mintex DC136EE. Both sides."},
+    {"id":"rearBacking","feature":"Rear 1999 shoe thickness","value":6,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Lining excluded."},
+    {"id":"rearBore","feature":"Rear 1999 cylinder bore","value":45,"unit":"mm","status":"documented","sources":["spec99"],"critical":true,"note":"Nominal bore. Do not draw a piston with this diameter."},
+    {"id":"rearCount","feature":"Rear 1999 pistons per caliper","value":1,"unit":"count","status":"documented","sources":["spec99"],"critical":true,"note":"Also seen in the replacement."},
+    {"id":"rearSpan","feature":"Rear Hawk width","value":4.78,"unit":"in","status":"documented","sources":["rearSketch","rearShape"],"critical":true,"note":"Projection including both ears."},
+    {"id":"rearHeight","feature":"Rear Hawk outer pad height","value":1.74,"unit":"in","status":"documented","sources":["rearSketch","rearShape"],"critical":true,"note":"Complete backplate envelope."},
+    {"id":"rearPack","feature":"Rear Hawk overall thickness","value":0.653,"unit":"in","status":"documented","sources":["rearSketch","rearShape"],"critical":true,"note":"Independent check. Not added to the lining depth."},
+    {"id":"rearInnerHeight","feature":"Rear Hawk inner pad height","value":2.13,"unit":"in","status":"documented","sources":["rearSketch","rearShape"],"critical":true,"note":"Different lower contour from the outer pad."},
+    {"id":"rearPiston","feature":"Rear Power Stop piston diameter","value":44.96,"unit":"mm","status":"documented","sources":["rearReplacement"],"critical":true,"note":"Right replacement item only. No installed running clearance inferred."},
+    {"id":"rearPinSpan","feature":"Rear guide separation","value":140,"unit":"mm","status":"estimated","sources":["edgeR","inboardR","outboardR","rearSketch"],"critical":true,"note":"Visual scale from the two guide ends and relative pad envelope. No holes registered to the knuckle."},
+    {"id":"rearClock","feature":"Rear bracket angle around hub","value":null,"unit":"deg","status":"unknown","sources":["rearList"],"critical":true,"note":"Separate frame with both guide pins on a horizontal reference line."},
+    {"id":"rearMountPitch","feature":"Rear mounting hole spacing","value":null,"unit":"mm","status":"unknown","sources":["rearList"],"critical":true,"note":"Unscaled images do not establish a machining datum."},
+    {"id":"rearFreeGap","feature":"Rear running clearance","value":null,"unit":"mm","status":"unknown","sources":["spec99"],"critical":true,"note":"No free position or service adjustment calculated."},
+    {"id":"frontPistonSpan","feature":"Center distance between the front pistons","value":80,"unit":"mm","status":"estimated","sources":["outboardF","inboardF","frontReplacement"],"critical":true,"note":"Estimated from the separation of the openings compared with the piston diameter."}
+  ],
+  "checks": [
+    {
+      "name": "Swept area definition",
+      "outcome": "unresolved",
+      "note": "With GM's per-disc formula and two wheels, 1999 dimensions imply 1539.437 and 1093.606 cm² per axle. These round to 1539 and 1094. Both metric figures recur in 2002. This supports a working diameter interpretation without establishing the exact 2002 limits."
+    },
+    {
+      "name": "Published units",
+      "outcome": "unresolved",
+      "note": "The 2002 rear area of 169.0 in² converts to 1090.3204 cm². Preserve the discrepancy from the 1094.0 cm² entry. For the front, 238.6 in² gives 1539.35176 cm²."
+    },
+    {
+      "name": "Pad thickness",
+      "outcome": "unresolved",
+      "note": "Lining plus backing in the 1999 sheet is 14.6 and 16.5 mm. Hawk reports 0.575 and 0.653 in (14.605 and 16.5862 mm). These are different parts. No shim or production tolerance inferred."
+    },
+    {
+      "name": "Piston identification",
+      "outcome": "unresolved",
+      "note": "The secondary front chart lists 1.75 in (44.45 mm). Power Stop reports 44.96 mm for each right replacement and GM's earlier bore is 45 mm. Do not treat them as interchangeable piston diameters."
+    },
+    {
+      "name": "Vehicle placement",
+      "outcome": "unresolved",
+      "note": "Bracket pitch, clocking, offset, shoe contours, slide travel and loaded wheel clearances lack production dimensions. Verify stock first. Keep both studies independent of the wheel and the service rotor files."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Only the referenced dimensions constrain their own applications. Profiles, local relative placement, grooves, casing, cast ribs and all hidden dimensions are estimates. The rotor and lining comparisons cannot establish fit, safety, braking performance or production identity."
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>2002 Camaro Z28 · REVision vehicle study</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header>
+    <div class="brand">RE<span>Vision</span><small>Chassis Atlas</small></div>
+    <div class="year">2002 <strong>Camaro Z28</strong> <span>US · F87 · LS1 · MM6</span></div>
+    <div class="flag">Estimated geometry</div>
+  </header>
+  <main>
+    <div class="tools">
+      <nav aria-label="Study views">
+        <button data-page="sheet" aria-pressed="true">Drawing</button>
+        <button data-page="model" hidden>3D study</button>
+        <button data-page="photos" hidden>Photo checks</button>
+        <button data-page="catalog" aria-pressed="false">Evidence</button>
+        <button data-page="files" hidden>Files</button>
+      </nav>
+      <div class="units" role="group" aria-label="Display units">
+        <button data-unit="mm" aria-pressed="true">mm</button>
+        <button data-unit="in" aria-pressed="false">in</button>
+      </div>
+    </div>
+    <section id="sheet" class="workspace" aria-label="Elevation drawing">
+      <div class="visual">
+        <div class="bar">
+          <span>Left elevation <small>Diagram · printed labels in mm</small></span>
+          <div class="buttons">
+            <button id="minus" aria-label="Zoom out">−</button>
+            <button id="fit" title="Fit the sheet">Fit</button>
+            <button id="plus" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div id="scroll" class="paper" tabindex="0" aria-label="Drawing, use scroll bars after zoom">
+          <div id="drawing">
+            <img id="elevation" src="camaro.svg" width="1728" height="852"
+                 alt="Left elevation with front and rear wheel centers and a provisional split of the overhangs" draggable="false">
+            <svg id="markers" viewBox="-1580 -1740 5760 2840" aria-hidden="true">
+              <path id="measure" class="outline"/><path id="ink"/>
+              <g id="pinA"><circle r="32"/><text y="-55">A</text></g>
+              <g id="pinB"><circle r="32"/><text y="-55">B</text></g>
+            </svg>
+          </div>
+        </div>
+        <div class="caption"><span id="coordinates">+Y aft · +Z up</span><span id="drawingStatus">Hub frame · front axle at zero</span></div>
+      </div>
+      <aside>
+        <h1>Section ruler</h1>
+        <p>Choose a pair or pick two points on the drawing. Distances are in the side view only.</p>
+        <label for="span">Reference pair</label>
+        <select id="span">
+          <option value="base" data-points="0 0 2566 0">Wheelbase</option>
+          <option value="overall" data-points="-1156 0 3758 0">Overall length</option>
+          <option value="height" data-points="1770 -305 1770 995">Road to roof</option>
+          <option value="front" data-points="-1156 0 0 0">Front overhang</option>
+          <option value="rear" data-points="2566 0 3758 0">Rear overhang</option>
+          <option value="free" data-points="0 -325.7 0 325.7">Free tire diameter</option>
+          <option value="custom" disabled>Picked points</option>
+        </select>
+        <output id="distance" aria-live="polite">2,566 mm</output>
+        <div id="delta" class="mono"></div>
+        <div class="marks">
+          <button id="endA" aria-pressed="true">A</button><span id="locA"></span>
+          <button id="endB" aria-pressed="false">B</button><span id="locB"></span>
+        </div>
+        <p class="note" id="basis">The metric kit gives 2,566 mm. The printed 101.1 in converts to 2,567.94 mm. The discrepancy remains open.</p>
+        <button id="clear">Reset ruler</button>
+      </aside>
+    </section>
+    <section id="model" class="workspace" aria-label="Full-resolution model review" hidden></section>
+    <section id="photos" aria-label="Mesh comparison with photographs" hidden></section>
+    <section id="catalog" aria-label="Evidence and application" hidden>
+      <div class="records">
+        <h1>US two-door coupe</h1>
+        <p>Closed CC1 roof, naturally aspirated LS1 V8, MM6 six-speed and silver N96 wheels. The study excludes SS, Z4C and convertible equipment. The Sunset Orange and Neutral finishes are illustrative.</p>
+        <div id="keySizes">
+          <div><small>Length</small><b data-mm="4914">4,914 mm</b></div>
+          <div><small>Width</small><b data-mm="1881">1,881 mm</b></div>
+          <div><small>Height</small><b data-mm="1300">1,300 mm</b></div>
+          <div><small>Wheelbase</small><b data-mm="2566">2,566 mm</b></div>
+          <div><small>Front track</small><b data-mm="1542">1,542 mm</b></div>
+          <div><small>Rear track</small><b data-mm="1540">1,540 mm</b></div>
+        </div>
+        <p>Source units come from the <a href="https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=13" target="_blank" rel="noopener noreferrer">2002 Chevrolet kit</a>.
+          The inch display converts the metric inputs. It may differ from the rounded sales literature.</p>
+        <div id="records"></div>
+        <div class="source-only">
+          <h2>Editable records</h2>
+          <p>Choose a local evidence record to inspect its dimensions here. The standalone drawing does not load meshes or connect to a server.</p>
+          <input id="evidenceFile" type="file" accept=".json">
+          <ul class="links">
+            <li><a href="camaro.json">Car and wheels</a></li>
+            <li><a href="body.json">Body</a></li>
+            <li><a href="cabin.json">Cabin</a></li>
+            <li><a href="chassis.json">Floor and arches</a></li>
+            <li><a href="suspension.json">Suspension</a></li>
+            <li><a href="driveline.json">Driveline</a></li>
+            <li><a href="transmission.json">Transmission and pilot bearing</a></li>
+            <li><a href="braking.json">Braking</a></li>
+            <li><a href="rotor.json">Front disc</a></li>
+            <li><a href="rear-disc.json">Rear disc</a></li>
+            <li><a href="exterior.json">Service parts</a></li>
+            <li><a href="photos.json">Photo landmarks</a></li>
+            <li><a href="../../engines/ls1/applications.json">LS1 applications</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="files" class="records" aria-label="Original study files" hidden></section>
+    <noscript>The elevation remains available. Enable JavaScript for the ruler and record inspector.</noscript>
+    <p id="alert" role="alert" hidden></p>
+    <footer>
+      <div><strong>Low confidence in physical fit.</strong> The scale is nominal. No verified body tooling, installed drivetrain or swap clearance.</div>
+      <div class="source-only"><a href="camaro.svg">Open SVG</a> · <a href="../../docs/fbody.md">Study notes</a> · <a href="../../NOTICE">Software notice</a></div>
+    </footer>
+  </main>
+  <!-- embedded study -->
+  <script src="review.js"></script>
+</body>
+</html>

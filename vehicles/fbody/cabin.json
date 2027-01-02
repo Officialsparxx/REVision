@@ -1,0 +1,611 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Closed four-place Neutral leather cabin, recliners, driver controls and cargo trim",
+    "number": "Front covers 16805575 / 16813475, rear 16840539 / 16840532. Other candidate service numbers below. Production revisions unknown.",
+    "manufacturer": "General Motors",
+    "side": "US left-hand drive, power driver seat and separate passenger, rear back upright",
+    "revision": "2002 F4 Z28 coupe, CC1, Neutral leather (AR9 / 522 assumed), AG1 driver control, MM6 with Hurst knob, leather wheel with switches, CD and A/C. Exclude Z4C embroidery, export, convertible and cloth."
+  },
+  "purpose": "styling",
+  "method": "hybrid",
+  "datum": "Hub frame in camaro.json. X left, Y aft, Z up, in mm. Do not mix the manufacturer's longitudinal X station with vehicle X. The earlier grid can be compared along Y only after subtracting the front hub station. SgRP means seating reference point. Road height is estimated.",
+  "scope": "Cabin appearance only. Retain the eight published occupant dimensions as comparisons. They measure occupant space, not the outer seat dimensions or mounting holes. Model the shared soft parts once per design. The placements and control positions are specific to this estimated manual left-hand-drive cabin.",
+  "evidence": [
+    {
+      "id": "sideTrim",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p17_l.jpg",
+      "locator": "M4907 p17. Black grilles above rear armrests, side webbing, inserts with a transverse seam, central carpet bridge and recessed rear cup area behind the armrest."
+    },
+    {
+      "id": "cargo",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p31_l.jpg",
+      "locator": "M4907 p31. Raised shelf behind upright seat with two dark loops, oval grilles and deep aft well. Cover lifted for the photograph. No portable contents copied."
+    },
+    {
+      "id": "cargoTops",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p32_l.jpg",
+      "locator": "M4907 p32. Two CC1 panels stored vertically, folded covering, luggage sidewall and latch area. Reference only. Show one roof on car and no duplicate panels."
+    },
+    {
+      "id": "storage",
+      "type": "manual",
+      "url": "https://assets.gm.com/manuals/chevrolet/2002_chevrolet_camaro_owners.pdf#page=117",
+      "locator": "Console cover opens from driver's side. Cargo cover can close the well. Manual console ashtray close to cup holder. See Storage Compartments and Ashtray and Cigarette Lighter."
+    },
+    {
+      "id": "tOpen",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p28_l.jpg",
+      "locator": "M4907 p28. Open roof, seal cross-section appearance only. Liner around T-bar, behind pillar and near belt feed. Retain closed CC1 pose."
+    },
+    {
+      "id": "seals",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p29_l.jpg",
+      "locator": "M4907 p29. Header, black perimeter gaskets and rolled edges, visor width and center strip. Glass removal shows hidden edges but the drawing does not include a working latch."
+    },
+    {
+      "id": "innerFront",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/interior_trim_front_seat_trim_seat_belts/trim_interior_front.html",
+      "locator": "Neutral 52I coupe with CC1. Headlining 10279509. US driver visor 10326253 and passenger 10326252. Exclude Z49 export and optional DE4 roof shades in the glass-only view. Driver hinge panel 10285356."
+    },
+    {
+      "id": "innerRear",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/interior_trim_front_seat_trim_seat_belts/trim_interior_rear.html",
+      "locator": "Neutral 52I. Rear quarter trim 16672101 / 16672100, right UZ7 cargo panel 10308657, hatch inner panel 10423878 and closeout 10308666. No use of F67 belt retractor covers."
+    },
+    {
+      "id": "floor",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/rear_seat_trim_carpet/carpet_floor.html",
+      "locator": "Carpet floor diagram. Neutral coupe service mat package 88987424 without a logo. No backing, retainer or floor pan positions inferred."
+    },
+    {
+      "id": "lights",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/rear_glass_seat_parts_adjuster/lamps_interior.html",
+      "locator": "Lamps/Interior. Domestic inside mirror 10345906. Exclude export T2J 88892505. Dome housing 10260032 coupe 52I."
+    },
+    {
+      "id": "shadeDriver",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-sunshade-10326253.html",
+      "locator": "LH shade candidate 1996–2002 Camaro and Firebird coupe. Exclude Z49, verify exact shade and color."
+    },
+    {
+      "id": "shadePass",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-sunshade-10326252.html",
+      "locator": "RH shade replaces 10407222. Candidate 1996–2002 Camaro and Firebird coupe. Exclude Z49, verify exact shade and color."
+    },
+    {
+      "id": "linerYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-panel-10279509.html",
+      "locator": "Neutral liner candidate Camaro coupe 1996–97 and 2000–02, Firebird coupe 1996–2002. No Camaro 1998–99 listing in this fitment table. Confirm CC1 and 52I."
+    },
+    {
+      "id": "rearPanel",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-panel-asm-qtr-inr-rr-tr-fin-neutral-10308657.html",
+      "locator": "Right rear trim 10308657 replaces 10421972. Cross-reference 2000–02 Camaro and Firebird coupe subject to UZ7 and trim. No driver-side interchange."
+    },
+    {
+      "id": "mirrorGM",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-inside-rearview-mirror-10345906",
+      "locator": "10345906 Product Specifications, Length, Width, Depth, color, non-convex glass and glued mount. Assembly dimensions, no definition of adjustment angles or adhesive footprint."
+    },
+    {
+      "id": "mirrorData",
+      "type": "catalog",
+      "url": "https://www.autozone.com/p/acdelco-rear-view-mirror-10345906/1350243",
+      "locator": "ACDelco 10345906, SKU 1350243, product specifications. Same nominal length, width and depth, not a separate physical measurement."
+    },
+    {
+      "id": "mirrorYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-mirror-10345906.html",
+      "locator": "Replaces 10304121. 2001–02 Camaro, 2001–04 Regal, 2001–05 Century, 2001–02 Intrigue and others in fitment list. Candidate housing only after verifying equipment, connector, revision and mounting. Exclude 13524917 of the Grand Prix study."
+    },
+    {
+      "id": "mirrorFront",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/resources/encry/actual-picture/gpg/large/f3ed129b1d375460b758e186f543daef/b544fcb3b42f628dbbd5fec260f90641.jpg",
+      "locator": "10345906 Product Photo 1 of 5. Rounded glass perimeter and lever."
+    },
+    {
+      "id": "mirrorBack",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/resources/encry/actual-picture/gpg/large/f3ed129b1d375460b758e186f543daef/4a8d3a6a4e413ab9f7af96bcc7ccc9da.jpg",
+      "locator": "10345906 Product Photo 2 of 5. Two angled reading lenses, inboard switches, toggle, pivot and shoe."
+    },
+    {
+      "id": "trimBands",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "1999 MVMA dimension definitions, W3 and W4 shoulder room, W5 and W6 hip room. Measure sideways at front or rear seating station, excluding the assist strap at the shoulder. Use beltline at the front and a height limit at the rear. Transfer the earlier convention provisionally."
+    },
+    {
+      "id": "knob",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-knob-12562942.html",
+      "locator": "Vehicle Fitment, 1999–2002 Camaro and Firebird, black 12562942 without a shift pattern. Check MM6 and BBS in the shift diagram. Shipping and item bounds excluded."
+    },
+    {
+      "id": "pedals",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes/brake_pedal_master_cylinder_mounting.html",
+      "locator": "MM6 pedal group 10400451 and pads 10254528 clutch, 10254529 brake, 10254530 accelerator. Do not use 10254537 M30."
+    },
+    {
+      "id": "pedalPhoto",
+      "type": "photo",
+      "url": "https://www.camarocentral.com/1993_2002_Camaro_Manual_Transmission_Pedal_Pads_p/ppd-56.htm",
+      "locator": "PPD-56 replacement set photo, 1993–2002 manual, asymmetric rubber tread, raised lip and central ABS field on brake. Outline comparison only, original tread shape uncertain."
+    },
+    {
+      "id": "brakeYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pad-brk-p-10254529.html",
+      "locator": "Vehicle Fitment, 1993–2002 Camaro and Firebird. Check for manual pedal. No lever dimensions, pedal travel or placement transfer."
+    },
+    {
+      "id": "throttleYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-pad-accsl-10254530.html",
+      "locator": "Vehicle Fitment, 1993–2002 Camaro and Firebird. Cover only. Do not transfer pedal box or accelerator control linkage."
+    },
+    {
+      "id": "handbook",
+      "type": "manual",
+      "url": "https://assets.gm.com/manuals/chevrolet/2002_chevrolet_camaro_owners.pdf#page=111",
+      "locator": "Exterior lamp control left of wheel, page 2-57. Also see the steering controls and Comfort Controls and Audio Systems sections, including the CD unit on PDF pages 158–161. Use control names and order only. Exact Monsoon appearance from M4907."
+    },
+    {
+      "id": "scale",
+      "type": "calculation",
+      "url": "",
+      "locator": "Use four estimated picture corners in M4907 p25 in 640 by 427 image pixels, +v down. Unproject face centers to the reported stock opening with a planar homography. Lens distortion, fore-aft relief and trim overlap unresolved. Do not transfer to other panel depths."
+    },
+    {
+      "id": "bezel",
+      "type": "field",
+      "url": "https://ls1tech.com/forums/wiring-stereo-electronics/1667419-97-02-camaro-radio-opening-dimension.html#post17601156",
+      "locator": "First post, 7 August 2013. User-measured original 1997–2002 Camaro opening and stock head unit. Exact trim, instrument, precision and stock unit identity not given. Do not use the proposed enlarged aperture or treat this as a factory drawing."
+    },
+    {
+      "id": "dashTrim",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/instrument_panel.html",
+      "locator": "Upper trim 10410583, driver cluster trim 10410608 and ebony glove compartment lid 10429398. Do not infer underlying harness or restraint fit."
+    },
+    {
+      "id": "vents",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_mounting_air_conditioning_audio_entertainment/air_distribution_system.html",
+      "locator": "Air distributor, shared LH/RH outer outlet 10271263, separate center 10271310."
+    },
+    {
+      "id": "radio",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_mounting_air_conditioning_audio_entertainment/radio_assembly_mounting.html",
+      "locator": "10306067 for Monsoon CD. Confirm UN0, UZ7, U59 before any installation. Exclude the 10306068 cassette model and UQ0 10300770."
+    },
+    {
+      "id": "console",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/console_floor.html",
+      "locator": "Manual boot 10306417 with MM6/M49 ashtray 10261420. 10421355 ebony lid with latch and hinge, compartment 10411278. Exclude M30 indicator and 10421435 ashtray."
+    },
+    {
+      "id": "dashYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-panel-asm-10410583.html",
+      "locator": "Vehicle Fitment, 2000–2002 Camaro and Firebird. Upper pad only. Recheck options and trim. No transfer of Camaro center outlets or radio."
+    },
+    {
+      "id": "clusterYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-plate-10410608.html",
+      "locator": "Vehicle Fitment, 2000–2002 Camaro cluster trim. The dial pack and instrument scales are independent."
+    },
+    {
+      "id": "outerYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-outlet-10271263.html",
+      "locator": "Vehicle Fitment, 1997–2002 Camaro outer outlet. Shared layout in two independent poses."
+    },
+    {
+      "id": "centerYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-outlet-10271310.html",
+      "locator": "Vehicle Fitment, 1997–2002 Camaro center outlet. Different surround from outer outlet."
+    },
+    {
+      "id": "radioYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-radio-10306067.html",
+      "locator": "Vehicle Fitment, 1998–2002 Camaro. CD face reference, subject to option confirmation, no Firebird transfer."
+    },
+    {
+      "id": "bootYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-boot-asm-10306417.html",
+      "locator": "Vehicle Fitment and Replaces. 1997–2002 Camaro and Firebird. Service part 10306417 supersedes 10271369. Manual only. The free folds and shifter placement vary."
+    },
+    {
+      "id": "lidYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-door-10421355.html",
+      "locator": "Vehicle Fitment, 1997–2002 Camaro and Firebird. Ebony console compartment lid only. Pivot location unknown."
+    },
+    {
+      "id": "visors",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p27_l.jpg",
+      "locator": "M4907 p27. Neutral inner header, two folded visors and two rear view mirror reading lights. Safety label contents excluded."
+    },
+    {
+      "id": "glassBar",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p30_l.jpg",
+      "locator": "M4907 p30. Closed twin roof panes and narrow central strip at the forward header and trailing band."
+    },
+    {
+      "id": "fascia",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p13_l.jpg",
+      "locator": "M4907 p13. Straight-on, four-spoke wheel, sweeping binnacle, paired outlets and lower stack, glove compartment and floor console."
+    },
+    {
+      "id": "passenger",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p14_l.jpg",
+      "locator": "M4907 p14. Neutral reclining passenger seat with belt loop, no AG1 controls. Appearance only. No service number inferred."
+    },
+    {
+      "id": "dash",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p16_l.jpg",
+      "locator": "M4907 p16. Passenger view of the dash, angled glove lid, center stack bezel, boot and side of console."
+    },
+    {
+      "id": "rearSeat",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p18_l.jpg",
+      "locator": "M4907 p18. Fold-up rear back, ribbed insert, raised carpeted central bridge, side belt and triangular grille. Counts estimated."
+    },
+    {
+      "id": "leftDoor",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p19_l.jpg",
+      "locator": "M4907 p19, driver interior. Upper insert, sloping switch plate, door pull, lock and forward grille."
+    },
+    {
+      "id": "rightDoor",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p20_l.jpg",
+      "locator": "M4907 p20. Passenger switch plate with only the two main controls."
+    },
+    {
+      "id": "power",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p21_l.jpg",
+      "locator": "M4907 p21. Power driver seat switch shapes, loop recliner lever, two rows of sill pad impressions."
+    },
+    {
+      "id": "switch",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p22_l.jpg",
+      "locator": "M4907 p22. Wheel remote controls, embossed center cover, stitching and lower spokes."
+    },
+    {
+      "id": "cluster",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p23_l.jpg",
+      "locator": "M4907 p23. V8 tachometer, MPH primary and km/h inner scales, lower arcs for coolant, oil, volts and fuel. White numerals marked through 150 mph. Odometer reading excluded."
+    },
+    {
+      "id": "plaque",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p24_l.jpg",
+      "locator": "M4907 p24. Ordinary 35th anniversary dash plaque. Distinct from the SS package."
+    },
+    {
+      "id": "stereo",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p25_l.jpg",
+      "locator": "M4907 p25. CD button groups, vent switches and three rotary controls. ASR seen on this car only. No transfer to the study."
+    },
+    {
+      "id": "boot",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p26_l.jpg",
+      "locator": "M4907 p26. Folded six-speed boot and forward cubby. Do not transfer the white replacement knob."
+    },
+    {
+      "id": "manual",
+      "type": "manual",
+      "url": "https://assets.gm.com/manuals/chevrolet/2002_chevrolet_camaro_owners.pdf#page=137",
+      "locator": "US 5.7L instrument panel cluster illustration. Use the layout only, cross-check the scale against p23 of M4907."
+    },
+    {
+      "id": "audio",
+      "type": "catalog",
+      "url": "https://www.crutchfield.com/S-H7gbmo3ZlR7/learn/1997-2002-chevrolet-camaro.html",
+      "locator": "1997–2002, front door and rear side panel speakers, 6¾ in classes for Monsoon coupe. Grilles drawn separately, not fitted to inferred speaker bolt patterns."
+    },
+    {
+      "id": "kit",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=13",
+      "locator": "2002 Chevrolet Camaro Restoration Kit, Interior table, coupe column, inches and mm. Option codes AG1, AR9, BBS, NP5, UK3 and Y4F define equipment names only. Check the rear hip row conflict."
+    },
+    {
+      "id": "sales",
+      "type": "manufacturer",
+      "url": "https://autocatalogarchive.com/wp-content/uploads/2016/05/Chevrolet-Camaro-2002.pdf#page=19",
+      "locator": "US 2002 brochure, Interior Dimensions, Coupe. Option table lists the reclining leather option, six-way powered driver seat and folding rear seatback. Exclude SS Z4C embroidery."
+    },
+    {
+      "id": "prior",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "1999 1FP87, MVMA sheet 22. W117 body width at front seating reference, W122 tumble-home, W410 mirror width, L101 wheelbase and L127 longitudinal station of rear axle. Earlier body only."
+    },
+    {
+      "id": "layout",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=84",
+      "locator": "1999 1FP87, MVMA sheet 23, front and second compartments. Compare L31 (internally inconsistent), L17/L23, L50, H30/H31, L53, L40/L41, W9, H18, L11 and unavailable H17. L31 = 3050 mm versus 124.0 in. Earlier car only."
+    },
+    {
+      "id": "marks",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=86",
+      "locator": "1999 MVMA sheet 25, model code ALL. Front reference at top of front seat adjuster mounting bolt, rear reference on longitudinal compartment pan rail. W21/22, L54/55, H81/82, H161–164. Separate curb and loaded heights. No direct 2002 transfer."
+    },
+    {
+      "id": "load",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=85",
+      "locator": "1999 MVMA sheet 24, hatchback cargo lengths L209, L210, L211 and heights H197/H198. The second row is up in the model. Do not use the cargo volume as an aperture dimension."
+    },
+    {
+      "id": "definition",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "MVMA definition tables after the dimension sheets, H61/H63 headroom construction along 8 degrees behind vertical plus 102 mm, H18 wheel face angle from vertical, L11 heel to the upper rim tangent plane on the steering axis."
+    },
+    {
+      "id": "repeat",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/64d24459f570d1a16ffc7f958c5e86237036ec99b849fa6baf2bd111be126724.pdf#page=68",
+      "locator": "1997 Camaro MVMA, L31 row repeats the same 3050 (124.0) inconsistency. Also H30 181, L53 910, L50 638, W9 375 and H18 17.3. Another earlier sheet cannot resolve the 2002 position."
+    },
+    {
+      "id": "grip",
+      "type": "catalog",
+      "url": "https://www.steeringwheelsize.com/chevrolet-camaro",
+      "locator": "2002 row, cover reference AXX, 14 3/4 in OD and 3 3/4 in grip circumference. Size-class check only. Leather wrap stack not measured."
+    },
+    {
+      "id": "listing",
+      "type": "catalog",
+      "url": "https://bringatrailer.com/listing/2002-chevrolet-camaro-z28-28/",
+      "locator": "Lot 150495. Neutral leather with a power-adjustable driver seat, Hurst, Monsoon, CD and manual LS1 coupe. Photo and description support appearance, not a build sheet or service identity."
+    },
+    {
+      "id": "leather",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_064916-91765.jpg?w=620",
+      "locator": "Lot 150495, driver-side high view. Longitudinal ribs, transverse breaks, recliner escutcheon, buckle color, belt guide and cup recess. Count and profile of the pleats estimated."
+    },
+    {
+      "id": "controls",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240207_132032-91795.jpg?w=620",
+      "locator": "Lot 150495, driver opening. Leather wheel with switches, turned in photo. Twin center outlets, anniversary plaque, stereo, rotary HVAC, black shift knob, boot, console and passenger-side handbrake."
+    },
+    {
+      "id": "side",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p11_l.jpg",
+      "locator": "M4907 p11, alternate manual car. Front bucket shape, integrated head restraint, shoulder guide, driver control group and door shape. Exclude its white shifter knob."
+    },
+    {
+      "id": "rear",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p12_l.jpg",
+      "locator": "M4907 p12. Two rear wells, folding rear back, front belt loop, cushion inserts and recliner handle. Exact seating positions, switches and adjustments unknown."
+    },
+    {
+      "id": "frontTrim",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/interior_trim_front_seat_trim_seat_belts/seat_assembly_front.html",
+      "locator": "Seat Assembly/Front, AR9 522 covers. 16805575 back and 16813475 cushion, same reference both sides. Driver guide 16789715 F87 52I. The passenger 16799318 row is F67, so passenger reference unresolved."
+    },
+    {
+      "id": "rearTrim",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/rear_seat_trim_carpet/seat_assembly_rear.html",
+      "locator": "Seat Assembly/Rear F(522), back 16840539, cushion 16840532. Do not substitute cloth or export."
+    },
+    {
+      "id": "wheel",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/front_suspension_steering/steering_wheel_horn_parts.html",
+      "locator": "16825299 NP5 UK3 including switches. Exclude NK3 16825298. Center cover appearance only, no safety internals."
+    },
+    {
+      "id": "door",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/interior_trim_front_seat_trim_seat_belts/trim_front_door.html",
+      "locator": "Trim/Front Door 522 up level. 10421404 driver, 10421403 passenger. Export cloth 10421400 and 10421373 excluded."
+    },
+    {
+      "id": "shift",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/transmission_manual/shift_control.html",
+      "locator": "Manual control lever 12562942, MM6 BBS, black with no shift pattern. Lower boot, lever pivot and gearbox unresolved."
+    },
+    {
+      "id": "backYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-cvr-asm-p-d-seat-back-neutral-16805575.html",
+      "locator": "Vehicle Fitment, 1998–2002 Camaro Neutral front seat back, 16805575. Check exact trim and option before reusing the visible part. No frame or installation transfer."
+    },
+    {
+      "id": "cushionYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-cvr-asm-p-d-seat-cush-neutral-16813475.html",
+      "locator": "Vehicle Fitment, 1998–2002 Camaro Neutral front seat cushion, 16813475. Check exact trim and option before reusing the visible part. No frame or installation transfer."
+    },
+    {
+      "id": "foldYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-cvr-asm-rear-seat-fldg-bk-neutral-16840539.html",
+      "locator": "Vehicle Fitment, 1998–2002 Camaro Neutral rear back, 16840539. Check exact trim and option before reusing the visible part. No frame or installation transfer."
+    },
+    {
+      "id": "lowerYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-cover-16840532.html",
+      "locator": "Vehicle Fitment, 1997–2002 Camaro Neutral rear cushion, 16840532. Check exact trim and option before reusing the visible part. No frame or installation transfer."
+    },
+    {
+      "id": "steeringYears",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-wheel-asm-strg-16825299.html",
+      "locator": "Vehicle Fitment, 2000–2002 Camaro radio switch wheel, 16825299. Check exact trim and option before reusing the visible part. No frame or installation transfer."
+    }
+  ],
+  "dimensions": [
+    {"id":"rearCups","feature":"Cup positions behind front console lid","value":2,"unit":"count","status":"estimated","sources":["sideTrim","rearSeat","storage","console"],"critical":false,"note":"One oblong opening. Relief and the two seats in the base are inferred. No molded subassembly or cup diameter is known."},
+    {"id":"rearRoll","feature":"Lower rear bolster channels per side","value":7,"unit":"count","status":"estimated","sources":["sideTrim","rearSeat"],"critical":false,"note":"Model as a separate ribbed roll beneath each pleated backrest field. Stitching and channel count estimated."},
+    {"id":"rearBackRise","feature":"Visible rear back envelope above provisional seat level","value":454,"unit":"mm","status":"estimated","sources":["rearSeat","sideTrim","cargo","load"],"critical":false,"note":"Styling station controlling the upright crest and cargo shelf. Height relative to the shelf follows the earlier H198. No hinge implied."},
+    {"id":"wellDepth","feature":"Aft cargo well depth","value":null,"unit":"mm","status":"unknown","sources":["cargo","cargoTops"],"critical":true,"note":"Photographic estimate only. No storage or hatch clearance check."},
+    {"id":"carpetLength","feature":"L209 earlier cargo floor length behind front seats","value":1618,"unit":"mm","status":"documented","sources":["load"],"critical":false,"note":"Earlier hatchback with second back folded. Do not use for the seats-up configuration."},
+    {"id":"carpetH","feature":"H197 earlier front backrest to load floor","value":341,"unit":"mm","status":"documented","sources":["load"],"critical":false,"note":"Earlier car, front backrest datum and recliner position unresolved."},
+    {"id":"insideLength","feature":"Service 10345906 assembly length","value":248.3,"unit":"mm","status":"documented","sources":["mirrorGM","mirrorData"],"critical":false,"note":"Product data, separate from box dimensions. Assume long and short case spans in the glass plane. Preserve depth as a comparison because mount angle and extremities are unresolved."},
+    {"id":"insideWidth","feature":"Service 10345906 assembly width","value":66.2,"unit":"mm","status":"documented","sources":["mirrorGM","mirrorData"],"critical":false,"note":"Product data, separate from box dimensions. Assume long and short case spans in the glass plane. Preserve depth as a comparison because mount angle and extremities are unresolved."},
+    {"id":"insideDepth","feature":"Service 10345906 assembly depth","value":139.53,"unit":"mm","status":"documented","sources":["mirrorGM","mirrorData"],"critical":false,"note":"Product data, separate from box dimensions. Assume long and short case spans in the glass plane. Preserve depth as a comparison because mount angle and extremities are unresolved."},
+    {"id":"insideAnchor","feature":"Adhesive center on 2002 windshield","value":null,"unit":"mm","status":"unknown","sources":["mirrorBack","controls","visors"],"critical":true,"note":"Use a separate visual pose for the bracket only, without a bond or load claim."},
+    {"id":"hipBelow","feature":"W5 and W6 lower limit below seating point","value":25,"unit":"mm","status":"documented","sources":["trimBands"],"critical":false,"note":"Earlier definition, used to locate a section of the estimated trim. No physical datum or validation here."},
+    {"id":"hipAbove","feature":"W5 and W6 upper limit above seating point","value":76,"unit":"mm","status":"documented","sources":["trimBands"],"critical":false,"note":"Earlier definition, used to locate a section of the estimated trim. No physical datum or validation here."},
+    {"id":"shoulderLow","feature":"W3 and W4 lower limit above seating point","value":254,"unit":"mm","status":"documented","sources":["trimBands"],"critical":false,"note":"Earlier definition, used to locate a section of the estimated trim. No physical datum or validation here."},
+    {"id":"shoulderHigh","feature":"W4 rear upper limit above seating point","value":406,"unit":"mm","status":"documented","sources":["trimBands"],"critical":false,"note":"Earlier definition, used to locate a section of the estimated trim. No physical datum or validation here."},
+    {"id":"pedalLand","feature":"Pedal mounting and stroke","value":null,"unit":"mm","status":"unknown","sources":["pedals","controls"],"critical":true,"note":"No size or motion established from replacement or installed photos. Show only visible rubber and a truncated lever."},
+    {"id":"bootY","feature":"Shift boot opening station","value":1112,"unit":"mm","status":"estimated","sources":["controls","fascia","boot"],"critical":false,"note":"Styling estimate only. No gearbox datum or lever pivot established."},
+    {"id":"bootX","feature":"Shift boot center driver side of tunnel","value":31,"unit":"mm","status":"estimated","sources":["controls","fascia","boot"],"critical":false,"note":"Styling estimate, not a powertrain centerline."},
+    {"id":"stackY","feature":"Radio opening drawing station","value":865,"unit":"mm","status":"estimated","sources":["fascia","dash"],"critical":false,"note":"Unregistered visual position only."},
+    {"id":"stackZ","feature":"Radio opening drawing level above front hubs","value":317,"unit":"mm","status":"estimated","sources":["fascia","dash"],"critical":false,"note":"Scaled with neighboring controls in near-front view."},
+    {"id":"stackAngle","feature":"Radio opening drawing angle from vertical","value":9,"unit":"deg","status":"estimated","sources":["dash","stereo"],"critical":false,"note":"Upper edge forward, no mount inferred."},
+    {"id":"clusterW","feature":"Dial mask drawing width","value":357,"unit":"mm","status":"estimated","sources":["fascia","cluster"],"critical":false,"note":"Sized by appearance relative to steering wheel."},
+    {"id":"centerW","feature":"Combined center outlet drawing width","value":229,"unit":"mm","status":"estimated","sources":["fascia","stereo","bezel"],"critical":false,"note":"About 112 pixels against about 95 pixels of radio opening in M4907 p13. Perspective unresolved."},
+    {"id":"radioW","feature":"Radio bezel opening width","value":7.625,"unit":"in","status":"measured","sources":["bezel"],"critical":false,"note":"Public field report, converted exactly from a fraction. Donor application and uncertainty unknown. Use the opening to scale the appearance only. No rear enclosure or tabs inferred."},
+    {"id":"radioH","feature":"Radio bezel opening height","value":3.28125,"unit":"in","status":"measured","sources":["bezel"],"critical":false,"note":"Public field report, converted exactly from a fraction. Donor application and uncertainty unknown. Use the opening to scale the appearance only. No rear enclosure or tabs inferred."},
+    {"id":"unitW","feature":"Radio unit width","value":8.125,"unit":"in","status":"measured","sources":["bezel"],"critical":false,"note":"Public field report, converted exactly from a fraction. Donor application and uncertainty unknown. Use the opening to scale the appearance only. No rear enclosure or tabs inferred."},
+    {"id":"unitH","feature":"Radio unit height","value":3.625,"unit":"in","status":"measured","sources":["bezel"],"critical":false,"note":"Public field report, converted exactly from a fraction. Donor application and uncertainty unknown. Use the opening to scale the appearance only. No rear enclosure or tabs inferred."},
+    {"id":"unitD","feature":"Radio unit depth","value":6.0625,"unit":"in","status":"measured","sources":["bezel"],"critical":false,"note":"Public field report, converted exactly from a fraction. Donor application and uncertainty unknown. Use the opening to scale the appearance only. No rear enclosure or tabs inferred."},
+    {"id":"audioDiameter","feature":"Monsoon coupe front woofer and rear side speaker catalog class","value":6.75,"unit":"in","status":"documented","sources":["audio"],"critical":false,"note":"Speaker class only. Grilles and pocket clearances are visual estimates."},
+    {"id":"frontHead","feature":"Front headroom","value":944,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 37.2 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"rearHead","feature":"Rear headroom","value":894,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 35.2 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"frontLeg","feature":"Front leg room","value":1092,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 43.0 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"rearLeg","feature":"Rear leg room","value":681,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 26.8 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"frontHip","feature":"Front hip room","value":1360,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 53.5 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"rearHip","feature":"Rear hip room","value":1165,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 45.9 in. Compare at stated precision. Kit inch transcription conflicts."},
+    {"id":"frontShoulder","feature":"Front shoulder room","value":1457,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 57.4 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"rearShoulder","feature":"Rear shoulder room","value":1418,"unit":"mm","status":"documented","sources":["kit","sales"],"critical":false,"note":"Printed brochure 55.8 in. Compare at stated precision. No cushion or belt fit inferred."},
+    {"id":"rearHipIn","feature":"Rear hip entry, kit inch column","value":49.5,"unit":"in","status":"documented","sources":["kit"],"critical":false,"note":"Conflicts with 1165 mm and the brochure. Check the original cell for a possible transcription problem."},
+    {"id":"wb99","feature":"L101 earlier axle spacing","value":2566,"unit":"mm","status":"documented","sources":["prior"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"axle99","feature":"L127 earlier rear axle station","value":4138,"unit":"mm","status":"documented","sources":["prior"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"sg99","feature":"L31 earlier front SgRP station","value":3050,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"sg99In","feature":"L31 earlier conflicting station","value":124,"unit":"in","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"couple99","feature":"L50 earlier seat point separation","value":638,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"heel99","feature":"L53 earlier front heel point offset","value":910,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"heelDrop99","feature":"H30 earlier front heel drop","value":181,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"rearDrop99","feature":"H31 earlier rear heel drop","value":201,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"travel99","feature":"L17 earlier design H-point travel","value":198,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"track99","feature":"L23 earlier normal seat travel","value":178,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"recline99","feature":"L40 earlier front seatback inclination","value":26.5,"unit":"deg","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"fold99","feature":"L41 earlier rear seatback inclination","value":28,"unit":"deg","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"steer99","feature":"W9 earlier steering wheel diameter","value":375,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"tilt99","feature":"H18 earlier steering wheel plane from vertical","value":17.3,"unit":"deg","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"reach99","feature":"L11 earlier heel to wheel horizontal offset","value":548.4,"unit":"mm","status":"documented","sources":["layout"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"seatGauge","feature":"W21 earlier front seat bolt mark from centerline","value":540,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"seatStation","feature":"L54 earlier front seat bolt station","value":2688,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"seatLevel","feature":"H81 earlier front seat bolt grid height","value":468,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"seatCurb","feature":"H161 earlier front mark at curb weight","value":300,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"seatLoaded","feature":"H163 earlier front mark to ground","value":284,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"panGauge","feature":"W22 earlier rear rail mark from centerline","value":548,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"panStation","feature":"L55 earlier rear rail mark station","value":4815,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"panLevel","feature":"H82 earlier rear rail grid height","value":596,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"panCurb","feature":"H162 earlier rear mark at curb weight","value":435,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"panLoaded","feature":"H164 earlier rear mark to ground","value":416,"unit":"mm","status":"documented","sources":["marks"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"cargoRear","feature":"L211 earlier cargo length at floor behind second row","value":908,"unit":"mm","status":"documented","sources":["load"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"cargoBack","feature":"L210 earlier cargo length at backrest height","value":824,"unit":"mm","status":"documented","sources":["load"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"cargoHeight","feature":"H198 earlier second backrest to load floor height","value":211,"unit":"mm","status":"documented","sources":["load"],"critical":true,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"headAngle","feature":"Effective headroom construction angle","value":8,"unit":"deg","status":"documented","sources":["definition"],"critical":false,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"headExtra","feature":"Effective headroom construction offset","value":102,"unit":"mm","status":"documented","sources":["definition"],"critical":false,"note":"1999 1FP87 comparison only. Use in an estimated 2002 reconstruction with the transfer visible."},
+    {"id":"wheelIn","feature":"2002 cover reference diameter","value":14.75,"unit":"in","status":"documented","sources":["grip"],"critical":true,"note":"Compare to earlier W9. A cover chart cannot locate the hub."},
+    {"id":"gripIn","feature":"Grip circumference, cover reference","value":3.75,"unit":"in","status":"documented","sources":["grip"],"critical":false,"note":"Assume a circular section for the visual rim only."},
+    {"id":"seatStart","feature":"Front seat longitudinal drawing point","value":1478,"unit":"mm","status":"estimated","sources":["prior","layout","repeat"],"critical":true,"note":"Earlier metric 3050 minus (4138 minus 2566). If 124.0 inches controls, move this provisional point aft 99.6 mm. No rail attachment."},
+    {"id":"seatX","feature":"Bucket lateral center","value":354,"unit":"mm","status":"estimated","sources":["marks","rear","side"],"critical":true,"note":"Visual assumption inside the earlier W21 pair, no symmetry or bolt pattern established by the paper."},
+    {"id":"headSkin","feature":"Crown to interior lining allowance","value":24,"unit":"mm","status":"estimated","sources":["side","rear"],"critical":true,"note":"Styling allowance to construct headroom estimates. No trim stack measured."},
+    {"id":"wheelZ","feature":"Steering wheel center relative to front hubs","value":413,"unit":"mm","status":"estimated","sources":["controls","side"],"critical":true,"note":"H17 unavailable. Height estimated from the dash and seat appearance."},
+    {"id":"mount","feature":"2002 seat mounting hole positions","value":null,"unit":"mm","status":"unknown","sources":["marks","frontTrim"],"critical":true,"note":"No concealed geometry, fastener, travel or installation claim."},
+    {"id":"belt","feature":"Belt anchorage and swept path","value":null,"unit":"mm","status":"unknown","sources":["frontTrim","rear"],"critical":true,"note":"No concealed geometry, fastener, travel or installation claim."},
+    {"id":"column","feature":"Column and spline location","value":null,"unit":"mm","status":"unknown","sources":["wheel"],"critical":true,"note":"No concealed geometry, fastener, travel or installation claim."},
+    {"id":"box","feature":"Shifter pivot and transmission datum","value":null,"unit":"mm","status":"unknown","sources":["shift"],"critical":true,"note":"No concealed geometry, fastener, travel or installation claim."},
+    {"id":"cushion","feature":"Seat compression and track setting","value":null,"unit":"mm","status":"unknown","sources":["leather"],"critical":true,"note":"No concealed geometry, fastener, travel or installation claim."}
+  ],
+  "checks": [
+    {
+      "name": "Occupant width construction",
+      "outcome": "unresolved",
+      "note": "W3 through W6 locate representative sections relative to provisional seat stations. These same dimensions shape the panel. Matching the designed width is not an independent check of the upholstery, seat station or trim."
+    },
+    {
+      "name": "Stock radio reference",
+      "outcome": "unresolved",
+      "note": "The reported 7 5/8 by 3 9/32 inch aperture is smaller than the 8 1/8 by 3 5/8 inch head unit. Use the aperture for visible controls. Do not use these as interchange or cutout dimensions."
+    },
+    {
+      "name": "Seating station conversion",
+      "outcome": "fail",
+      "note": "The earlier L31 entry gives 3050 mm and 124.0 inches (3149.6 mm). A 1997 sheet has the same discrepancy. Preserve both. Do not claim a 2002 H-point measurement."
+    },
+    {
+      "name": "Occupant dimensions",
+      "outcome": "unresolved",
+      "note": "Rear hip room is 1165 mm or 45.87 inches, consistent with 45.9 in in the brochure. The searchable kit says 49.5 in (1257.3 mm). Neither the other seven comparisons nor this one validates a seat surface."
+    },
+    {
+      "name": "Steering rim",
+      "outcome": "unresolved",
+      "note": "A cover reference diameter of 374.65 mm differs by 0.35 mm from the earlier 375 mm W9. Geometry uses the latter as a visual estimate. No spoke section or steering column interface is established."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Earlier grid transfer and seat adjustment are unresolved. Upholstery tension, foam profile, grooves, seams, control sizes, belt landmark locations, structural thicknesses and interior surfaces are inferred. No driver packaging, functional restraint system, airbag, pedal travel or safety claim."
+}
