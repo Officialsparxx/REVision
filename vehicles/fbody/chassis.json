@@ -1,0 +1,179 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Wheel openings and underbody comparison",
+    "number": "10296526 / 10296525, 12532484 and related panels",
+    "manufacturer": "General Motors",
+    "side": "Both",
+    "revision": "F87, CC1, FE2, LS1 MM6. 2002 service identities, exact production revisions unresolved."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "mm. Origin between front hub centers. +X left, +Y aft, +Z up. Loose retainer stem measured from the head bearing face. No surveyed hole centers.",
+  "scope": "United States Z28 coupe. Wheelhouse liners and partial metal returns tied to the estimated arch curves. Rear right service panel also applies to Firebird. No transfer of its surrounding quarter skins.",
+  "evidence": [
+    {
+      "id": "nonCoupe",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-reinforcement-asm-flr-pnl-ctr-use-1c1j-10292668.html",
+      "locator": "10292668 application table restricts the assembly to V8 convertibles. Exclude this reinforcement and the associated washer callout from the coupe study."
+    },
+    {
+      "id": "stamped",
+      "type": "catalog",
+      "url": "https://www.spohn.net/shop/1993-1997-GM-F-Body/Chassis/Tubular-Tunnel-Brace/Tubular-Tunnel-Brace.html",
+      "locator": "Spohn 1993–2002 F-body tunnel brace. Identifies the stock piece as stamped sheet. Replacement tubes and plates not used."
+    },
+    {
+      "id": "hoop",
+      "type": "manual",
+      "url": "https://static.speedwaymotors.com/pdf/1852240R.pdf#page=2",
+      "locator": "UMI 2240 F-body replacement instructions, page 2, steps 3–8. Driver fuel/brake lines, RH exhaust, factory brace and paired attachment points per side. No aftermarket hardware dimensions transferred."
+    },
+    {
+      "id": "base",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2018/11/2002_chevrolet_camaro_15423861178764daIMG_8832.jpg?crop=1&h=413&w=620",
+      "locator": "BaT lot 14865, 2002 Z28 hardtop T56, IMG 8832, 620×413 crop. Front up, LH at image right. Trace pressed channels, circular patches, rounded rocker margins and transverse brace. Roof differs. No absolute scale, as-built certification or invisible surfaces."
+    },
+    {
+      "id": "reverse",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_074323-91827.jpg?w=620",
+      "locator": "BaT lot 150495, 2002 Z28 T-top 6-speed. Looking forward below rear axle. Compare cross-car pan steps, circular patches, contrasting rails, left-side lines and RH pipe behind the axle. Rear links and hardware may differ from stock."
+    },
+    {
+      "id": "footwell",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p15_l.jpg",
+      "locator": "D&M M4907 p15. Passenger carpet sweeps up beside console and turns in front of the seat. Also p14 and p16 of the same Neutral manual coupe. Perspective and carpet thickness unknown."
+    },
+    {
+      "id": "floorOwner",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/paint-body-work/827599-finally-did-passenger-hump-delete.html",
+      "locator": "LS1Tech bodywork thread, opening report. Passenger-side floor hump and carpet before alteration. Vehicle and year not independently confirmed. Only corroborates the existence of an asymmetric feature."
+    },
+    {
+      "id": "panGuide",
+      "type": "calculation",
+      "url": "",
+      "locator": "vehicles/fbody/underbody.py. Input control quadrilateral and four channel polylines in IMG 8832 image pixels. Map estimated outer edges to approximate rocker sections on this drawing. Plane approximation ignores sheet relief, lift attitude, handed shadow and perspective through depth."
+    },
+    {
+      "id": "front",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/front_end_sheet_metal_heater/sheet_metal_front_end.html",
+      "locator": "Front sheet metal. Front wheelhouse liners 10296526 driver and 10296525 passenger. 11589290 black nylon 6/6 push pin. Use required count, not package count."
+    },
+    {
+      "id": "early",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/1998-chevrolet-camaro/front_end_sheet_metal_heater/sheet_metal_front_end.html",
+      "locator": "1998 Camaro front sheet metal. Same LH and RH liner numbers. Check of donor year, not an assertion that adjacent structure remained unchanged."
+    },
+    {
+      "id": "left",
+      "type": "photo",
+      "url": "https://dayspartsyard.com/products/1998-chevy-camaro-z28-lh-driver-front-fender-wheel-house-well-liner-oem",
+      "locator": "1998 Z28 LH liner, removed. IMG 2768–2770. Narrow arch, return, two shallow transverse crown features and flared ends. No scale and unknown deformation."
+    },
+    {
+      "id": "right",
+      "type": "photo",
+      "url": "https://dayspartsyard.com/products/1999-chevy-camaro-z28-ss-rh-passenger-fender-wheel-liner-oem",
+      "locator": "1999 SS passenger liner, removed. IMG 9291–9292. Comparison of rear apron relief and lip. Orientation inferred. No SS ducts or fascia transferred."
+    },
+    {
+      "id": "pin",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-multi-purpose-push-pin-11589290",
+      "locator": "11589290. Head diameter, color and product views. Raised center plunger and split lower legs. Product size does not locate the holes."
+    },
+    {
+      "id": "cross",
+      "type": "catalog",
+      "url": "https://images.carid.com/auveco/items/pdf/auveco-product-catalog.pdf#page=490",
+      "locator": "Auveco product catalog, printed p. 490, 20880 cross to 11589290. Dimensional comparison for the replacement clip only. Example applications do not establish Camaro use."
+    },
+    {
+      "id": "apron",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/sheet_metal_body_engine_compartment_dash.html",
+      "locator": "Engine compartment and dash. Left/right wheelhouse kits 12369529 and 12369528, front panels 10425579 and 10296364 and upper rails 10273785 and 10273780. No jig coordinates."
+    },
+    {
+      "id": "quarter",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/sheet_metal_body_rr_quarter_liftgate.html",
+      "locator": "Rear quarter and liftgate. 10191803/02 extensions, 10244385/84 reinforcements. RH 10401925 outer, 12532484 inner. No assumed matching LH inner part number."
+    },
+    {
+      "id": "inner",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts/gm-panel-12532484.html",
+      "locator": "12532484 service panel replacing 10247565. Right rear inner wheelhouse drawing and 1993–2002 Camaro and Firebird listing. Folded hem and broader stepped end only."
+    },
+    {
+      "id": "floor",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/sheet_metal_body_underbody.html",
+      "locator": "Underbody. Exclude 10292668 convertible floor center assembly and do not assign its washer callout. Compare 10419512 tunnel reinforcement to brackets, rear compartment panel 10418823. Multiple body styles appear together."
+    },
+    {
+      "id": "brace",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts/gm-reinforcement-10419512.html",
+      "locator": "10419512 service reinforcement and application table, 1993–2002 Camaro and Firebird. Candidate shared master. Ignore the listing's item dimensions. Does not resolve every roof or gearbox combination."
+    }
+  ],
+  "dimensions": [
+    {"id":"hump","feature":"Right footwell additional local rise","value":62,"unit":"mm","status":"estimated","sources":["base","footwell","floorOwner"],"critical":false,"note":"Appearance guide over the lower carpet level. No converter placement inferred."},
+    {"id":"floorDepth","feature":"Drawing offset below finished heel plane","value":24,"unit":"mm","status":"estimated","sources":["base","reverse","footwell"],"critical":false,"note":"Includes a visual allowance. Neither material thickness nor an insulation specification."},
+    {"id":"sheetThickness","feature":"Production floor sheet gauge","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"No inference from the separate center reinforcement, rocker or carpet."},
+    {"id":"bracePitch","feature":"Transverse brace fastener spacing","value":null,"unit":"mm","status":"unknown","sources":["base","hoop"],"critical":true,"note":"Presence of fasteners does not certify their pitch or depth. No holes or installed fasteners modeled."},
+    {"id":"panA","feature":"Front registration station of reference quadrilateral","value":850,"unit":"mm","status":"estimated","sources":["base","panGuide"],"critical":false,"note":"Approximate station at coupling between the raised front portion and flatter undertray. Driver mark at a different location."},
+    {"id":"panB","feature":"Rear registration station of reference quadrilateral","value":1960,"unit":"mm","status":"estimated","sources":["base","panGuide"],"critical":false,"note":"Assumed aft edge of ribbed portions. Not the GM rear rail fiducial."},
+    {"id":"pinCount","feature":"Front liner retainers in Camaro listing","value":2,"unit":"count","status":"documented","sources":["front"],"critical":false,"note":"Listing total. Does not count the separate bolts."},
+    {"id":"head","feature":"11589290 head outside diameter","value":18,"unit":"mm","status":"documented","sources":["pin","cross"],"critical":true,"note":"Head flange, not the plunger."},
+    {"id":"hole","feature":"11589290 nominal hole","value":6.5,"unit":"mm","status":"documented","sources":["front","cross"],"critical":true,"note":"No position, hole tolerance or tooling defined."},
+    {"id":"minGrip","feature":"11589290 lower grip limit","value":4.5,"unit":"mm","status":"documented","sources":["front","cross"],"critical":true,"note":"Combined panel thickness."},
+    {"id":"maxGrip","feature":"11589290 upper grip limit","value":7,"unit":"mm","status":"documented","sources":["front","cross"],"critical":true,"note":"Combined panel thickness."},
+    {"id":"freeStem","feature":"Auveco 20880 stem length","value":20,"unit":"mm","status":"documented","sources":["cross"],"critical":false,"note":"Separate service comparison. Original free and latched lengths unknown."},
+    {"id":"lining","feature":"Liner material thickness","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Grip range is not the liner thickness. Single skins only."},
+    {"id":"attachment","feature":"Liner hole locations","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"No bolt pattern or installed clip placement."},
+    {"id":"rearStamping","feature":"Inner wheelhouse inboard depth at axle","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Photographs are not a section drawing. No buck or bench dimensions."},
+    {"id":"outerLip","feature":"Estimated horizontal reach of outer return","value":22,"unit":"mm","status":"estimated","sources":["left","right","inner"],"critical":false,"note":"Construction guide relative to the arch. No flange or fastening fit claim."}
+  ],
+  "checks": [
+    {
+      "name": "Floor trace",
+      "outcome": "unresolved",
+      "note": "Check correspondence in both directions on the assumed reference plane. The four control points are construction data. No independent photogrammetric scale or rail straightness test."
+    },
+    {
+      "name": "Stock tire to wheelhouses",
+      "outcome": "unresolved",
+      "note": "Check the modeled unloaded cylindrical envelope. No loaded tire, steering, jounce, lateral axle motion or physical clearance."
+    },
+    {
+      "name": "Handed parts",
+      "outcome": "unresolved",
+      "note": "Retain the different front corner treatments. Mirroring the rear service-panel appearance is a visual estimate only."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Visual estimate of the visible cavity and panel breaks. Widths, relief, radii, floor and end profiles are inferred, including the left rear. No structural section, welds, fastener locations, alignment jig, trim-height verification, underbody interchange or installed mechanical placement."
+}

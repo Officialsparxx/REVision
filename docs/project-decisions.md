@@ -68,6 +68,12 @@ The [shared exterior](https://github.com/Officialsparxx/REVision/blob/main/docs/
 
 A shared study lists its cars under `applications`. The loader binds each one to exactly one catalog selection and rejects repeated, unknown and occupied ones. Build a Regal chassis for both years on the datums in `vehicles/regal/datums.py`. GM parts lists name one front frame for both Regals and the 1997 Grand Prix, but different front lower arms, trailing arms, lateral rods and springs. Open questions are the suspension code of the GS, measured mounting positions and three Canadian survey sizes that differ from the model by 60 to 116 mm.
 
+### Camaro F4 source study
+
+The [US 2002 Z28 coupe](https://github.com/Officialsparxx/REVision/blob/main/docs/fbody.md) uses the 2566 mm wheelbase from the metric kit. Keep the conflicting 101.1 in value visible. Reuse one N96 master at four nominal centers and the 274288 valve design with a different local pose. Check the actual option and part revision before sharing geometry across years.
+
+The BBS DXA six-speed study reads the 12453263 clutch housing pattern from the LS1 master. Retain the separate crank and component frames and the distinction between the DXA and DAX. The BR55034 replacement disc is a service comparison across several GM applications. Never transfer its unverified stud pattern or installation. The [checks](https://github.com/Officialsparxx/REVision/blob/main/docs/fbody.md#reproduce-one-section-at-a-time) cover nominal dimensions, independent source sections and reversible storage. Geometry, round trips, physical accuracy and fit remain unverified. The study stays outside the Community file list, runtime catalog and releases.
+
 ### LS1 engine reference
 
 Keep the [LS1 application index and crank diagram](https://github.com/Officialsparxx/REVision/blob/main/docs/ls1.md) separate from the [casting study](https://github.com/Officialsparxx/REVision/blob/main/docs/ls1-assembly.md). The index’s 43 US year, trim and body records establish engine applications only. The casting study models a 2002 US Camaro Z28 coupe with MM6, two unloaded mounts and a 12628771 service pan. Preserve the original crank frame, the independent seal and facing references and the distinction between displacement space and solid material. No host placement, stock package, license or release changes.

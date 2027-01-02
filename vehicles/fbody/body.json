@@ -1,0 +1,339 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Closed CC1 coupe exterior, lights and parked wipers",
+    "number": "Multiple service references in exterior.json. Actual production part identifiers unconfirmed.",
+    "manufacturer": "General Motors",
+    "side": "Left and right, fuel door left, antenna right",
+    "revision": "US model year 2002, fourth generation, rear drive, smooth non-SS hood, fog lamps, side moldings, heated rear glass and low spoiler. No Z4C, export, convertible or appearance kit."
+  },
+  "purpose": "styling",
+  "method": "hybrid",
+  "datum": "X left, Y aft, Z up in mm. The midpoint of the front wheel centers is the origin. See camaro.json for the vehicle dimensions and conflicts. The assembly shares the same estimated road plane.",
+  "scope": "Editable outer surfaces for one 2002 US car. Dimensions of service glazing are comparisons only. Separate styling features from the unmeasured apertures, thicknesses and mechanical interfaces. See photos.json for original readings and exterior.json for service coverage.",
+  "evidence": [
+    {
+      "id": "chAxes",
+      "type": "report",
+      "url": "https://www.dauto.ch/de/typenscheine/1ca613-chevrolet-camaro-z28",
+      "locator": "Derived Swiss data sheet 1CA613. Abmessungen & Karosserie, entries 40–45. Overhangs, axle spacing and tracks in mm. Foreign-market comparison only."
+    },
+    {
+      "id": "chType",
+      "type": "catalog",
+      "url": "https://www.rupteur.ch/de/targa/1ca613",
+      "locator": "Technical type 1FP87, approval dated 26 November 1997, LS1 manual six or automatic four speed, 1998–2002 listing. 245/50ZR16 on 8x16 DP55. Same Swiss approval record, not an independent vehicle measurement."
+    },
+    {
+      "id": "airDam",
+      "type": "photo",
+      "url": "https://www.hawksmotorsports.com/93-02-camaro-firebird-radiator-air-baffle-lower-valance-radiator-air-dam-radiator-deflector-used-oem-gm-10229657/",
+      "locator": "Hawks 10229657-USED. Front view shows the two lower steps at about 62% of full span, rounded ends and five openings across the central upper web."
+    },
+    {
+      "id": "damFold",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-deflector-10229657.html",
+      "locator": "10229657 images 1–4 and parts sketch. Outer flange, end ribs and central step. The catalog reports 51.0 × 16.6 × 4.2 inches without reference axes. Do not import those as installed dimensions."
+    },
+    {
+      "id": "wingL",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-deflector-10297291.html",
+      "locator": "LH 10297291. Views 2 and 3, sloping lip, stepped inner edge, two pairs of slots and one longer slot, upright walls. Catalog size 23.9 × 16.8 × 6.2 inches is not a drawing."
+    },
+    {
+      "id": "wingR",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/parts/gm-deflector-10297290.html",
+      "locator": "RH 10297290 photo 1. Five visible openings and curved edge, compare with LH. Catalog size 24.7 × 20.6 × 6.3 inches. The different listings limit any symmetry assumption."
+    },
+    {
+      "id": "baffle",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Service%20and%20Repair/Radiator%20Air%20Baffle%20Assemblies%20and%20Deflectors%20%28Lower%29/",
+      "locator": "2002 VIN G, Cooling System, Radiator, lower air baffles installation illustration. Observe the separate baffle ahead of the radiator. No fastener or mounting coordinates."
+    },
+    {
+      "id": "damCar",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p36_l.jpg",
+      "locator": "M4907 p36 low LH front. Blade below the fascia behind the lamps. Ignore the wheel finish and added grille."
+    },
+    {
+      "id": "burcoL",
+      "type": "catalog",
+      "url": "https://mirrorglassplus.com/2623/",
+      "locator": "Burco 2623. Driver side, flat, 1993–2002 Chevrolet Camaro, dimensions and diagonal. Image shows a rounded outer corner and a steeply raked inboard edge."
+    },
+    {
+      "id": "burcoR",
+      "type": "catalog",
+      "url": "https://mirrorglassplus.com/3522/",
+      "locator": "Burco 3522. Passenger side, convex, 1993–2002 Chevrolet Camaro, dimensions and diagonal. Image shows the falling upper margin and two lines of lettering."
+    },
+    {
+      "id": "substituteR",
+      "type": "catalog",
+      "url": "https://www.jegs.com/i/k-source-179-90195-replacement-glass-for-93-02-camaro-93-02-firebird-the-glass-measures-3-5-8-tall-by-6-9-16-wide-and",
+      "locator": "K Source 90195, features for the right non-heated convex replacement. 3-5/8 by 6-9/16 inches with a 7-1/2 inch diagonal, covers 1993–2002 Camaro and Firebird."
+    },
+    {
+      "id": "supplyL",
+      "type": "catalog",
+      "url": "https://www.camarocentral.com/1993_2002_Camaro_Replacement_Mirror_Glass_LH_p/exm-79.htm",
+      "locator": "Camaro Central EXM-79 identifies several suppliers / styles and describes a diagonal from the upper inside corner to the lower outside corner."
+    },
+    {
+      "id": "comparison99",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "1999 Camaro MVMA sheet 22, 1FP87. Compare W117, W120, W122, L123, H114, H112, H111, H122, H121, H102, H103, H104, H105 and H153 under the stated conditions. L123 joins cowl to deck at the centerline. H122 and H121 are visible opening chord angles from vertical. For the rocker and bumper use the ground clearance definitions after the dimension tables."
+    },
+    {
+      "id": "nags",
+      "type": "catalog",
+      "url": "https://www.scribd.com/document/668415912/Catalogo-Nags-1990-1999-Stob",
+      "locator": "National Auto Glass Specifications, 1999. Camaro 2 door coupe 1993–99, 00110038. Solar DW01155, DD08263/64, heated DB08265 and two 1995–99 roof options. The Firebird coupe entry 00110118 repeats the glazing sizes. Earlier catalog only, no support for an exact 2002 lock variant."
+    },
+    {
+      "id": "usGlass",
+      "type": "catalog",
+      "url": "https://doczz.net/doc/5860140/2009-cadillac--chevrolet---us",
+      "locator": "US Fahrzeugglas und Zubehör, 2009, Chevrolet Camaro Coupé 1993–2002. DW 1155 GBN, separate WKT TT molding, DD 8263 GTN right, 8264 GTN left, DB 8265 GTN heated."
+    },
+    {
+      "id": "cv",
+      "type": "catalog",
+      "url": "https://doczz.net/doc/1473221/windscreen---national-auto-glass-supplies",
+      "locator": "National Auto Glass Supplies, Chevrolet Camaro Z28 2dr, 1993–2002 CV1155. Size pair in supplier table. Measurement convention may differ from US glass data."
+    },
+    {
+      "id": "cvCheck",
+      "type": "catalog",
+      "url": "https://www.benl.ebay.be/itm/236529040101",
+      "locator": "Seller's product field for the 1993–02 Camaro / Pontiac Firebird front screen repeats 1658 × 1015 mm. Possible common source."
+    },
+    {
+      "id": "glassSize",
+      "type": "catalog",
+      "url": "https://nags.net.nz/faq/",
+      "locator": "National Auto Glass Supplies, how to measure glass. Widest point across and center height. Unclear whether sizes in the older CV1155 table are arc or chord."
+    },
+    {
+      "id": "lids",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/roof_lift_off_panel.html",
+      "locator": "Roof lift-off window 1, F(87)(CC1), 10313015 LH, 10313014 RH. Distinct export rows. Latch and striker hardware excluded."
+    },
+    {
+      "id": "topR",
+      "type": "photo",
+      "url": "https://www.wc-autoparts.com/1995-2002-camaro-firebird-t-top-glass-roof-panel-passenger-side/",
+      "locator": "10313014, outer and inner views. Curved edge molding, black perimeter band, outboard handle recess and lock. No scale."
+    },
+    {
+      "id": "topL",
+      "type": "photo",
+      "url": "https://www.wc-autoparts.com/1995-2002-camaro-firebird-t-top-glass-roof-panel-driver-side/",
+      "locator": "10313015, driver glass edge and tint. Mirror the visible form only, do not infer interchangeable latches."
+    },
+    {
+      "id": "manual",
+      "type": "manufacturer",
+      "url": "https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2002/chevrolet/camaro/2002_chevrolet_camaro_owners.pdf#page=318",
+      "locator": "2002 Camaro owner's manual, printed p. 6-72. Hook blade replacement length. The inch and metric figures conflict."
+    },
+    {
+      "id": "rain",
+      "type": "catalog",
+      "url": "https://www.servicechamp.com/INTERSHOP/static/WFS/HIGHLINE-AFTERMARKET-Site/-/HIGHLINE/en_US/SHW%20Brand%20Product%20Graphics/Rain-X/rain-x_2020%20application-guide.pdf#page=16",
+      "locator": "Rain-X 2020 blade application guide, Chevrolet Camaro 2002–00, 24 on both sides. The replacement application is a size check only."
+    },
+    {
+      "id": "alignment",
+      "type": "manual",
+      "url": "https://performanceworks1.com/PDF%20Files/wheel.alignment.specifications.%26.procedures.pdf#page=9",
+      "locator": "Mitchell, 2000 Chevrolet Camaro, ride heights F body, dimensions 1–4 with Fig. 3. Rocker panel, front turn signal and rear fascia gauges. Earlier model, gauge points must be identified before comparison."
+    },
+    {
+      "id": "desertFront",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_065253-91714.jpg?w=940",
+      "locator": "Right front. Hood edges, rib and light placement, front recesses and wipers parked at cowl. Pixel readings in photos.json."
+    },
+    {
+      "id": "desertSide",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_064801-91733.jpg?w=620",
+      "locator": "Left profile. Driver fuel flap, skin and rocker. Pixel readings in photos.json."
+    },
+    {
+      "id": "desertRear",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2024/03/2002_chevrolet_camaro-z28_20240312_065323-91750.jpg?w=620",
+      "locator": "Right rear. Antenna base, hatch, quarter belt sweep. Pixel readings in photos.json."
+    },
+    {
+      "id": "maroon8",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p8_l.jpg",
+      "locator": "Front elevation, M4907. Lights and opening. Exclude silver grille insert. Pixel readings in photos.json."
+    },
+    {
+      "id": "maroon4",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p4_l.jpg",
+      "locator": "Rear elevation, M4907. Lens partitions, high stop light and flattened exhaust outlets. Pixel readings in photos.json."
+    },
+    {
+      "id": "highFront",
+      "type": "photo",
+      "url": "https://bringatrailer.com/wp-content/uploads/2025/10/2002_chevrolet_camaro-z28_DSC_2997-copy-08761-scaled.jpg?w=620",
+      "locator": "Overhead oblique of earlier car after reported damage. Check only. Pixel readings in photos.json."
+    },
+    {
+      "id": "earlier",
+      "type": "manufacturer",
+      "url": "https://news.chevrolet.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1999-Chevrolet-Camaro.pdf#page=83",
+      "locator": "1999 Camaro, MVMA sheet 22, 1FP87. Mirror span on the earlier car used as a loose comparison separate from W103. No 2002 DG7 case dimensions established."
+    },
+    {
+      "id": "case",
+      "type": "photo",
+      "url": "https://www.camarocentral.com/1993_2002_Exterior_Rear_View_Door_Mirror_LH_p/exm-32.htm",
+      "locator": "EXM-32 left, rear face outline, sloping upper edge, base and rim. Compare with the full car. No optical specification or handed interchange inferred."
+    },
+    {
+      "id": "cowl",
+      "type": "photo",
+      "url": "https://www.dmautosales.com/galleria_images/613/613_p9_l.jpg",
+      "locator": "Open hood of M4907. Central and driver pivots, both parked arms extend toward passenger, exposed yokes and vent rows."
+    },
+    {
+      "id": "arms",
+      "type": "diagram",
+      "url": "https://www.chevypartsdeal.com/parts-list/1998-chevrolet-camaro/body-hardware/wiper-washer-components",
+      "locator": "Earlier car with the same service arm numbers, items 1–4 and cowl panels 9–10. Compare 2002 Wiper System/Windshield in exterior.json. Shape only."
+    },
+    {
+      "id": "mast",
+      "type": "catalog",
+      "url": "https://www.theantennasource.com/CHEVROLET/CAMARO/Camaro%201998-2002.html",
+      "locator": "1998–2002 Camaro, 6A, 31-inch fixed mast alternative. Use as a visual proxy only. Original mast, socket and base elevation require measurement."
+    },
+    {
+      "id": "heater",
+      "type": "photo",
+      "url": "https://www.camarocentral.com/1993_2002_Camaro_Back_Glass_and_Trunk_Deck_Lid_p/she-315.htm",
+      "locator": "SHE-315, horizontal rear glass defroster lines. Partial views establish direction only. Count, connections, line width and spacing estimated."
+    }
+  ],
+  "dimensions": [
+    {"id":"swissLength","feature":"Swiss 1CA613 overall length","value":4908,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"-6 mm relative to the US study. Comparison only."},
+    {"id":"swissWidth","feature":"Swiss 1CA613 overall width","value":1883,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"+2 mm relative to the US study. Comparison only."},
+    {"id":"swissHeight","feature":"Swiss 1CA613 height","value":1322,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"+22 mm relative to the US study. Comparison only."},
+    {"id":"swissWB","feature":"Swiss 1CA613 wheelbase","value":2566,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"Agrees with the US study value. Comparison only."},
+    {"id":"swissFrontTrack","feature":"Swiss 1CA613 front track","value":1542,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"Agrees with the US study value. Comparison only."},
+    {"id":"swissRearTrack","feature":"Swiss 1CA613 rear track","value":1540,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"Agrees with the US study value. Comparison only."},
+    {"id":"swissFrontOH","feature":"Swiss 1CA613 front overhang","value":1150,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"-6 mm relative to the US study. Comparison only."},
+    {"id":"swissRearOH","feature":"Swiss 1CA613 rear overhang","value":1192,"unit":"mm","status":"documented","sources":["chAxes","chType"],"critical":false,"note":"Agrees with the US study value. Comparison only."},
+    {"id":"damSpan","feature":"Lower air blade drawing width","value":1280,"unit":"mm","status":"estimated","sources":["airDam","damFold","damCar"],"critical":false,"note":"Visual envelope between the stepped outer pans. The catalog line lacks reference axes. No interchange conclusion."},
+    {"id":"damZ","feature":"Low edge of center blade above provisional road","value":128,"unit":"mm","status":"estimated","sources":["damCar","airDam","comparison99"],"critical":false,"note":"Estimate only. Earlier H102 and the provisional road plane may use different loads and tire radii."},
+    {"id":"panSlots","feature":"Visible vent slots per outer panel","value":5,"unit":"count","status":"estimated","sources":["wingL","wingR"],"critical":false,"note":"One transverse aperture with two split rows. Face shape, vent angles and thickness are estimates."},
+    {"id":"damFit","feature":"Air guide, wheelhouse and radiator support datums","value":null,"unit":"mm","status":"unknown","sources":["baffle","wingL","wingR","damFold"],"critical":true,"note":"No mounting holes, fasteners or mating locations validated."},
+    {"id":"glassL","feature":"Driver replacement glass width","value":6,"unit":"in","status":"documented","sources":["burcoL","supplyL"],"critical":false,"note":"Burco 2623 nominal. Inconsistent diagonal. Shape and production applicability estimated."},
+    {"id":"glassR","feature":"Passenger replacement glass width","value":6.625,"unit":"in","status":"documented","sources":["burcoR"],"critical":false,"note":"Use this nominal Burco 3522 figure as a drawing guide."},
+    {"id":"glassAltR","feature":"Alternate passenger glass width","value":6.5625,"unit":"in","status":"documented","sources":["substituteR"],"critical":false,"note":"K Source 90195. Preserve supplier difference without averaging."},
+    {"id":"glassH","feature":"Both replacement glasses, height","value":3.625,"unit":"in","status":"documented","sources":["burcoL","burcoR","substituteR"],"critical":false,"note":"Use as a local face-plane span. The original part tolerance is unknown."},
+    {"id":"glassDiagL","feature":"Driver replacement glass diagonal","value":7.125,"unit":"in","status":"documented","sources":["burcoL","supplyL"],"critical":false,"note":"Conflicting value. Do not constrain."},
+    {"id":"glassDiagR","feature":"Passenger replacement glass diagonal","value":7.5625,"unit":"in","status":"documented","sources":["burcoR"],"critical":false,"note":"Measuring procedure unknown. Do not constrain."},
+    {"id":"glassROC","feature":"Passenger side convex glass radius","value":null,"unit":"mm","status":"unknown","sources":["burcoR","substituteR"],"critical":true,"note":"Curvature direction only. A shallow bow is a visual estimate. There is no optical or compliance claim."},
+    {"id":"widthSeat99","feature":"W117 front seating reference body width","value":1855,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"openDoors99","feature":"W120 width with front doors open","value":4195,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"tumble99","feature":"W122 tumble-home","value":32,"unit":"deg","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"upper99","feature":"L123 cowl to deck length","value":2993,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"cowl99","feature":"H114 centerline cowl height","value":901,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"rockerF99","feature":"H112 rocker at front excluding flange","value":172,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"rockerR99","feature":"H111 rocker at rear wheel opening excluding flange","value":181,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"rake99","feature":"H122 windshield visible chord slope from vertical","value":68,"unit":"deg","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"hatch99","feature":"H121 backlight visible chord slope from vertical","value":73.5,"unit":"deg","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"dam99","feature":"Air dam ground clearance in H102 row","value":122.6,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"front99","feature":"H102 front bumper height","value":237,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"rear99","feature":"H104 rear bumper height","value":348,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"curbFront99","feature":"H103 front bumper at curb mass","value":251,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"curbRear99","feature":"H105 rear bumper at curb mass","value":371,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"diff99","feature":"H153 axle differential to ground","value":154,"unit":"mm","status":"documented","sources":["comparison99"],"critical":false,"note":"Comparison only, 1999 1FP87. Heights and clearances under stated EPA loading unless labeled curb. Do not use as 2002 installation coordinates."},
+    {"id":"windshieldHeight","feature":"DW01155 catalog height","value":44.2,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"windshieldWidth","feature":"DW01155 catalog width","value":64.9,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"backlightHeight","feature":"DB08265 heated catalog height","value":44.6,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"backlightWidth","feature":"DB08265 heated catalog width","value":65.8,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"doorHeight","feature":"DD08263/64 catalog height","value":23.1,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"doorWidth","feature":"DD08263/64 catalog width","value":46.9,"unit":"in","status":"documented","sources":["nags","usGlass"],"critical":false,"note":"Earlier listing shares the later catalog ID. Full glass size cannot be applied as a visible opening or mounting dimension."},
+    {"id":"lidAHeight","feature":"DR08754/55 catalog height","value":28.2,"unit":"in","status":"documented","sources":["nags"],"critical":false,"note":"Earlier model comparison only. No lock selection or interchange inferred."},
+    {"id":"lidAWidth","feature":"DR08754/55 catalog width","value":28.5,"unit":"in","status":"documented","sources":["nags"],"critical":false,"note":"Earlier model comparison only. No lock selection or interchange inferred."},
+    {"id":"lidBHeight","feature":"DR08762/63 dual locks catalog height","value":28.2,"unit":"in","status":"documented","sources":["nags"],"critical":false,"note":"Earlier model comparison only. No lock selection or interchange inferred."},
+    {"id":"lidBWidth","feature":"DR08762/63 dual locks catalog width","value":28.9,"unit":"in","status":"documented","sources":["nags"],"critical":false,"note":"Earlier model comparison only. No lock selection or interchange inferred."},
+    {"id":"cvWidth","feature":"CV1155 supplier width","value":1658,"unit":"mm","status":"documented","sources":["cv","cvCheck","glassSize"],"critical":false,"note":"Different code system, possible curvature difference."},
+    {"id":"cvHeight","feature":"CV1155 supplier height","value":1015,"unit":"mm","status":"documented","sources":["cv","cvCheck","glassSize"],"critical":false,"note":"Height conflicts with DW01155. Do not average."},
+    {"id":"blade","feature":"Wiper replacement nominal length","value":24,"unit":"in","status":"documented","sources":["manual","rain"],"critical":false,"note":"Use the independently repeated 24-inch size for both strips. Not the arm length or sweep radius."},
+    {"id":"bladeMetric","feature":"Wiper replacement printed metric length","value":60.1,"unit":"cm","status":"documented","sources":["manual"],"critical":false,"note":"Preserve the discrepancy."},
+    {"id":"mirrorSpan","feature":"Approximate width over mirrors","value":1995,"unit":"mm","status":"estimated","sources":["earlier","case"],"critical":false,"note":"Earlier car only. No installation, field of view or clearance result."},
+    {"id":"caseMount","feature":"DG7 mounting pattern and socket datums","value":null,"unit":"mm","status":"unknown","sources":["case"],"critical":true,"note":"Visible foot follows the estimated skin. Fasteners, base and actuators unresolved."},
+    {"id":"aerial","feature":"Fixed whip length reference","value":31,"unit":"in","status":"estimated","sources":["mast"],"critical":false,"note":"Aftermarket option. No inference about installed factory length. Exclude from the roof height check."},
+    {"id":"heaterRows","feature":"Displayed transverse defogger traces","value":17,"unit":"count","status":"estimated","sources":["heater"],"critical":false,"note":"Visual treatment only."},
+    {"id":"ride1","feature":"Forward rocker gauge for 2000","value":204,"unit":"mm","status":"documented","sources":["alignment"],"critical":false,"note":"Earlier model reference only. Do not apply to arbitrary edges or to loaded tire radius."},
+    {"id":"ride2","feature":"Rear rocker gauge for 2000","value":208,"unit":"mm","status":"documented","sources":["alignment"],"critical":false,"note":"Earlier model reference only. Do not apply to arbitrary edges or to loaded tire radius."},
+    {"id":"ride3","feature":"Front fascia gauge for 2000","value":443,"unit":"mm","status":"documented","sources":["alignment"],"critical":false,"note":"Earlier model reference only. Do not apply to arbitrary edges or to loaded tire radius."},
+    {"id":"ride4","feature":"Rear fascia gauge for 2000","value":367,"unit":"mm","status":"documented","sources":["alignment"],"critical":false,"note":"Earlier model reference only. Do not apply to arbitrary edges or to loaded tire radius."},
+    {"id":"glue","feature":"Window bonding land at aperture","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"No adhesive, pinch weld or opening depth established."},
+    {"id":"hinges","feature":"Door hinge and latch coordinates","value":null,"unit":"mm","status":"unknown","sources":[],"critical":true,"note":"Closed surfaces only, no motion or travel test."},
+    {"id":"drive","feature":"Wiper pivot distance","value":null,"unit":"mm","status":"unknown","sources":["cowl","arms"],"critical":true,"note":"Arms and park angles use visual references only. No linkage, mount or sweep clearance."}
+  ],
+  "checks": [
+    {
+      "name": "Market and year transfer",
+      "outcome": "unresolved",
+      "note": "Swiss LS1 1FP87 1150 + 2566 + 1192 = 4908 mm. The wheelbase, both tracks and the earlier US rear overhang agree. The 6 mm overall length difference is all in the front overhang comparison. Do not import foreign-market bumper or height values or infer a specific cause."
+    },
+    {
+      "name": "DG7 glass supplier and diagonals",
+      "outcome": "unresolved",
+      "note": "The diagonal of even a rectangular 6 by 3.625 in box is only about 7.01 in, below the claimed flat-glass diagonal of 7.125 in. The right listings differ by 1/16 in on width. Size the study inserts by the nominal face spans of one supplier and keep both case placements provisional."
+    },
+    {
+      "name": "Loaded heights and openings",
+      "outcome": "unresolved",
+      "note": "The earlier 1999 H102 row and the curb mass H103 row have different loading. The 2000 ride-height check uses its own gauge locations. Neither table locates the painted bumper lip for a 2002 Z28. DLO denotes the visible daylight opening, independent of glass blank bounds."
+    },
+    {
+      "name": "Replacement windshield dimensions",
+      "outcome": "unresolved",
+      "note": "The NAGS values convert to 1122.68 × 1648.46 mm. Compared to CV1155 the first dimension differs by 107.68 mm and the second by 9.54 mm. Neither source identifies registration points on this car."
+    },
+    {
+      "name": "Owner's manual wiper units",
+      "outcome": "fail",
+      "note": "24 inches is 609.6 mm. The 60.1 cm figure is 8.6 mm shorter. A second supplier agrees with the nominal inch application for both blades."
+    },
+    {
+      "name": "Installed body check",
+      "outcome": "unresolved",
+      "note": "Review projections on the separate auction car. Different lenses, loads, trim and registration errors affect apparent agreement. No measured hardpoints."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Public catalog and photo study. Symmetry, camera models, sheet shapes, corner radii, seals, lens relief, trim and all concealed returns are estimates. Service coverage does not identify any donor's installed parts. No spot measurements, production tolerances or physical fit checks."
+}

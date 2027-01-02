@@ -1,0 +1,290 @@
+{
+  "scope": "US 2002 Chevrolet Camaro Z28 F87 coupe, smooth hood, low spoiler, CC1, C49, DG7, fog lamps. Status is service reference only. No part is claimed as measured or installed. Mirror trim, glass boundaries, fasteners, hinges, brackets and vehicle placement need separate review.",
+  "exclusions": "Exclude SS hood and spoiler, Z4C, export, convertible and Sport Appearance Package. Do not transfer left/right, paint, roof trim, heating grid, mechanical clearances, lamp internals or electrical hardware without checking the precise application.",
+  "reference": "For each row see the named GM parts diagram, the item number(s), description and option. L = driver, R = passenger. Reuse is a candidate pool for one editable exterior design per part. No extra vehicle assignments. Omitted applications and replacement histories are unresolved.",
+  "diagrams": {
+    "radiator": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/cooling_system_grille_oil_system/radiator_mounting_related_parts.html",
+    "sheet": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/front_end_sheet_metal_heater/sheet_metal_front_end.html",
+    "door": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/sheet_metal_body_door_roof.html",
+    "front": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/frames_springs_shocks_bumpers_fascias/bumper_front.html",
+    "trim": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/moldings_body.html",
+    "quarter": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/sheet_metal_body_rr_quarter_liftgate.html",
+    "bumper": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/frames_springs_shocks_bumpers_fascias/bumper_rear.html",
+    "tail": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/starter_generator_ignition_electrical_lamps/lamps_rear.html",
+    "lift": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/liftgate_hardware.html",
+    "lamps": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/starter_generator_ignition_electrical_lamps/lamps_front.html",
+    "hardware": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/door_hardware_front.html",
+    "wiper": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/wiper_system_windshield.html",
+    "mirror": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/mirror_rear_view.html",
+    "screen": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/windshield_wiper_mirrors_instrument_panel_console_doors/windshield_trim_hardware.html",
+    "top": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/body_moldings_sheet_metal_rear_compartment_hardware_roof_hardware/roof_lift_off_panel.html",
+    "exhaust": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/fuel_system_exhaust_emission_system/exhaust_system.html",
+    "antenna": "https://www.gmpartsgiant.com/oem-2002-chevrolet-camaro-antenna.html"
+  },
+  "appearance": {
+    "grille": {
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-front-grille-10280356",
+      "locator": "10280356, front and reverse views. Six apertures, dividers and central inscription. The mounting tabs are outside the visible study."
+    },
+    "headlight": {
+      "url": "https://www.gmpartsgiant.com/parts/gm-headlamp-16525314.html",
+      "locator": "16525314 right, rear view for housing arrangement. Front appearance from full-car images. No bulb focal location or adjuster geometry."
+    },
+    "marks": {
+      "url": "https://www.hawksmotorsports.com/1993-2002-camaro-z28-emblem-set-complete-new-reproduction-hawks-restoration-parts/",
+      "locator": "Reproduction set, fender lettering versus rear bowtie and Z28. No placement template, trim dimensions or original part verification."
+    },
+    "tailL": {
+      "url": "https://www.camarocentral.com/1997_2002_Camaro_Left_Hand_Tail_Light_Assembly_p/lig-111.htm",
+      "locator": "Used left lens, listing 16523691. Compare fields and outline only. Do not substitute that marking for the GM assembly number."
+    },
+    "tailR": {
+      "url": "https://www.camarocentral.com/1997_2002_Tail_Light_Assembly_RH_Original_GM_p/lig-112.htm",
+      "locator": "Used right lens, listing 16523692. Same identification caveat. Photos in body.json establish the installed orientation."
+    }
+  },
+  "rows": [
+    {"item":"lowerDeflector","source":"radiator","number":"10229657","note":"Lower radiator air deflector. Distinct from baffle 10242723 or 10242724, which depend on equipment."},
+    {"item":"outerDeflectors","source":"radiator","L":"10297291","R":"10297290","note":"Slotted lower outer fascia deflectors. Shared form only, retain separate part identities and unresolved clips."},
+    {"item":"windshield","source":"screen","number":"10310333","note":"F. 10310334 is A26 export."},
+    {"item":"reveal","source":"screen","number":"10313067","note":"F87 CC1. Fixed-roof and convertible moldings differ."},
+    {"item":"top","source":"top","L":"10313015","R":"10313014","note":"CC1, domestic lift-off window. Exclude export 10313016 and 10313017."},
+    {"item":"band","source":"door","number":"10254708","note":"Paintable rear roof panel. Surface finish from reference car."},
+    {"item":"sideGlass","source":"hardware","L":"10426522","R":"10426521","note":"Exclude A26 export 10426523 and 10426524."},
+    {"item":"hatch","source":"lift","number":"10277011","note":"C49 heated. Exclude unheated 10277010 and export 10277012."},
+    {"item":"arm","source":"wiper","L":"22154388","R":"22154389","note":"Distinct parked arms. Linkage not modeled."},
+    {"item":"blade","source":"wiper","number":"22143969","note":"Both arms. Replacement length, unknown installed supplier."},
+    {"item":"mirror","source":"mirror","L":"10279358","R":"10279357","note":"DG7 paint-to-match. No D35 or export DD9. Optical curvature unknown."},
+    {"item":"handle","source":"hardware","L":"16628415","R":"16628414","note":"Paint-to-match outer handles."},
+    {"item":"door","source":"door","L":"10250651","R":"10250650","note":"Outer skins only. Exclude complete door 10274372 / 10274371."},
+    {"item":"fender","source":"sheet","L":"10419546","R":"10419545","note":"Front fender without inner attachments."},
+    {"item":"hood","source":"sheet","number":"10438613","note":"Smooth panel, selected by exclusion. Verify stamping and application before transfer."},
+    {"item":"quarter","source":"quarter","L":"12369981","R":"12512748","note":"Left service panel lists valve 10281903. Fuel flap on left only."},
+    {"item":"fuel","source":"quarter","number":"10284454","note":"Left-hand filler door."},
+    {"item":"spoiler","source":"quarter","number":"10253518","note":"Low wing. Do not infer brackets or install hardware."},
+    {"item":"deck","source":"lift","number":"10317388","note":"Lift-window outer only."},
+    {"item":"fascia","source":"front","number":"12335525","note":"Primed service part, section excluding reinforcement."},
+    {"item":"grille","source":"front","number":"10280356","note":"Black CAMARO grille. Exclude stainless insert."},
+    {"item":"headlight","source":"lamps","L":"16525313","R":"16525314","note":"Domestic. Exclude T72 16525319 / 16525320."},
+    {"item":"parking","source":"lamps","L":"5978551","R":"5978552","note":"Front park and turn, not a fog lamp."},
+    {"item":"fog","source":"lamps","L":"10280986","R":"10280985","note":"Optional front fog pair."},
+    {"item":"bumper","source":"bumper","number":"12335527","note":"Assume excluding VL5. Alternative 12335528. Confirm before transfer."},
+    {"item":"tail","source":"tail","L":"5977791","R":"5977792","note":"Lens appearance from photos, circuit and T90 wiring unresolved."},
+    {"item":"marker","source":"tail","L":"5976009","R":"5976010","note":"Rear side only."},
+    {"item":"stop","source":"tail","number":"19179357","note":"Standard high stop, exclude 12369969 LED WU8."},
+    {"item":"finish","source":"tail","number":"10262039","note":"Rear lettering panel."},
+    {"item":"noseMark","source":"front","number":"10193494","note":"Front fascia emblem."},
+    {"item":"fenderMark","source":"trim","number":"10139552","note":"Black Z28 lettering on both front fenders."},
+    {"item":"tailMark","source":"trim","number":"10154591","note":"Black and red rear badge, right only."},
+    {"item":"fenderStrip","source":"trim","L":"88892067","R":"88892066","note":"Replacement molding, paint to match."},
+    {"item":"doorStrip","source":"trim","number":"88892065","note":"Two per car, paint to match."},
+    {"item":"quarterStrip","source":"trim","L":"88892069","R":"88892068","note":"Replacement molding, paint to match."},
+    {"item":"outlets","source":"exhaust","number":"10414653","note":"F(LS1)(EXC WU8) muffler and dual pipes. Exclude 10436321. Only the visible ends are depicted from M4907 p4."},
+    {"item":"mast","source":"antenna","number":"15264469","note":"Fixed service replacement. Assume U73, exclude power option U75. See owner's manual printed 3-19 and body.json for the separate length proxy."}
+  ],
+  "reuse": {
+    "10229657": {
+      "years": [1993, 2002],
+      "models": ["Camaro", "Firebird"],
+      "source": "https://www.gmpartsgiant.com/parts/gm-deflector-10229657.html",
+      "condition": "Lower blade only. Verify the host baffle and support separately."
+    },
+    "10297291": {
+      "years": [1998, 2002],
+      "models": ["Camaro", "Firebird"],
+      "source": "https://www.gmpartsgiant.com/parts/gm-deflector-10297291.html",
+      "condition": "Driver side. Common service range only. Camaro listing also covers 1993–1997."
+    },
+    "10297290": {
+      "years": [1998, 2002],
+      "models": ["Camaro", "Firebird"],
+      "source": "https://www.gmpartsgiant.com/parts/gm-deflector-10297290.html",
+      "condition": "Passenger side. Common service range only. Camaro listing also covers 1993–1997."
+    },
+    "10250650": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-panel-asm-10250650.html",
+      "condition": "Right door outer only"
+    },
+    "10250651": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-panel-frt-10250651.html",
+      "condition": "Left door outer only"
+    },
+    "10253518": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-spoiler-a-10253518.html",
+      "condition": "Standard low spoiler, require the same option"
+    },
+    "10254708": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-panel-rf-10254708.html",
+      "condition": "Rear roof panel on two-door coupe"
+    },
+    "10277011": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-window-10277011.html",
+      "condition": "F87 with C49. Exclude A26."
+    },
+    "10310333": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-windshield-10310333.html",
+      "condition": "Domestic glass. Exclude A26. Separate CC1 molding.",
+      "replaces": [
+        "10238528"
+      ]
+    },
+    "10313014": {
+      "years": [
+        1995,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-window-10313014.html",
+      "condition": "CC1 right, exclude A26 export",
+      "replaces": [
+        "10272954",
+        "10285015",
+        "10409989",
+        "10429585",
+        "10428369"
+      ]
+    },
+    "10313015": {
+      "years": [
+        1995,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-window-10313015.html",
+      "condition": "CC1 left, exclude A26 export",
+      "replaces": [
+        "10428370",
+        "10285016",
+        "10429586",
+        "10409990"
+      ]
+    },
+    "10313067": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-molding-10313067.html",
+      "condition": "F87 with CC1 only"
+    },
+    "10317388": {
+      "years": [
+        1993,
+        2002
+      ],
+      "models": [
+        "Camaro"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-panel-10317388.html",
+      "condition": "Lift window panel, coupe"
+    },
+    "10438613": {
+      "years": [
+        1998,
+        2002
+      ],
+      "models": [
+        "Camaro"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-hood-10438613.html",
+      "condition": "Smooth hood only. Exclude 12369963 with SS cowl.",
+      "replaces": [
+        "10269571"
+      ]
+    },
+    "22143969": {
+      "years": [
+        1998,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-blade-22143969.html",
+      "condition": "Blade only, both sides",
+      "replaces": [
+        "22144207"
+      ]
+    },
+    "22154388": {
+      "years": [
+        1998,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-arm-wsw-22154388.html",
+      "condition": "Left arm only"
+    },
+    "22154389": {
+      "years": [
+        1998,
+        2002
+      ],
+      "models": [
+        "Camaro",
+        "Firebird"
+      ],
+      "source": "https://www.gmpartsgiant.com/parts/gm-arm-wsw-22154389.html",
+      "condition": "Right arm only"
+    }
+  }
+}

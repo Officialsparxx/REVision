@@ -1,0 +1,229 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe",
+    "engine": "LS1",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "FE2 suspension datums, rear jounce bumper and stabilizer link",
+    "number": "10164173 / 10221779",
+    "manufacturer": "General Motors",
+    "side": "Two rear bumper locations. Two front and two rear end links. No handedness assumed for adjacent pieces.",
+    "revision": "2002 F87 Z28 LS1 MM6, FE2, 245/50ZR16 QFZ all-season, non-SS. GU6 G80 rear without NW9. Exclude convertible and optional 17-inch packages."
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Millimetres. Rear stop X across, Y along the long edge, Z up from the local rail-side face. Link positive Z up the bolt toward the head. Vehicle Z and D service gauges are vertical differences only.",
+  "scope": "Isolated local references. Share the FE2 link callout at front and rear. Use only the matching bumper. Formed contours, bushings, mounting eyes and the interior of the foam are visual studies. No kinematics or validation of bolt spacing, torque, hardware, preload, axle position or load path.",
+  "evidence": [
+    {
+      "id": "kit",
+      "type": "manufacturer",
+      "url": "https://manuals.plus/m/57e4c84ec6d2b1ab8b087c99ba51dcf482488247814e2da1af1a5b51e3259004.pdf#page=12",
+      "locator": "Chevrolet 2002 Camaro Restoration Kit. Chassis/Suspension, Z28 bar diameters and construction. MM6 final drive in the preceding powertrain table."
+    },
+    {
+      "id": "rpo",
+      "type": "manual",
+      "url": "https://gm.saturn.team/Chevrolet/Camaro/2002/15/99/1884/47866",
+      "locator": "2002 Camaro and Firebird RPO definitions FE2, F41, QFZ, QLC, GU6 and G80. Decode only, no individual vehicle record."
+    },
+    {
+      "id": "trim",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Alignment/Ride%2FTrim%20Height%20Specifications/",
+      "locator": "2002 VIN G service table 521619949, FE2 with 245-50 tire. Keep the 235-55 and F41 rows separate."
+    },
+    {
+      "id": "procedure",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Alignment/Service%20and%20Repair/Trim%20Height%20Inspection/",
+      "locator": "2002 VIN G, front Z and rear D. Mean of opposite settling directions, vertical, level, fuel equivalent to full, normal inflation, spare only in luggage area, closed hood and doors. Service band within 13 mm."
+    },
+    {
+      "id": "frontDatum",
+      "type": "diagram",
+      "url": "https://charm.li/images/DM15Q313/gm130/520360132/",
+      "locator": "Z arrow 4 between inner pivot axis 3 and lower joint reference 5. No scale assumed."
+    },
+    {
+      "id": "rearDatum",
+      "type": "diagram",
+      "url": "https://charm.li/images/DM15Q313/gm130/520361587/",
+      "locator": "D at the rear axle between bracket lower surface and tube crown. Excludes foam tip."
+    },
+    {
+      "id": "front",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/front_suspension_steering/suspension_front.html",
+      "locator": "F(87)(FE2) 26025316. Exclude F41 26025315 and FE4 or convertible FE2 26032907. Link 10221779, bolt 10018984 and nut 15571396."
+    },
+    {
+      "id": "rear",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/frames_springs_shocks_bumpers_fascias/suspension_rear.html",
+      "locator": "FE2 shaft 10164174, links 10221779 with main bolt 10018984 and nut 15571396. Rear jounce 10164173 for QFZ or QLC. Exclude QFK. Manual outer torque arm bracket 10252375."
+    },
+    {
+      "id": "axle",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts-list/2002-chevrolet-camaro/brakes_rear_axle_propeller_shaft_wheels_tires/axle_assembly_rear.html",
+      "locator": "GU6 ring and pinion 12471191, G80 GU6 J65 case 12471371, cover 12471370 and gasket 26016661. Do not assume GT or aftermarket housings."
+    },
+    {
+      "id": "bumper",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/gm-genuine-parts-rear-suspension-jounce-bumper-10164173",
+      "locator": "10164173, PRODUCT specification fields length, width and height. Same values appear under package. Treat only as nominal envelope guides. Check their order independently."
+    },
+    {
+      "id": "stopTop",
+      "type": "photo",
+      "url": "https://ecommerce-assets.ext.gm.com/assets/products/images/10164173_Alternate1.jpg?impolicy=resize_image_for_grid_640",
+      "locator": "GM alternate face. Insert rings, broad relief, returns and five small recesses. No identification of the internal reinforcement."
+    },
+    {
+      "id": "stopSide",
+      "type": "photo",
+      "url": "https://ecommerce-assets.ext.gm.com/assets/products/images/10164173_Primary.jpg?impolicy=resize_image_for_grid_640",
+      "locator": "GM primary view of molded crown, clipped ends and openings."
+    },
+    {
+      "id": "stopCheck",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/resources/encry/actual-picture/gpg/large/dc09911dea384342a39cdbeb9c63e23f/2c5605036d029cc0d6eafea37e61680b.jpg",
+      "locator": "GMPartsGiant 10164173 image 2, 400 by 300. Approximate 352 px span, 258 px eye pitch, 24 px opening. Relative estimates only."
+    },
+    {
+      "id": "stopAngle",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/resources/encry/actual-picture/gpg/large/dc09911dea384342a39cdbeb9c63e23f/7322acea40b81ae71471e16ea0dd9cca.jpg",
+      "locator": "GMPartsGiant 10164173 image 1. Center face and two bevels taper toward the contact surface."
+    },
+    {
+      "id": "stopTest",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/suspension-brakes/1956103-rear-bump-stops-they-matter.html",
+      "locator": "LS1Tech, Rear bump stops. They matter. First post, uncompressed height by tape, OE-style foam excluding SS/WS6. No precise part ID, calibration or traceable error reported."
+    },
+    {
+      "id": "stopAlt",
+      "type": "catalog",
+      "url": "https://www.jegs.com/i/umi-performance-236-2056-rear-bump-stops-for-1982-2002-chevy-camaro-pontiac-firebird",
+      "locator": "UMI 2056 replacement rubber. 4.160 in mounting spacing and 1.950 in high. Separate item, useful as a discrepancy check only."
+    },
+    {
+      "id": "link",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/gm-link-asm-10221779.html",
+      "locator": "10221779 listed for 1993–2002 Camaro and Firebird. Photos conflict with one another. Ignore the dimensions of the packaged item."
+    },
+    {
+      "id": "linkView",
+      "type": "photo",
+      "url": "https://www.gmpartsgiant.com/resources/encry/actual-picture/gpg/large/6a0630a64ca825e99de35fbcab45bf77/c8f6aa6716180277b1ae20742ae51a49.jpg",
+      "locator": "Image 2. Visible four black insulators with cupped ends, metallic sleeve. Image 1 differs, images 3–4 appear to show unrelated aftermarket kits. Shape reference only."
+    },
+    {
+      "id": "linkField",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/suspension-brakes/1650957-correct-endlink-length-energy-suspension.html",
+      "locator": "2000 Trans Am LS1 manual, same reported bar diameters. Poster reports approximately 2.5 inches for rear sleeve including captive washer surfaces. No part identity check."
+    },
+    {
+      "id": "linkAlt",
+      "type": "catalog",
+      "url": "https://dtautoparts.com/product/delphi-tc2592-suspension-stabilizer-bar-link-kit",
+      "locator": "TC2592 Item Specifics. Broad replacement, including both axle positions for 2002 Camaro. 190.6 mm bolt disagrees with the GM kit. Use sleeve and bushing sizes as context only."
+    },
+    {
+      "id": "tube",
+      "type": "report",
+      "url": "https://ls1tech.com/forums/gears-axles/1946273-stock-10-axle-tune-diameter.html",
+      "locator": "LS1Tech, Stock 10 axle tune diameter, reply for 98–02 7.5/7.625 F-body. Single 2-9/16 in claim, no dimension trace. No transfer to larger axles."
+    }
+  ],
+  "dimensions": [
+    {"id":"cupGauge","feature":"Study cup axial gauge","value":1.45,"unit":"mm","status":"estimated","sources":["linkView"],"critical":true,"note":"Visual forming thickness. Subtract two from the approximate cup-to-cup dimension for an isolated center tube."},
+    {"id":"cupWidth","feature":"Study cup outside diameter","value":35,"unit":"mm","status":"estimated","sources":["linkView","linkAlt"],"critical":true,"note":"Estimated rim outside the bushing profile."},
+    {"id":"studyGap","feature":"Space left between insulators in the loose comparison","value":6,"unit":"mm","status":"estimated","sources":["linkView"],"critical":false,"note":"Drawing convention only. No host plate or bar thickness inferred."},
+    {"id":"shoulderLength","feature":"Provisional bumper shoulder length","value":91,"unit":"mm","status":"estimated","sources":["stopCheck","stopAngle"],"critical":false,"note":"About 230 of 352 visible horizontal pixels across the 140.5 mm span."},
+    {"id":"tipLength","feature":"Provisional contact face length","value":31,"unit":"mm","status":"estimated","sources":["stopCheck","stopAngle"],"critical":false,"note":"About 78 pixels between the two corner rounds. Perspective unknown."},
+    {"id":"stopTerminal","feature":"Transverse length of the contact face","value":16,"unit":"mm","status":"estimated","sources":["stopSide","stopAngle"],"critical":false,"note":"Visual guide for the end taper."},
+    {"id":"recessDepth","feature":"Upper pocket depth","value":14,"unit":"mm","status":"estimated","sources":["stopTop"],"critical":true,"note":"Depth, draft, blind dimple structure and reinforcement all unresolved."},
+    {"id":"frontZ","feature":"Front trim gauge Z","value":37,"unit":"mm","status":"documented","sources":["trim","procedure","frontDatum"],"critical":true,"note":"Pivot bolt axis down to the lower outboard ball-joint corner. Service inspection allowance ±13 mm applies to the settled average only."},
+    {"id":"rearD","feature":"Rear trim gauge D","value":125,"unit":"mm","status":"documented","sources":["trim","procedure","rearDatum"],"critical":true,"note":"Underside of bracket to crown of tube. The ±13 mm service allowance is not a part tolerance."},
+    {"id":"allowed","feature":"Trim inspection deviation","value":13,"unit":"mm","status":"documented","sources":["procedure"],"critical":true,"note":"Only under the stated settling and loading procedure. No production tolerance or measurement uncertainty is known."},
+    {"id":"frontBar","feature":"Front hollow stabilizer OD","value":30,"unit":"mm","status":"documented","sources":["kit","front"],"critical":true,"note":"26025316. F87 FE2. The service chart distinguishes body and suspension variants."},
+    {"id":"wall","feature":"Front stabilizer wall thickness","value":null,"unit":"mm","status":"unknown","sources":["kit"],"critical":true,"note":"No stiffness inferred."},
+    {"id":"rearBar","feature":"Rear solid stabilizer OD","value":19,"unit":"mm","status":"documented","sources":["kit","rear"],"critical":true,"note":"10164174. No bar center path claimed."},
+    {"id":"ring","feature":"GU6 gear designation","value":7.625,"unit":"in","status":"documented","sources":["axle"],"critical":true,"note":"12471191. Nominal family designation, no tooth form inferred."},
+    {"id":"tubeOD","feature":"Tentative axle tube OD","value":2.5625,"unit":"in","status":"estimated","sources":["tube"],"critical":true,"note":"2-9/16 in reported online. Exact fractional transcription only. Confirm with the correct 10-bolt assembly."},
+    {"id":"tubeReference","feature":"Axle tube crown above the half-shaft center","value":null,"unit":"mm","status":"unknown","sources":["rearDatum","tube"],"critical":true,"note":"Only the concentric tube hypothesis connects the D gauge to the hub origin."},
+    {"id":"stopLength","feature":"10164173 product length","value":140.5,"unit":"mm","status":"documented","sources":["bumper","stopTop","stopCheck"],"critical":true,"note":"Overall extent including the returned ends. Provisional axis mapping."},
+    {"id":"stopWidth","feature":"10164173 product width","value":44,"unit":"mm","status":"documented","sources":["bumper","stopSide"],"critical":true,"note":"Modeled across the rail. Check against a plan view with a scale."},
+    {"id":"stopHeight","feature":"10164173 product height","value":66,"unit":"mm","status":"documented","sources":["bumper","stopTest"],"critical":true,"note":"Uncompressed. Model extends down from the top surface. Exact relationship between bracket gauge and that surface unknown."},
+    {"id":"stopIndependent","feature":"Reported free foam stop height","value":2.625,"unit":"in","status":"estimated","sources":["stopTest"],"critical":false,"note":"Original report 2-5/8 in. No known uncertainty or part revision. Independent orientation check."},
+    {"id":"umiHeight","feature":"2056 replacement height","value":1.95,"unit":"in","status":"documented","sources":["stopAlt"],"critical":false,"note":"Different material and profile. Do not apply to 10164173."},
+    {"id":"umiPitch","feature":"2056 replacement eye spacing","value":4.16,"unit":"in","status":"documented","sources":["stopAlt"],"critical":true,"note":"4.160 in in the listing. Not a stock pitch."},
+    {"id":"stopPitch","feature":"Study eye spacing","value":104,"unit":"mm","status":"estimated","sources":["stopCheck","stopSide","bumper"],"critical":true,"note":"Photo 2 ratio implies about 103 mm. GM primary projected spacing suggests about 104 mm. No correction for lens distortion. Check against 2056 separately."},
+    {"id":"stopBore","feature":"Study eye bore","value":9.5,"unit":"mm","status":"estimated","sources":["stopCheck","stopSide"],"critical":true,"note":"Apparent diameter/length times catalog span. No thread, bolt or clearance specified."},
+    {"id":"stopInsert","feature":"Visible insert OD","value":21,"unit":"mm","status":"estimated","sources":["stopTop","stopSide"],"critical":true,"note":"Annular land proxy. Internal continuity and material unknown."},
+    {"id":"seatDepth","feature":"Study mounting land depth","value":6,"unit":"mm","status":"estimated","sources":["stopSide","stopTop"],"critical":true,"note":"Thickness used only in local CAD. No vehicle installation depends on it."},
+    {"id":"stopMount","feature":"Transverse mounting station on body","value":null,"unit":"mm","status":"unknown","sources":["rearDatum"],"critical":true,"note":"Offset from car center and axle center unverified."},
+    {"id":"linkSize","feature":"10018984 nominal thread major diameter","value":8,"unit":"mm","status":"documented","sources":["front","rear"],"critical":true,"note":"Only the nominal shank envelope is drawn."},
+    {"id":"linkPitch","feature":"10018984 nominal pitch","value":1.25,"unit":"mm","status":"documented","sources":["front","rear"],"critical":true,"note":"15571396 matches the designation only. No engagement modeled."},
+    {"id":"linkLength","feature":"10018984 nominal bolt length","value":180,"unit":"mm","status":"documented","sources":["front","rear"],"critical":true,"note":"Use the under-head length convention only. No thread length inferred."},
+    {"id":"headFlats","feature":"10018984 head wrench size","value":null,"unit":"mm","status":"unknown","sources":["front","rear"],"critical":true,"note":"Do not use the Delphi tool size or a generic M8 screw."},
+    {"id":"spacerGuide","feature":"Approximate spacer including integral cups","value":2.5,"unit":"in","status":"estimated","sources":["linkField","linkView"],"critical":true,"note":"Earlier Firebird report. A nominal 63.5 mm construction span only."},
+    {"id":"alternateLink","feature":"Delphi bolt length","value":190.6,"unit":"mm","status":"documented","sources":["linkAlt"],"critical":true,"note":"Conflicts with the stock bolt callout. No direct substitution."},
+    {"id":"alternateTube","feature":"Delphi sleeve length","value":61,"unit":"mm","status":"documented","sources":["linkAlt"],"critical":true,"note":"Ends may be defined differently from the integral original."},
+    {"id":"alternateSleeveOD","feature":"Delphi sleeve outside diameter","value":13,"unit":"mm","status":"documented","sources":["linkAlt"],"critical":true,"note":"Replacement comparison."},
+    {"id":"alternateOuter","feature":"Delphi bushing diameter","value":31,"unit":"mm","status":"documented","sources":["linkAlt"],"critical":true,"note":"Replacement comparison."},
+    {"id":"alternateInner","feature":"Delphi bushing bore","value":10,"unit":"mm","status":"documented","sources":["linkAlt"],"critical":true,"note":"Replacement comparison."},
+    {"id":"linkTubeOD","feature":"Study sleeve outside diameter","value":13,"unit":"mm","status":"estimated","sources":["linkAlt","linkView"],"critical":true,"note":"Visual estimate guided by replacement dimensions. Confirm sleeve wall separately."},
+    {"id":"linkBore","feature":"Study sleeve and cup bore","value":9,"unit":"mm","status":"estimated","sources":["linkView","linkAlt"],"critical":true,"note":"Open nominal envelope. No fit inferred."},
+    {"id":"bushOD","feature":"Study insulator outer diameter","value":31,"unit":"mm","status":"estimated","sources":["linkAlt","linkView"],"critical":true,"note":"Provisional 10221801 profile. Do not claim replacement identification."},
+    {"id":"bushID","feature":"Study insulator bore","value":10,"unit":"mm","status":"estimated","sources":["linkAlt","linkView"],"critical":true,"note":"Selected as a guide only."},
+    {"id":"bushDepth","feature":"Uncompressed study insulator height","value":20,"unit":"mm","status":"estimated","sources":["linkView","linkField"],"critical":true,"note":"Estimated proportion of the sleeve in a service listing image. No room for installation verified."},
+    {"id":"bushLoad","feature":"Compression of the four installed insulators","value":null,"unit":"mm","status":"unknown","sources":["link"],"critical":true,"note":"No preload or installed pin length available."},
+    {"id":"linkPose","feature":"End link positions relative to either axle","value":null,"unit":"mm","status":"unknown","sources":["front","rear"],"critical":true,"note":"Service identity does not establish the two ends of any link. Keep all four poses open."}
+  ],
+  "checks": [
+    {
+      "name": "Option scope",
+      "outcome": "unresolved",
+      "note": "FE2 by coupe 30 mm shaft match and the 245-50 service row. QFZ inferred from standard all-season fitment, GU6 from the 3.42 manual ratio. Check RPO individually for any vehicle selection."
+    },
+    {
+      "name": "Free height check",
+      "outcome": "unresolved",
+      "note": "The independent earlier-style foam report gives 66.675 mm. The difference from the product height is 0.675 mm. No tolerance, tire package or matching lot confirmed."
+    },
+    {
+      "name": "Eye pattern",
+      "outcome": "unresolved",
+      "note": "Visual pitch and UMI mounting spacing differ. Confirm at the two holes of GM 10164173 and the matching body rail. No factory hardware reconstructed."
+    },
+    {
+      "name": "End link",
+      "outcome": "unresolved",
+      "note": "Shared catalog kit on both axles. Delphi bolt is longer by 10.6 mm. No head assumption, nut geometry, stock sleeve verification or loaded link stack."
+    },
+    {
+      "name": "Vehicle checks",
+      "outcome": "unresolved",
+      "note": "Full fuel, tire inflation, settling and body poses remain unknown. The ±13 mm inspection range belongs to the service procedure, separate from model error or component tolerances."
+    }
+  ],
+  "credit": {
+    "public": false,
+    "handle": ""
+  },
+  "limitations": "Only nominal guides and off-car component studies. Earlier or replacement dimensions are labeled. No verified axle housing cross section, load-deflection behavior, mounting holes, shock or spring seat locations or clearance result."
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "chassis-atlas-evidence/1",
+  "vehicle": {
+    "year": 2002,
+    "market": "US",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "trim": "Z28 coupe, fourth generation, rear drive, without SS",
+    "engine": "LS1 VIN G",
+    "transmission": "MM6 T56"
+  },
+  "part": {
+    "name": "Front vented replacement brake disc",
+    "number": "BR55034",
+    "manufacturer": "Unknown, AllRotors catalog reference",
+    "side": "Both fronts, one design",
+    "revision": "Comparison with GM 18060640 and its discontinued service successor 19202731"
+  },
+  "purpose": "interface",
+  "method": "parametric",
+  "datum": "Center of the wheel contact face at Z = 0 mm. +Z points outboard. The first clearance hole is on +Y by convention. Installed position and clocking are unknown.",
+  "scope": "Local replacement comparison only. Catalog overlap covers the 1998–2002 Camaro and Firebird and 1997–99 Riviera. Check each application and option before use. No vehicle receives this model automatically.",
+  "evidence": [
+    {
+      "id": "catalog",
+      "type": "catalog",
+      "url": "https://www.allrotors.com/part-1222-BR55034",
+      "locator": "BR55034 product description, Part Specifications in mm, OE 18060640, Raybestos 56641 and vehicle list. The VIN qualifier has no stated application here."
+    },
+    {
+      "id": "photo",
+      "type": "photo",
+      "url": "https://www.allrotors.com/part-1222-BR55034",
+      "locator": "Product thumbnail above the BR55034 listing. General disc and hat reference only. Exact casting, depth and internal vanes cannot be established from this picture."
+    },
+    {
+      "id": "gm",
+      "type": "diagram",
+      "url": "https://www.gmpartsgiant.com/parts/gm-rotor-19202731.html",
+      "locator": "19202731 illustration and two product photos, Replaces, quantity two and Vehicle Fitment for Camaro and Riviera. Exclude the unspecified item dimensions."
+    },
+    {
+      "id": "pontiac",
+      "type": "catalog",
+      "url": "https://www.gmpartsgiant.com/parts/pontiac-rotor~19202731.html",
+      "locator": "Vehicle Fitment for Firebird, 1998–2002, 3.8 L and 5.7 L."
+    },
+    {
+      "id": "pronto",
+      "type": "catalog",
+      "url": "https://www.finditparts.com/products/6958709/pronto-rotor-br55034",
+      "locator": "Pronto BR55034 Product Attributes, Cross References and Fits Vehicles. Lists both GM numbers. The Pronto disc has 302.6 mm OD, 51.9 mm height, 70.7 mm bore and 16 mm holes."
+    },
+    {
+      "id": "acdelco",
+      "type": "manufacturer",
+      "url": "https://parts.gmparts.com/product/acdelco-silver-non-coated-front-disc-brake-rotor-19241868",
+      "locator": "ACDelco Silver 19241868, specifications. 118 mm hole circle, 15.8 mm holes, 302.75 mm OD, 51.8 mm height, 70.6 mm bore and 32.25 mm nominal thickness. Independent replacement comparison only."
+    },
+    {
+      "id": "stock",
+      "type": "manual",
+      "url": "https://charm.li/Chevrolet/2002/Camaro%20V8-5.7L%20VIN%20G/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/System%20Specifications/",
+      "locator": "2002 Camaro V8 VIN G, Disc Brake System, Front Brakes, Rotor Thickness New. Held out of the replacement drawing."
+    },
+    {
+      "id": "section",
+      "type": "calculation",
+      "url": "",
+      "locator": "REVision vehicles/gp97/review/rotor_specs.py front construction estimates and rotors.py make_rotor. Reuse the illustrative section method, keeping the BR55034 dimensions separate from those of the smaller Grand Prix rotor."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "outside",
+      "feature": "Outside diameter",
+      "value": 303,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Across the outer rim.",
+      "critical": true
+    },
+    {
+      "id": "inside",
+      "feature": "Catalog inside diameter",
+      "value": 190,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Endpoints unspecified. Using half this value as the neck construction radius is an estimate.",
+      "critical": true
+    },
+    {
+      "id": "thickness",
+      "feature": "Nominal disc thickness",
+      "value": 32.3,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Distance between the friction planes.",
+      "critical": true
+    },
+    {
+      "id": "height",
+      "feature": "Overall height",
+      "value": 52.2,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Interpreted as wheel contact plane to inboard friction plane.",
+      "critical": true
+    },
+    {
+      "id": "centerBore",
+      "feature": "Center hole diameter",
+      "value": 70.64,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "The mating hub pilot is unresolved.",
+      "critical": true
+    },
+    {
+      "id": "holes",
+      "feature": "Mounting hole count",
+      "value": 5,
+      "unit": "count",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Modeled at equal intervals.",
+      "critical": true
+    },
+    {
+      "id": "boltDiameter",
+      "feature": "Through hole diameter",
+      "value": 16.2,
+      "unit": "mm",
+      "status": "documented",
+      "sources": ["catalog"],
+      "note": "Clearance hole only. No stud dimensions inferred.",
+      "critical": true
+    },
+    {
+      "id": "circle",
+      "feature": "Rotor clearance hole circle",
+      "value": 118,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": ["pronto", "acdelco"],
+      "note": "Both comparisons specify this circle. AllRotors omits it. Keep the vehicle stud and wheel patterns independent.",
+      "critical": true
+    },
+    {
+      "id": "web",
+      "feature": "Hat web thickness",
+      "value": 7,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": ["section"],
+      "note": "Provisional thickness at the clearance holes.",
+      "critical": true
+    },
+    {
+      "id": "wall",
+      "feature": "Neck reference radius to inner wall",
+      "value": 6,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": ["section"],
+      "note": "The outer neck profile is inset by 1 mm in the shared sketch.",
+      "critical": true
+    },
+    {
+      "id": "vanes",
+      "feature": "Straight radial vane count",
+      "value": 36,
+      "unit": "count",
+      "status": "estimated",
+      "sources": ["section", "acdelco"],
+      "note": "Only the vented form has catalog support. Each face plate occupies an estimated 32 percent of nominal thickness.",
+      "critical": false
+    },
+    {
+      "id": "vaneWidth",
+      "feature": "Vane tangential width",
+      "value": 4.5,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": ["section"],
+      "note": "Constant width in the visual sketch.",
+      "critical": false
+    },
+    {
+      "id": "edgeBreak",
+      "feature": "Outer edge chamfer leg",
+      "value": 0.65,
+      "unit": "mm",
+      "status": "estimated",
+      "sources": ["section"],
+      "note": "The remaining transitions and chamfers also use the illustrative sketch.",
+      "critical": false
+    },
+    {
+      "id": "stockNew",
+      "feature": "Stock front disc thickness when new",
+      "value": 1.26,
+      "unit": "in",
+      "status": "documented",
+      "sources": ["stock"],
+      "note": "Independent comparison only. The replacement uses the BR55034 nominal.",
+      "critical": true
+    },
+    {
+      "id": "installed",
+      "feature": "Vehicle center plane to wheel contact face",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "sources": [],
+      "note": "Requires the identified wheel, hub, disc and vehicle datums.",
+      "critical": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Stock nominal thickness",
+      "outcome": "fail",
+      "note": "32.3 mm rounds to 1.27 in versus the listed 1.26 in. This discrepancy prevents identifying the replacement as an exact factory drawing."
+    },
+    {
+      "name": "Stock front corner",
+      "outcome": "unresolved",
+      "note": "Service cross-references do not establish the factory casting, stud clearance, stack height, caliper position or a fitted assembly."
+    }
+  ],
+  "credit": { "public": false, "handle": "" },
+  "limitations": "Low confidence in fit and casting detail. The three replacement listings differ. No measured donor, manufacturing tolerance, vehicle placement or thermal or structural assessment."
+}
